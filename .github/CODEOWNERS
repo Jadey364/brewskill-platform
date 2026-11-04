@@ -1,0 +1,79 @@
+# BrewSkill ownership scaffold - COMMENTS ONLY; no active CODEOWNERS rules.
+# Human allocation: docs/TEAM_ASSIGNMENTS.md. Workflow: docs/development/GIT_WORKFLOW.md.
+# Member 1: Võ Nguyễn Ngọc Bích. Member 2: Trần Nguyễn Minh Cường.
+# GitHub usernames and repository write permissions are unverified.
+# Do not uncomment ownerless paths or insert placeholder owners.
+# Activation requires verified accounts/access and a reviewed PR; use real owners
+# on each active line. Shared mappings go first, narrow overrides last.
+# An explicit other-member PR review is required separately from ownership.
+
+# Coordinated shared paths (both verified identities when activated):
+# /backend/pom.xml
+# /frontend/package.json
+# /frontend/package-lock.json
+# /backend/src/main/resources/application.yml
+# /backend/src/main/resources/db/migration/
+# /backend/src/main/java/edu/hcmute/brewskill/common/
+# /frontend/src/shared/api/
+
+# Member 1 - full vertical ownership of UC-01, UC-02, UC-03, UC-08:
+# /backend/src/main/java/edu/hcmute/brewskill/identity/
+# /backend/src/main/java/edu/hcmute/brewskill/competency/
+# /backend/src/main/java/edu/hcmute/brewskill/training/
+# /backend/src/test/java/edu/hcmute/brewskill/identity/
+# /backend/src/test/java/edu/hcmute/brewskill/competency/
+# /backend/src/test/java/edu/hcmute/brewskill/training/
+# /frontend/src/features/auth/
+# /frontend/src/features/users/
+# /frontend/src/features/competency/
+# /frontend/src/features/training/
+# /frontend/src/app/
+# /frontend/src/components/
+# /frontend/src/styles/
+# /frontend/src/shared/hooks/
+# /frontend/src/shared/utils/
+# /frontend/src/main.jsx
+# /frontend/public/
+# /backend/src/main/java/edu/hcmute/brewskill/common/config/SecurityConfig.java
+# /docs/TEAM_ASSIGNMENTS.md
+# /docs/requirements/
+# /.agent/
+# /AGENTS.md
+# /README.md
+# /docs/development/GIT_WORKFLOW.md
+# /.github/pull_request_template.md
+
+# Member 2 - full vertical ownership of UC-04, UC-05, UC-06, UC-07:
+# /backend/src/main/java/edu/hcmute/brewskill/practice/
+# /backend/src/main/java/edu/hcmute/brewskill/assessment/
+# /backend/src/main/java/edu/hcmute/brewskill/analytics/
+# /backend/src/main/java/edu/hcmute/brewskill/recommendation/
+# /backend/src/main/java/edu/hcmute/brewskill/certification/
+# /backend/src/test/java/edu/hcmute/brewskill/practice/
+# /backend/src/test/java/edu/hcmute/brewskill/assessment/
+# /backend/src/test/java/edu/hcmute/brewskill/analytics/
+# /backend/src/test/java/edu/hcmute/brewskill/recommendation/
+# /backend/src/test/java/edu/hcmute/brewskill/certification/
+# /frontend/src/features/practice/
+# /frontend/src/features/assessment/
+# /frontend/src/features/analytics/
+# /frontend/src/features/recommendation/
+# /frontend/src/features/certification/
+# /backend/Dockerfile
+# /frontend/Dockerfile
+# /.dockerignore
+# /backend/.dockerignore
+# /frontend/.dockerignore
+# /docker-compose.yml
+# /deployment/
+# /scripts/
+# /.github/workflows/
+# /backend/src/test/java/edu/hcmute/brewskill/architecture/
+# /frontend/src/test/
+# /docs/testing/
+# /docs/development/SETUP.md
+# Shared storage implementation path awaits approved design; primary Member 2.
+# UC-specific docs/evidence remain with the UC owner even under shared indices.
+
+# Shared review-policy file (both verified identities when activated):
+# /.github/CODEOWNERS

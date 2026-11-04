@@ -1,0 +1,11 @@
+body { font-family: var(--font-family-sans); font-size: var(--font-size-body); font-weight: var(--font-weight-normal); line-height: var(--line-height-body); }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { line-height: var(--line-height-heading); color: var(--color-text-primary); }
+h1, .text-page { font-size: var(--font-size-page); font-weight: var(--font-weight-bold); letter-spacing: -.035em; }
+h2, .text-section { font-size: var(--font-size-section); font-weight: var(--font-weight-semibold); letter-spacing: -.025em; }
+h3, .text-card { font-size: var(--font-size-card); font-weight: var(--font-weight-semibold); letter-spacing: -.015em; }
+.text-small { font-size: var(--font-size-small); }
+.text-muted { color: var(--color-text-secondary); }
+.eyebrow { font-size: var(--font-size-micro); font-weight: var(--font-weight-semibold); letter-spacing: .1em; text-transform: uppercase; color: var(--color-primary); }
+.lead { font-size: 1rem; color: var(--color-text-secondary); max-width: 64ch; }
+code { font-family: ui-monospace, monospace; font-size: var(--font-size-small); overflow-wrap: anywhere; }

@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Backend - Spring Boot / Maven
+backend/target/
+*.class
+
+# Frontend - React / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Logs
+*.log
+
+# Runtime data and uploaded files
+/data/
+/uploads/
+/private-assets/
+/work/

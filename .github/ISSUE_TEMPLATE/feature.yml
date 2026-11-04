@@ -1,0 +1,23 @@
+name: Approved use-case slice
+description: Plan a BrewSkill feature against approved requirements and design.
+title: "[UC-XX] "
+body:
+  - type: textarea
+    id: sources
+    attributes:
+      label: Requirement, use case and design sources
+      description: Link the approved requirements and Class/Sequence Diagrams.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, flows and acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Affected layers, tests and traceability evidence
+    validations:
+      required: true

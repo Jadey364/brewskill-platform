@@ -1,0 +1,204 @@
+# BrewSkill — Official Team Assignments
+
+Effective 2026-11-04, from the project owner's explicit two-member allocation.
+This document is the source of truth for responsibility and review coordination.
+The [requirements](requirements/README.md) and [approved UC catalogue](requirements/use-cases/README.md)
+remain the source of product scope; ownership does not change requirements or prove implementation.
+
+## Team and complete use-case allocation
+
+| Member | Official name | Responsibility area | Default PR reviewer |
+|---|---|---|---|
+| Member 1 / Bích | Võ Nguyễn Ngọc Bích | Account & Training Management | Trần Nguyễn Minh Cường |
+| Member 2 / Cường | Trần Nguyễn Minh Cường | Practice, Assessment & Competency Outcomes | Võ Nguyễn Ngọc Bích |
+
+| UC | Approved use-case name | Primary owner | Backend module | Frontend feature | Delivery scope |
+|---|---|---|---|---|---|
+| UC-01 | Authenticate User | Võ Nguyễn Ngọc Bích | `identity` | `auth` | Complete vertical slice |
+| UC-02 | Manage Competency Models | Võ Nguyễn Ngọc Bích | `competency` | `competency` | Complete vertical slice |
+| UC-03 | Manage Training Programs | Võ Nguyễn Ngọc Bích | `training` | `training` | Complete vertical slice |
+| UC-04 | Submit Practice Evidence | Trần Nguyễn Minh Cường | `practice` | `practice` | Complete vertical slice |
+| UC-05 | Assess Performance | Trần Nguyễn Minh Cường | `assessment` | `assessment` | Complete vertical slice |
+| UC-06 | View Competency Analytics | Trần Nguyễn Minh Cường | `analytics, recommendation` | `analytics, recommendation` | Complete vertical slice |
+| UC-07 | Manage Certifications | Trần Nguyễn Minh Cường | `certification` | `certification` | Complete vertical slice |
+| UC-08 | Manage Users | Võ Nguyễn Ngọc Bích | `identity` | `users` | Complete vertical slice |
+
+Each UC has exactly one primary owner. That owner delivers **frontend, backend,
+database changes, unit tests, relevant integration tests, API/design documentation,
+traceability and verification evidence**. Frontend and backend are not divided between
+members. The other member reviews the PR. All eight UCs are currently **TODO**;
+the existing technical/UI foundation does not implement them.
+
+UC-08 stays in `identity`; no separate backend users module is required.
+Recommendations support UC-06 and belong to Cường in both existing `recommendation`
+directories. There is no UC-09 unless a new requirement is formally approved.
+
+## Module ownership matrix
+
+Backend base: `backend/src/main/java/edu/hcmute/brewskill/`.
+Frontend feature base: `frontend/src/features/`.
+
+| Backend module | Primary owner | UC | Frontend feature(s), same owner |
+|---|---|---|---|
+| `identity` | Võ Nguyễn Ngọc Bích | UC-01, UC-08 | `auth`, `users` |
+| `competency` | Võ Nguyễn Ngọc Bích | UC-02 | `competency` |
+| `training` | Võ Nguyễn Ngọc Bích | UC-03 | `training` |
+| `practice` | Trần Nguyễn Minh Cường | UC-04 | `practice` |
+| `assessment` | Trần Nguyễn Minh Cường | UC-05 | `assessment` |
+| `analytics` | Trần Nguyễn Minh Cường | UC-06 | `analytics` |
+| `recommendation` | Trần Nguyễn Minh Cường | UC-06 support | `recommendation` |
+| `certification` | Trần Nguyễn Minh Cường | UC-07 | `certification` |
+| `common` technical infrastructure | Coordinated changes; identify one responsible author per plan | Shared | Shared contracts/transport as below |
+
+Module-specific tests and schema changes follow the assigned UC owner, including when
+test files are outside the module's source directory. Ownership is forward delivery
+accountability; it does not retroactively attribute authorship of the existing scaffold.
+
+## Shared infrastructure and files
+
+| Area / actual paths | Primary responsibility | Coordination and review |
+|---|---|---|
+| Global frontend layouts, router, navigation: `frontend/src/app/layouts/`, `app/router/`, `app/App.jsx`, `app/NotFound.jsx`, `frontend/src/main.jsx` | Bích | Cường reviews shared impacts; no business routes added without the UC plan |
+| Design tokens, typography, spacing, global CSS: `frontend/src/styles/`; shared UI/brand: `frontend/src/components/`; public preview/assets: `app/preview/`, `frontend/public/` | Bích | Use the approved [Design System](design/UI_DESIGN_SYSTEM.md); explicit approval for changes to its conventions |
+| Reusable frontend UI hooks/utils | Bích | Coordinate any effect on Cường's features and tests |
+| Authentication/security configuration, including `common/config/SecurityConfig.java`; user-role management in `identity` | Bích | Cường reviews evidence-access/integration impacts; current deny-by-default baseline stays until approved implementation |
+| Shared file storage and media upload infrastructure | Cường | Agree identity, enrollment, Trainer scope and secure media contracts with Bích first; concrete storage design/path pending |
+| `backend/Dockerfile`, `frontend/Dockerfile`, Docker ignores, `docker-compose.yml`, `deployment/nginx/`, deployment/environment scripts | Cường | Other-member review; coordinate credential/security or port changes |
+| `.github/workflows/`, CI/CD and integration-test infrastructure, shared test setup | Cường | Bích reviews; configured CI is distinct from observed hosted execution or CD deployment |
+| Requirement indices, task assignments, agent workflow/templates, this document, Git workflow and PR template | Bích | UC owners maintain their own detail/evidence; other member reviews shared coordination changes |
+| UC verification, tests and implementation evidence | Assigned UC owner | Other member reviews results; Cường coordinates integration infrastructure |
+| `backend/pom.xml`, `frontend/package.json` and lockfile, `backend/src/main/resources/application.yml` | Coordinated: affected UC owner is responsible author | Agree scope with the other member before editing; explicit PR review; no unrequested dependency/config churn |
+| Application router, shared API clients in `frontend/src/shared/api/`, global CSS and technical `common` contracts | Coordinated; Bích maintains router/CSS, contract author named in plan | Consumer impact and compatibility agreed before change; preserve DTO boundaries |
+| `backend/src/main/resources/db/migration/` | Assigned UC owner writes the migration | Both coordinate numbering/schema impacts; applied/shared history is immutable |
+| `.github/CODEOWNERS` and review policy | Coordinated; Bích maintains confirmed identity mapping | Both verify handles/access; neither author self-approves their PR |
+
+Ownership never grants permission for unreviewed breaking changes. Never edit the
+other member's business module without explicit authorization from that member or
+the project owner. Record authorization and affected paths in the plan/PR. Agree
+cross-module changes before coding; request explicit review by the other member.
+Prefer a separate owner-authored provider PR when a consumer needs a contract change.
+Keep unrelated module changes out of a UC PR, including another UC owned by the same person.
+
+## Cross-module contract register
+
+These are **contract topics to agree**, not approved endpoints, Java methods, DTO
+schemas or database mappings. None is invented or implemented by this document.
+Bích provides the identity/competency/training contracts; Cường reviews and consumes
+them through stable service interfaces/facades or explicit read-only access contracts.
+
+| Topic provided by Bích | Provider boundary | Consumer(s) owned by Cường | Required agreement before dependent implementation |
+|---|---|---|---|
+| User identity and authentication context | identity / UC-01, UC-08 | practice, assessment, analytics, certification | Principal identity, active/locked status, account bootstrap, failure semantics |
+| Roles and permissions | identity / UC-01, UC-08 | All protected consumer operations | Role selection/multiple-role behavior; who may access which data |
+| Trainer assignment scope | training with identity context / UC-03 | evidence access and assessment / UC-04, UC-05 | Authoritative Trainer-to-Barista/program scope and change timing; BR-02 |
+| Training program information and Barista enrollment | training / UC-03 | practice and outcomes | Enrollment and program-state rules; BR-01; transaction/consistency boundaries |
+| Competency groups and skills | competency / UC-02 | practice, assessment, analytics, certification | Stable identifiers, hierarchy, lifecycle and referenced design version |
+| Assessment criteria, scoring scales and configured weights | competency / UC-02 | assessment calculations, gap analysis and eligibility | Approved scale/weight semantics, historical consistency and validation; BR-03 |
+| Target thresholds and competency links | competency/training, exact ownership aligned in design | analytics/recommendation and certification / UC-06, UC-07 | Approved source/version of targets; no invented values or eligibility policy |
+
+**BR-01:** Baristas may submit evidence only for programs in which they are enrolled.
+**BR-02:** Trainers may assess only Baristas within their assigned training scope.
+**BR-03:** Scores follow Competency Group → Skill → Assessment Criteria and approved
+configured weights. These requirements are not accepted merely because mocks pass.
+
+Both members record source requirement/diagram, provider and consumer owner, approved
+DTO/API contract, validation/failure behavior, authorization scope, compatibility,
+tests and review decision in the feature plan and API documentation before dependent
+code. Read-only contracts do not grant unrestricted access. No direct cross-module
+DAO/entity/ServiceImpl access. Controllers use public service interfaces/facades.
+Consumers must handle denied access and stale/missing context according to the approved design.
+
+Cường may prepare UC-04/UC-05 against **agreed contracts with mocked dependencies**
+while upstream features are developed. Record the mock assumptions; replace them
+with real integration evidence before UC acceptance. A mock does not satisfy BR-01/02/03.
+
+## Integration and migration rules
+
+1. Use one feature branch per UC and a PR to integrate into `main`; follow
+   [Git workflow](development/GIT_WORKFLOW.md) and the [PR template](../.github/pull_request_template.md).
+2. Plan paths, ownership and shared contracts before implementation. Owner permission
+   for a cross-module edit and PR review are separate requirements; neither replaces the other.
+3. The other team member reviews every UC PR. Re-review affected changes after conflict
+   resolution. Passing applicable CI and resolved blocking findings are required before merge.
+4. Feature owners write their own unit/integration tests and evidence. Cường maintains
+   shared integration infrastructure; this is not a transfer of all test responsibility.
+5. Each migration author follows their UC assignment. Coordinate version reservations
+   with both members using the ledger below before writing a migration. Recheck latest
+   `main` and open PRs before merge; UC numbers are not Flyway version numbers.
+6. Never alter, renumber or remove a migration applied to a shared environment. Correct
+   it with a new forward migration. Renumbering an unshared/unapplied draft requires
+   both members' agreement. Do not reset shared databases to resolve conflicts.
+7. This documentation task does not create branches, PRs, remotes, commits, schema or deployment changes.
+
+Migration coordination ledger: **no business version is reserved or implemented**.
+The current migration directory contains only its readiness README. Future reservations
+must record version, UC, author, purpose, reservation/review evidence and applied/shared status.
+
+## Planned development phases
+
+These phases describe order, not completion. [TASKS](../.agent/TASKS.md) records actual status.
+
+| Phase | Bích | Cường | Integration gate |
+|---|---|---|---|
+| 1 — Foundation | Design system/shared layouts; authentication foundation; cross-module contract definitions | File storage foundation; Docker/Nginx; CI/CD; assessment scoring design | Review existing foundation evidence; agree missing design/contracts |
+| 2 — Core features | UC-01 and UC-02 | Prepare UC-04/UC-05 using agreed contracts and mocked dependencies | Provider contract agreement; mocks explicitly identified |
+| 3 — Main implementation | UC-08 then UC-03 | UC-04 then UC-05 | Real identity, enrollment, criteria and assignment authorization integration |
+| 4 — Analytics/certification | Complete training workflows; review authorization and integration | UC-06, including recommendations; UC-07 | Approved scoring/targets and real assessment results |
+| 5 — Integration/final testing | Cross-review, E2E/regression, diagrams/traceability and evidence | Cross-review, E2E/regression, diagrams/traceability and evidence | Reviewed/merged PRs and observed complete workflow evidence |
+
+## Definition of Done per UC
+
+A UC may be marked `DONE` only after its primary owner links evidence for every item:
+
+- Approved main flow works; required alternate and exception flows are handled.
+- Role, account-state, enrollment/assignment/ownership and privacy checks are enforced.
+- Complete backend **and frontend** implementation exists for the approved scope.
+- Required database changes are versioned, or a justified no-migration decision is recorded.
+- Unit and relevant real integration tests pass; mock-only evidence is not final acceptance.
+- API contracts and their provider/consumer agreement are documented.
+- Sequence/Class-to-code traceability, test mapping and verification evidence are updated.
+- Applicable CI passes; the other member approves and the PR is merged.
+- No known blocking regression remains; screenshots/manual evidence are linked where applicable.
+
+Use statuses `TODO`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `DONE`. `BLOCKED` needs a
+specific dependency/decision and next action; lack of work started stays `TODO`.
+`IN_REVIEW` is not `DONE`. A business UC's status does not inherit completed foundation tasks.
+
+## Verified GitHub identity mapping and CODEOWNERS activation
+
+| Member | GitHub username | Repository write access | Status |
+|---|---|---|---|
+| Võ Nguyễn Ngọc Bích | Not provided / unverified | Not verified | Pending member confirmation |
+| Trần Nguyễn Minh Cường | Not provided / unverified | Not verified | Pending member confirmation |
+
+Do not infer usernames from names, email, prior projects or commit activity.
+[CODEOWNERS](../.github/CODEOWNERS) contains **comments only** until handles and access
+are verified. Its commented path map records this allocation without invalid owners.
+After an authorized repository setup, both members verify identity/access and review
+activation. Broad shared patterns precede module/security overrides; last matching
+patterns take precedence. CODEOWNERS ownership is not itself a mandatory cross-review
+policy: configure required PR review/status checks separately when authorized and
+available for the repository. With two members, explicitly request the other member's
+review even when the PR author is the sole code owner for their module. Do not
+activate an incompatible gate that would require the author to approve their own PR;
+review required-code-owner eligibility against the two-member workflow first. Any
+review-eligibility mapping still leaves primary implementation ownership in this matrix.
+See [GitHub CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+and [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+No hosted enforcement or identity verification is claimed here.
+
+## Existing alignment and review register
+
+| Item | Observation / decision | Responsible follow-up |
+|---|---|---|
+| Allocation | No earlier BrewSkill official assignment was found; this explicit two-member allocation introduces no conflicting reassignment | Bích coordinates; both review |
+| recommendation | Both backend/frontend directories already exist; now explicitly Cường-owned under UC-06 | Cường; Bích reviews provider inputs |
+| Historical foundation evidence | Technical/UI foundation already exists; accountability now assigned without claiming either member authored it or that a UC is done | Both |
+| Full Class/Sequence sources | Existing [design register](design/README.md) records inaccessible linked sources | Bích coordinates access; both review relevant flows |
+| Roles/account provisioning | Existing report describes multi-role sessions while the conceptual image has one role attribute; initial account/temporary-password design needs alignment | Bích, reviewed by Cường |
+| Draft evidence/assessment | Draft flows and the conceptual state list need alignment | Cường, reviewed by Bích |
+| Scales, weights, thresholds and historical consistency | Existing design questions remain unresolved; no numeric policy is created here | Cường owns calculation/outcomes design; Bích owns competency/training provider contracts |
+| Git/review infrastructure | Repository is locally initialized, with staged foundation and no authorized remote/PR history | Both coordinate future authorized setup; CODEOWNERS remains inactive |
+
+No approved product, architecture, design-system, runtime-port or database decision
+is overwritten. Backend/frontend code, dependencies and deployment architecture are unchanged.

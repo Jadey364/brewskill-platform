@@ -1,0 +1,24 @@
+# Approved use-case index
+
+All rows are **planned, not implemented**. Report page references point to the
+[source PDF](../sources/POSE%20Report_Group%2006.pdf).
+
+| ID | Approved name | Actors | PDF pages | Backend | Frontend | Primary owner |
+|---|---|---|---|---|---|---|
+| UC-01 | Authenticate User | BARISTA, TRAINER, MANAGER | 8–9 | identity | auth | Võ Nguyễn Ngọc Bích |
+| UC-02 | Manage Competency Models | TRAINER, MANAGER | 9–10 | competency | competency | Võ Nguyễn Ngọc Bích |
+| UC-03 | Manage Training Programs | TRAINER, MANAGER | 11 | training | training | Võ Nguyễn Ngọc Bích |
+| UC-04 | Submit Practice Evidence | BARISTA | 12–13 | practice | practice | Trần Nguyễn Minh Cường |
+| UC-05 | Assess Performance | TRAINER | 13–14 | assessment | assessment | Trần Nguyễn Minh Cường |
+| UC-06 | View Competency Analytics | BARISTA, TRAINER, MANAGER | 14–15 | analytics, recommendation | analytics, recommendation | Trần Nguyễn Minh Cường |
+| UC-07 | Manage Certifications | TRAINER, MANAGER | 15–16 | certification | certification | Trần Nguyễn Minh Cường |
+| UC-08 | Manage Users | MANAGER | 16–17 | identity | users | Võ Nguyễn Ngọc Bích |
+
+FR-01–FR-07 correspond to UC-01–UC-07. User administration is explicitly described
+by UC-08; the report has no separately numbered FR-08, so none is invented here.
+Implement all approved main, alternate and exception flows for a selected slice;
+do not treat a package README as implementation evidence.
+
+Ownership follows [official team assignments](../../TEAM_ASSIGNMENTS.md); each owner
+delivers frontend/backend/database/tests/docs/evidence end to end, with other-member
+PR review. Assignment is not implementation. Recommendations remain Cường-owned UC-06 support.
