@@ -1,6 +1,3 @@
-# Analytics feature
+# Analytics module
 
-Planned boundary only. No business UI, routes, API or authentication behavior is
-implemented. Consult the use-case index and approved Class/Sequence Diagrams first.
-Keep feature pages, hooks and API adapters here; use `shared` for reusable technical
-UI and transport. Backend authorization remains the access-control boundary.
+Owner: Trần Nguyễn Minh Cường (UC-06). Routes prepare overview, Barista progress and individual competency charts with illustrative values. Targets, thresholds, aggregation and authorization remain unconfigured.

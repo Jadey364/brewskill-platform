@@ -24,7 +24,7 @@ and UC ID intact; recommendations remain support for UC-06.
 
 | Requirement | Scope | Design | Code | Tests / evidence | Status |
 |---|---|---|---|---|---|
-| UI foundation task §7.1 | Design system only | [UI system](../design/UI_DESIGN_SYSTEM.md) | styles, components/ui, app/layouts, app/preview | Interaction tests and [verification](../../.agent/reports/ui-design-system-verification.md) | UI foundation only |
+| UI foundation task §7.1 | Design system only | [UI system](../design/UI_DESIGN_SYSTEM.md) | styles, components/ui, app/layouts, app/workspace | Interaction tests and [verification](../../.agent/reports/ui-design-system-verification.md) | UI foundation only |
 
 ## Ownership and review coordination
 

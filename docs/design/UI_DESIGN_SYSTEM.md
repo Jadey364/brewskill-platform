@@ -2,46 +2,48 @@
 
 Status: implemented foundation, v0.1, 2026-11-04. Applies to all future frontend
 work unless the project owner explicitly approves a design change. Business
-features and UC-01ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“UC-08 remain planned. Preview content is demonstration only.
+features and UC-01–UC-08 remain planned. Workspace values and records are illustrative sample data.
 
-## Identity and live previews
+## Application shell and routes
 
 BrewSkill combines specialty-coffee warmth with the clarity of a professional
 training SaaS. Use restrained surfaces, strong hierarchy, quiet borders and
-purposeful accents. Avoid decorative cafÃƒÆ’Ã‚Â© imagery and retail/storefront patterns.
+purposeful accents. Avoid decorative cafe imagery and retail/storefront patterns.
 
-- `/`: public foundation landing in PublicLayout.
-- `/ui`: tokens, typography, spacing and every shared primitive in PublicLayout.
-- `/ui/dashboard`: DashboardLayout, Sidebar, Topbar, breadcrumbs, user disclosure,
-  reusable cards, empty state and horizontally scrollable table.
+- / redirects to /workspace/barista.
+- /workspace/:role is the shared dashboard shell with role-specific menus and breadcrumbs.
+- Module routes live under the workspace, such as /workspace/trainer/assessments/pending
+  and /workspace/manager/users.
+- /login is a nonfunctional form shell. Authentication and route authorization are not implemented.
+- Unknown paths show a workspace entry point.
 
-The previews do not authenticate, save forms, load training records or implement
-role dashboards. Preview navigation is public and is not an authorization boundary.
+Role switching is presentation-only and does not enforce permissions. Sample records are
+separate fixtures; forms do not persist data and media selection does not upload files.
 
 ## Source organization
 
-```text
-frontend/src/
-  app/
-    App.jsx
-    router/index.jsx
-    layouts/PublicLayout.jsx, DashboardLayout.jsx
-    preview/                   # demonstration composition, no business features
-  components/
-    Brand.jsx
-    ui/                        # single shared primitive implementation
-  features/                    # unchanged planned business boundaries
-  shared/api/, hooks/, utils/
-  styles/
-    tokens.css, typography.css, global.css
-    components.css, layouts.css, preview.css
-  assets/
-```
+    frontend/src/
+      app/
+        router/index.jsx, routes.jsx
+        layouts/PublicLayout.jsx, DashboardLayout.jsx
+        workspace/                 # role menus and dashboard shell
+      components/
+        Brand.jsx
+        ui/                         # single shared primitive implementation
+      features/
+        auth, users, dashboard, competency, training, practice,
+        assessment, analytics, recommendation, certification
+        shared/                    # module page composition and unconnected services
+      shared/
+        api/, hooks/, types/, utils/
+      styles/
+        tokens.css, typography.css, global.css
+        components.css, layouts.css
 
-Import primitives from `components/ui/index.js`. Do not recreate inputs, buttons,
-dialogs or layouts in feature directories. The superseded AppLayout, app stylesheet
-and old flat router were removed. The reference was used for structural patterns;
-no reference branding or component implementation was copied.
+Import primitives from components/ui/index.js. Do not recreate inputs, buttons,
+dialogs or layouts in feature directories. Module fixtures are illustrative and remain
+separate from unconnected service interfaces. Future module owners can replace a
+feature's fixtures and page definitions with approved API-backed implementations.
 
 ## Colors
 
@@ -111,7 +113,7 @@ separation may use 48px. Use grid-two/grid-three with minmax(0,1fr) to avoid ove
 
 PublicLayout supplies brand/header, responsive visible navigation, skip link,
 constrained content and footer. DashboardLayout accepts `navigation`, `breadcrumbs`,
-`sidebarLabel`, `sidebarSupport`, `sidebarFooter`, `footer`, and `userMenu`; preview content lives in app/preview and is supplied by composition.
+`sidebarLabel`, `sidebarSupport`, `sidebarFooter`, `footer`, and `userMenu`; the workspace shell supplies role-aware navigation without treating it as access control.
 Do not infer a user's role or access rights from these presentation props.
 
 ## Responsive behavior
@@ -190,7 +192,6 @@ for feature styles and record approved system changes here and in traceability.
 
 ## Validation
 
-Run npm ci, npm run lint, npm run test:run and npm run build. Verify `/ui` and
-`/ui/dashboard` in the production gateway at desktop/tablet/mobile widths, including
-keyboard focus, modal/drawer behavior, tab activation, forms and table overflow.
-See `.agent/reports/ui-design-system-verification.md` for observed results.
+Run npm run lint, npm run test:run and npm run build. Verify role routes and module
+list/detail/form layouts at desktop, tablet and mobile widths. Shared dialog, drawer,
+keyboard and table behavior remains covered by the reusable component tests.

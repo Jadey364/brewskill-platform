@@ -1,6 +1,3 @@
-# Auth feature
+# Authentication page shell
 
-Planned boundary only. No business UI, routes, API or authentication behavior is
-implemented. Consult the use-case index and approved Class/Sequence Diagrams first.
-Keep feature pages, hooks and API adapters here; use `shared` for reusable technical
-UI and transport. Backend authorization remains the access-control boundary.
+LoginPage.jsx is a nonfunctional route shell only. UC-01 flows, sessions, Google sign-in, authentication APIs and access guards are intentionally absent. service.js lists future interface operations and throws ModuleNotConnectedError; it performs no request.

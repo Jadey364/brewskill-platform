@@ -6,7 +6,7 @@ import { Alert, Badge, Button, Card, Checkbox, Dialog, EmptyState, Input, Loadin
 
 it('disables loading actions and prevents disabled links from navigating', () => {
   const onClick = vi.fn()
-  render(<MemoryRouter><Button loading onClick={onClick}>Saving</Button><Button to="/ui" disabled onClick={onClick}>Unavailable link</Button></MemoryRouter>)
+  render(<MemoryRouter><Button loading onClick={onClick}>Saving</Button><Button to="/workspace/barista" disabled onClick={onClick}>Unavailable link</Button></MemoryRouter>)
   const button = screen.getByRole('button', { name: 'Saving' })
   expect(button.disabled).toBe(true)
   expect(button.getAttribute('aria-busy')).toBe('true')

@@ -1,6 +1,3 @@
-# Practice feature
+# Practice module
 
-Planned boundary only. No business UI, routes, API or authentication behavior is
-implemented. Consult the use-case index and approved Class/Sequence Diagrams first.
-Keep feature pages, hooks and API adapters here; use `shared` for reusable technical
-UI and transport. Backend authorization remains the access-control boundary.
+Owner: Trần Nguyễn Minh Cường (UC-04). Routes prepare assigned programs/tasks, evidence form and submission history. File selection is local only. Secure upload, draft lifecycle, enrollment checks and persistence are not implemented.

@@ -1,6 +1,3 @@
-# Assessment feature
+# Assessment module
 
-Planned boundary only. No business UI, routes, API or authentication behavior is
-implemented. Consult the use-case index and approved Class/Sequence Diagrams first.
-Keep feature pages, hooks and API adapters here; use `shared` for reusable technical
-UI and transport. Backend authorization remains the access-control boundary.
+Owner: Trần Nguyễn Minh Cường (UC-05). Routes prepare pending/history lists, submission detail, evidence area, criteria score inputs and feedback. No weights or scale are inferred from the class diagram; weighted summary and assessment persistence are not implemented.

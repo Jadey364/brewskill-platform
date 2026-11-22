@@ -1,6 +1,3 @@
-# Competency feature
+# Competency module
 
-Planned boundary only. No business UI, routes, API or authentication behavior is
-implemented. Consult the use-case index and approved Class/Sequence Diagrams first.
-Keep feature pages, hooks and API adapters here; use `shared` for reusable technical
-UI and transport. Backend authorization remains the access-control boundary.
+Owner: Võ Nguyễn Ngọc Bích (UC-02). Page definitions prepare group, skill and criteria lists, details and forms. The conceptual hierarchy is CompetencyGroup → Skill → AssessmentCriteria. Scale and maximum-score rules remain configurable by the owner; no scoring policy is inferred.

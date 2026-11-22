@@ -1,6 +1,3 @@
-# Recommendation feature
+# Recommendation module
 
-Planned boundary only. No business UI, routes, API or authentication behavior is
-implemented. Consult the use-case index and approved Class/Sequence Diagrams first.
-Keep feature pages, hooks and API adapters here; use `shared` for reusable technical
-UI and transport. Backend authorization remains the access-control boundary.
+Owner: Trần Nguyễn Minh Cường (UC-06 support). Routes prepare sample recommendation lists, details, related skills, reasons and statuses. The recommendation engine is not implemented.

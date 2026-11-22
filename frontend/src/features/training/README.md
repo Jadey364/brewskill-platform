@@ -1,6 +1,3 @@
-# Training feature
+# Training module
 
-Planned boundary only. No business UI, routes, API or authentication behavior is
-implemented. Consult the use-case index and approved Class/Sequence Diagrams first.
-Keep feature pages, hooks and API adapters here; use `shared` for reusable technical
-UI and transport. Backend authorization remains the access-control boundary.
+Owner: Võ Nguyễn Ngọc Bích (UC-03). Routes prepare program/task list, detail, create/edit, competency association and Barista assignment views. Fixtures are sample records; enrollment, notifications and persistence are not implemented.

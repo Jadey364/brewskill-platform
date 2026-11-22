@@ -58,8 +58,8 @@ accountability; it does not retroactively attribute authorship of the existing s
 
 | Area / actual paths | Primary responsibility | Coordination and review |
 |---|---|---|
-| Global frontend layouts, router, navigation: `frontend/src/app/layouts/`, `app/router/`, `app/App.jsx`, `app/NotFound.jsx`, `frontend/src/main.jsx` | Bích | Cường reviews shared impacts; no business routes added without the UC plan |
-| Design tokens, typography, spacing, global CSS: `frontend/src/styles/`; shared UI/brand: `frontend/src/components/`; public preview/assets: `app/preview/`, `frontend/public/` | Bích | Use the approved [Design System](design/UI_DESIGN_SYSTEM.md); explicit approval for changes to its conventions |
+| Global frontend layouts, router, navigation: `frontend/src/app/layouts/`, `app/router/`, `app/routes.jsx`, `app/NotFound.jsx`, `frontend/src/main.jsx` | Bích | Cường reviews shared impacts; no business routes added without the UC plan |
+| Design tokens, typography, spacing, global CSS: `frontend/src/styles/`; shared UI/brand: `frontend/src/components/`; public-facing shell/assets: `app/layouts/PublicLayout.jsx`, `frontend/public/` | Bích | Use the approved [Design System](design/UI_DESIGN_SYSTEM.md); explicit approval for changes to its conventions |
 | Reusable frontend UI hooks/utils | Bích | Coordinate any effect on Cường's features and tests |
 | Authentication/security configuration, including `common/config/SecurityConfig.java`; user-role management in `identity` | Bích | Cường reviews evidence-access/integration impacts; current deny-by-default baseline stays until approved implementation |
 | Shared file storage and media upload infrastructure | Cường | Agree identity, enrollment, Trainer scope and secure media contracts with Bích first; concrete storage design/path pending |
