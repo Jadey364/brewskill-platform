@@ -146,3 +146,23 @@ Tests found/fixed password-notice redirect race, stale-response/session races an
 transaction rollback cleanup; none disabled. Final88backend/68frontend checks passed.
 Live API/Chrome and container persistence evidence is recorded in the current report,
 separate from simulated Google tests. No commit/push/merge/full-UC acceptance claimed.
+
+## CI Flyway lifecycle root cause — 2026-11-26
+
+Owner requested focused/full comparison and original V6 SQL evidence, no commit/push.
+Bich accountable; Cuong review pending. AI independently reproduced application-test
+PASS alone and default88-test PASS, then reversed migration/application order using
+actual default datasource to reproduce exactly7pending migrations/1failure.
+Diagnostics showed PostgreSQL (no shared H2/DB_CLOSE_DELAY), dropped test schema
+left in pooled search_path, public history1–7success. Local installed Hikari6.3.3
+and Flyway11.7.2 source confirmed schema reset/default lookup behavior. Original V6
+SQLSTATE23514/accountIDs3,4 is the intentional fixture conflict guard, not production
+migration failure. Fixed test helper finally restoration of original schema/full
+search_path, strengthened rollback/success/public-history regressions and useful
+migration logging without weakening assertions. Ordered2-test regression and isolated application test pass; full Maven verify
+passes88tests/0failures/0errors/0skipped plus Spotless/JaCoCo. Details are in the
+current CI lifecycle report.
+Rejected immutable SQL edits/checksum changes, skipping migrations/assertions, forced
+context isolation or persistent database resets. Diagnostic pool-size1 trial exhausted
+Flyway's connection needs and was discarded; no datasource/config change retained.
+No other business/module changes or hosted CI success claimed; no commit/push.

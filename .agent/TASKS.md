@@ -56,7 +56,7 @@ do not implement UC-08 administration as part of UC-01 bootstrap.
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
 | UC01-P | UC-01 | Bich | P0 | FND-05, FND-06 | IN_REVIEW | [Shared Profile/ADMIN plan](plans/uc01-profile-admin-plan.md), preserves final single-role decisions. Academic/other-member review pending. |
-| UC01-I | UC-01 | Bich | P1 | UC01-P, FND-06 | IN_PROGRESS | [Shared Profile/ADMIN evidence](reports/uc01-profile-admin-verification.md); real shared Profile/password/avatar and local ADMIN, preserves password/Google/Manager flows and historical reports. No role switching. Full UC acceptance and future session-management slice remain incomplete. |
+| UC01-I | UC-01 | Bich | P1 | UC01-P, FND-06 | IN_PROGRESS | [Shared Profile/ADMIN evidence](reports/uc01-profile-admin-verification.md); real shared Profile/password/avatar and local ADMIN, preserves password/Google/Manager flows and historical reports. No role switching. [CI Flyway lifecycle diagnosis](reports/uc01-ci-flyway-verification.md) records owner-directed test isolation repair. Full UC acceptance and future session-management slice remain incomplete. |
 | UC01-V | UC-01 | Võ Nguyễn Ngọc Bích | P1 | UC01-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
 
 ## UC-02 — Manage Competency Models

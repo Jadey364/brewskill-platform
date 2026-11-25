@@ -3,9 +3,12 @@ package edu.hcmute.brewskill.identity;
 import static org.assertj.core.api.Assertions.*;
 
 import java.nio.file.*;
+import java.sql.SQLException;
 import java.util.*;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -15,7 +18,9 @@ import org.springframework.test.context.*;
 @ActiveProfiles("test")
 @ContextConfiguration(initializers = IdentityTestInitializer.class)
 class SingleRoleMigrationTest {
+    private static final Logger log = LoggerFactory.getLogger(SingleRoleMigrationTest.class);
     @Autowired JdbcTemplate jdbc;
+    @Autowired Flyway applicationFlyway;
 
     private Flyway version(String schema, String target) {
         var config =
@@ -29,16 +34,40 @@ class SingleRoleMigrationTest {
 
     private void execute(String schema, String sql) throws Exception {
         try (var connection = Objects.requireNonNull(jdbc.getDataSource()).getConnection()) {
-            connection.setSchema(schema);
-            try (var statement = connection.createStatement()) {
-                try {
-                    statement.execute(sql);
-                } catch (Exception failure) {
-                    statement.execute("ROLLBACK");
-                    throw failure;
+            String originalSchema = connection.getSchema();
+            String originalSearchPath;
+            try (var statement = connection.createStatement();
+                    var result = statement.executeQuery("SHOW search_path")) {
+                result.next();
+                originalSearchPath = result.getString(1);
+            }
+            try {
+                connection.setSchema(schema);
+                try (var statement = connection.createStatement()) {
+                    try {
+                        statement.execute(sql);
+                    } catch (Exception failure) {
+                        statement.execute("ROLLBACK");
+                        throw failure;
+                    }
+                }
+            } finally {
+                // Hikari has no configured schema to reset; restore before returning this
+                // connection.
+                connection.setSchema(originalSchema);
+                try (var reset =
+                        connection.prepareStatement("SELECT set_config('search_path', ?, false)")) {
+                    reset.setString(1, originalSearchPath);
+                    reset.execute();
                 }
             }
         }
+    }
+
+    private void assertSearchPath(String expected) {
+        assertThat(jdbc.queryForObject("SHOW search_path", String.class))
+                .as("Pooled connection search_path after isolated SQL")
+                .isEqualTo(expected);
     }
 
     private void resolve(String schema, String json) throws Exception {
@@ -55,6 +84,11 @@ class SingleRoleMigrationTest {
     void blockedUpgradeDoesNotChooseRolesAndExplicitRemediationPreservesLegacyIdentityAndAudit()
             throws Exception {
         String schema = "single_role_upgrade_test";
+        String originalSearchPath = jdbc.queryForObject("SHOW search_path", String.class);
+        String originalSchema = jdbc.queryForObject("SELECT current_schema", String.class);
+        String historyQuery =
+                "SELECT version,description,checksum,success FROM public.flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank";
+        var applicationHistory = jdbc.queryForList(historyQuery);
         try {
             version(schema, "4").migrate();
             StringBuilder fixture = new StringBuilder("BEGIN;");
@@ -81,6 +115,7 @@ class SingleRoleMigrationTest {
                             "INSERT INTO identity_contexts VALUES (repeat('a',64),3,7,'ONBOARDING',now()+interval '5 minutes'),(repeat('b',64),4,7,'GOOGLE_HANDOFF',now()+interval '1 minute');COMMIT;");
             fixture.append("SELECT setval(pg_get_serial_sequence('users','id'),4,true);");
             execute(schema, fixture.toString());
+            assertSearchPath(originalSearchPath);
             var identities =
                     jdbc.queryForList(
                             "SELECT id,username,email,password_hash,status FROM "
@@ -90,7 +125,22 @@ class SingleRoleMigrationTest {
             version(schema, "5").migrate();
             assertThatThrownBy(() -> version(schema, null).migrate())
                     .hasStackTraceContaining(
-                            "Explicit role remediation required for account IDs: 3,4");
+                            "Explicit role remediation required for account IDs: 3,4")
+                    .satisfies(
+                            failure -> {
+                                Throwable original = failure;
+                                while (original.getCause() != null) original = original.getCause();
+                                assertThat(original).isInstanceOf(SQLException.class);
+                                SQLException sql = (SQLException) original;
+                                log.info(
+                                        "Expected V6 preflight rejection: SQLSTATE={}, original SQL exception={}",
+                                        sql.getSQLState(),
+                                        sql.getMessage());
+                                assertThat(sql.getSQLState()).isEqualTo("23514");
+                                assertThat(sql.getMessage())
+                                        .contains(
+                                                "Explicit role remediation required for account IDs: 3,4");
+                            });
             assertThat(
                             jdbc.queryForObject(
                                     "SELECT count(*) FROM "
@@ -111,6 +161,7 @@ class SingleRoleMigrationTest {
                                             schema,
                                             "[{\"userId\":3,\"expectedVersion\":7,\"role\":\"BARISTA\"},{\"userId\":4,\"expectedVersion\":99,\"role\":null}]"))
                     .hasMessageContaining("state/version changed");
+            assertSearchPath(originalSearchPath);
             assertThat(
                             jdbc.queryForObject(
                                     "SELECT count(*) FROM " + schema + ".role_policy_remediations",
@@ -126,6 +177,7 @@ class SingleRoleMigrationTest {
             resolve(
                     schema,
                     "[{\"userId\":3,\"expectedVersion\":7,\"role\":\"BARISTA\"},{\"userId\":4,\"expectedVersion\":7,\"role\":null}]");
+            assertSearchPath(originalSearchPath);
             version(schema, null).migrate();
             assertThat(version(schema, null).validateWithResult().validationSuccessful).isTrue();
             assertThat(
@@ -193,5 +245,11 @@ class SingleRoleMigrationTest {
         } finally {
             jdbc.execute("DROP SCHEMA IF EXISTS " + schema + " CASCADE");
         }
+        assertSearchPath(originalSearchPath);
+        assertThat(jdbc.queryForObject("SELECT current_schema", String.class))
+                .isEqualTo(originalSchema);
+        assertThat(jdbc.queryForList(historyQuery)).isEqualTo(applicationHistory);
+        assertThat(applicationFlyway.info().pending()).isEmpty();
+        assertThat(applicationFlyway.validateWithResult().validationSuccessful).isTrue();
     }
 }
