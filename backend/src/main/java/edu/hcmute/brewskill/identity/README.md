@@ -1,11 +1,23 @@
-# Identity boundary
+# UC-01 identity/authentication
 
-Authentication, roles and user administration. Requirement mapping: UC-01, UC-08.
+Current owner workflow revision: public role-free registration, one-time restricted
+role onboarding, saved default roles, ADMIN-only Manager approval and Spring Google
+OIDC. No custom email verification runtime. Historical V1-V3 and prior evidence kept;
+forward V4 preserves legacy accounts and introduces explicit onboarding invariants.
 
-Status: planned; no use case implemented. Review approved requirements and related
-Class/Sequence Diagrams before defining classes, persistence or API contracts.
+Controllers use public service interfaces; User owns state transitions. Shared
+AuthenticationCompletion prevents divergent password/Google role policy. Hash-only
+short-lived restricted contexts never authorize business APIs. Existing short JWT,
+CSRF, account/version checks and registration budgets retained. UI uses existing
+primitives/layouts and memory-only credentials. Exactly one assigned/active/default role is allowed after onboarding. Public
+selection uses radios; header role is passive. Registration email is optional. Refresh/Remember Me/server logout remain deferred.
 
-Add `controller`, `service`, `service/impl`, `dto`, `entity`, `dao`, `mapper`, and
-`domain` packages only when needed by an approved implementation slice.
-Controllers call a service interface/facade; implementations orchestrate domain and
-DAO collaborators. Other modules use the public facade, never internal persistence.
+Use repository docs/api for registration, authentication, onboarding and Google
+contracts, and .agent/reports/uc01-workflow-revision-verification.md for actual results.
+
+Shared Profile extends the same current-identity facade and JWT chain for all four
+roles. ProfileService/IdentityMapper own allowed profile changes and DTO assembly;
+LocalAvatarStorage is the private filesystem adapter. Controllers accept no owner ID.
+Password updates revoke old versions; profile/avatar updates return fresh JWTs.
+V7 is forward-only; dev ADMIN bootstrap remains explicit/idempotent. See
+[contract](../../../../../../../../docs/api/uc01-profile.md).

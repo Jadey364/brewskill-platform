@@ -1,6 +1,6 @@
 # Technical API contract
 
-Only **GET /api/health** exists. Healthy application + database returns HTTP 200:
+Technical readiness remains **GET /api/health**. Healthy application + database returns HTTP 200:
 
 ```json
 {"success":true,"message":"Success","data":{"status":"UP","service":"brewskill-platform-backend"},"timestamp":"<ISO-8601 instant>"}
@@ -8,9 +8,18 @@ Only **GET /api/health** exists. Healthy application + database returns HTTP 200
 
 Database connectivity failure returns HTTP 503 with `success: false`,
 `code: SERVICE_UNAVAILABLE`, a safe message, path and timestamp. Health is readiness,
-not a domain endpoint. All other routes are denied (401 anonymous GET, 403 denied
-authenticated requests or missing CSRF). No auth endpoints or users exist.
+not a domain endpoint. UC-01 Slice 1 adds the exact authentication endpoints in
+[the authentication contract](uc01-authentication.md). All unfinished business APIs
+remain denied (401 anonymous GET, 403 denied authenticated requests or missing CSRF).
+The owner-approved [registration extension](uc01-registration.md) adds only the
+CSRF-protected account creation with no email verification; it does not expose UC-08 CRUD.
 
-Business APIs, DTOs, error codes, ownership rules and versioning await reviewed
-use-case plans. Do not expose JPA entities. The frontend API client consumes the
-envelope and preserves failure status; future login/CSRF support needs UC-01 design.
+Other business APIs await their use-case plans. Never expose JPA entities. The frontend
+client preserves the existing envelopes/failure statuses and accepts explicit bearer
+headers; the auth service obtains and submits the server-provided CSRF token.
+
+Current [role onboarding and Manager approval](uc01-onboarding.md) and [Google OIDC](uc01-google.md) extend the same identity contract.
+
+The [shared Profile contract](uc01-profile.md) extends existing current identity with
+real profile metadata and adds owner-only edit/password/avatar operations. All four
+completed roles use the same contract; no UC-08 user administration is exposed.

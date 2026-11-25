@@ -8,7 +8,9 @@ RUN ./mvnw -B -DskipTests package
 
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
-RUN addgroup -S brewskill && adduser -S brewskill -G brewskill
+RUN addgroup -S brewskill && adduser -S brewskill -G brewskill \
+    && mkdir -p /var/lib/brewskill/avatars \
+    && chown brewskill:brewskill /var/lib/brewskill/avatars
 COPY --from=build --chown=brewskill:brewskill /workspace/target/brewskill-platform-0.1.0-SNAPSHOT.jar app.jar
 USER brewskill
 EXPOSE 8080

@@ -26,8 +26,9 @@ remain the source of product scope; ownership does not change requirements or pr
 Each UC has exactly one primary owner. That owner delivers **frontend, backend,
 database changes, unit tests, relevant integration tests, API/design documentation,
 traceability and verification evidence**. Frontend and backend are not divided between
-members. The other member reviews the PR. All eight UCs are currently **TODO**;
-the existing technical/UI foundation does not implement them.
+members. The other member reviews the PR. Full UC acceptance remains pending;
+the existing technical/UI foundation does not implement them. Current implementation
+status is maintained in TASKS; UC-01 Slice 1 subsequently entered owner review.
 
 UC-08 stays in `identity`; no separate backend users module is required.
 Recommendations support UC-06 and belong to Cường in both existing `recommendation`
@@ -130,9 +131,24 @@ with real integration evidence before UC acceptance. A mock does not satisfy BR-
    both members' agreement. Do not reset shared databases to resolve conflicts.
 7. This documentation task does not create branches, PRs, remotes, commits, schema or deployment changes.
 
-Migration coordination ledger: **no business version is reserved or implemented**.
-The current migration directory contains only its readiness README. Future reservations
-must record version, UC, author, purpose, reservation/review evidence and applied/shared status.
+Migration ledger update, 2026-11-24: the owner explicitly waived pre-coding cross-member
+contract/shared-file approval and migration reservations for the current UC-01 task.
+This does not reallocate ownership or authorize other-member business edits. See the
+[authorization and implementation plan](../.agent/plans/uc01-authentication-plan.md).
+
+| Version | Scope / accountable owner | Provenance and purpose | Applied/shared evidence |
+|---|---|---|---|
+| V1 create identity | Historical artifact; original author unverified | Recovered unchanged from running JAR, checksum -1798850963; users/user_roles/auth_grants | Existing brewskill database already applied it on 2026-11-05; recovery matches checksum |
+| V2 secure identity access | UC-01 / Bich | Owner-authorized forward migration, ADMIN assignment and authorization version | Applied only in isolated Testcontainers/review stack during this task; existing brewskill remains V1; owner review pending |
+| V3 email verification | UC-01 Slice 1.5 / Bich | Owner-approved public registration extension; separate email state, hash-only tokens and request budgets | Verified in PostgreSQL Testcontainers and applied to review stack; old brewskill remains V1 |
+| V4 role onboarding | UC-01 workflow revision / Bich | Owner-authorized forward removal of verification-only schema; legacy defaults, onboarding contexts and audited Manager requests | Fresh/V3 upgrade tested; review application evidence in current report; old brewskill remains V1 |
+| V5 optional email/remediation | UC-01 / Bich | Owner final single-role/resume decision; nullable email, operator audit preparation | Forward-only; see current single-role evidence |
+| V6 single-role policy | UC-01 / Bich | Explicit conflict preflight, singleton role/default constraints and state invariants | Resolve conflicts only with owner authorization; see single-role evidence |
+| V7 self-service profile | UC-01 / Bich | Owner0552e11f authorizes nullable legacy date/new-account timestamp and private avatar metadata; coordination waiver applies | Applied to brewskill8080, checksum -338196088; V1-V6 unchanged; Cuong review pending |
+
+Never overwrite applied migrations. Other environments must verify their own
+history and version collisions before upgrade; future coordination follows the active
+owner instructions. See [Slice 1 verification](../.agent/reports/uc01-slice1-verification.md).
 
 ## Planned development phases
 

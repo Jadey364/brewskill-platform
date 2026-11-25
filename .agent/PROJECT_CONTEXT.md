@@ -1,15 +1,26 @@
 # BrewSkill project context
 
-Web-Based Barista Training & Competency Assessment Platform. Actors: BARISTA,
-TRAINER, MANAGER. Catalogue: UC-01 through UC-08 in `docs/requirements/use-cases`.
+Web-Based Barista Training & Competency Assessment Platform. Current owner-approved
+identity roles: BARISTA, TRAINER, MANAGER, ADMIN. Historical report actors remain
+unchanged pending academic reconciliation. Catalogue: UC-01 through UC-08 in `docs/requirements/use-cases`.
 Training recommendations are part of UC-06 support, not a new catalogue item.
 
 Competency Group → Skill → Assessment Criteria; training links competencies and
 assigned Baristas; authorized practice evidence is assessed by Trainers; weighted
 results drive gaps, recommendations and certification eligibility.
 
-Status: technical scaffold only. No login, role model, domain API/schema, upload,
-assessment, score calculation, analytics or certification is implemented.
+Status: owner-tested Slice1 password Sign In is preserved. The current owner
+workflow revision supersedes Slice1.5 email verification: role-free ACTIVE registration,
+NOT_SELECTED/PENDING_APPROVAL/COMPLETED onboarding, one-time hash-only challenges,
+exactly one assigned/active/default role after onboarding, optional registration
+email, ADMIN-only Manager approval and Spring Google OIDC. No role switching.
+V4 is immutable historical onboarding. V5/V6 prepare optional email/remediation
+and enforce single-role persistence; explicit owner-approved deletion resolves four
+legacy review conflicts. Request budgets and other accounts remain preserved. Historical Slice1/1.5 reports remain evidence for those dated builds.
+See [single-role plan](plans/uc01-single-role-plan.md) and
+[current evidence](reports/uc01-single-role-verification.md). Live Google,
+HTTPS, hosted CI, human review/merge and refresh/Remember Me/server logout remain
+unverified or deferred; no whole UC is DONE. Other business UCs remain unimplemented.
 
 Source report included at `docs/requirements/sources/POSE Report_Group 06.pdf`.
 It was inspected; the embedded Class Diagram is available, while linked full
@@ -22,6 +33,22 @@ Docker Compose / Nginx. Modular monolith. No product AI infrastructure.
 Responsibility source: [TEAM_ASSIGNMENTS](../docs/TEAM_ASSIGNMENTS.md).
 Võ Nguyễn Ngọc Bích owns UC-01/02/03/08 end to end; Trần Nguyễn Minh Cường owns
 UC-04/05/06/07 end to end, including both recommendation modules under UC-06.
-Shared infrastructure/contract changes follow that document and the Git workflow.
-All UCs remain TODO; technical/UI foundation evidence is tracked separately.
+The owner explicitly waived pre-coding cross-member approval/shared-contract and
+migration coordination for this UC-01 task on 2026-11-24. All other boundaries and
+Git/security/data safeguards remain mandatory; do not ask for that coordination again.
+See [UC-01 plan](plans/uc01-authentication-plan.md). No commit/push/PR/merge is authorized.
+UC-01 remains in progress; other UCs remain TODO. Foundation evidence is separate.
 GitHub identity mapping and full Class/Sequence alignment remain pending.
+
+## Current shared Profile and local ADMIN (2026-11-26)
+
+Owner attachment0552e11f authorizes shared /profile for all four completed roles,
+profile/password/avatar self-service and persistent dev-only ADMIN provisioning.
+Existing identity/JWT/version/CSRF/onboarding architecture is extended, not replaced.
+V7 adds nullable legacy created_at plus new-account DB timestamp, Google picture and
+private avatar key. Existing V1-V6 remain immutable. Local target is now brewskill
+at http://localhost:8080; old review-stack observations above are historical.
+See [plan](plans/uc01-profile-admin-plan.md), [API](../docs/api/uc01-profile.md),
+[local guide](../docs/development/LOCAL_ADMIN_PROFILE.md) and
+[verification](reports/uc01-profile-admin-verification.md). UC-01 stays IN_PROGRESS;
+other-member review, hosted CI, academic alignment and merge remain pending.

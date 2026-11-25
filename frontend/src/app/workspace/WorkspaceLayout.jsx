@@ -1,19 +1,22 @@
-import { Navigate, Outlet, useNavigate, useParams } from 'react-router-dom'
-import { Button, Select } from '../../components/ui/index.js'
+import { Outlet, useParams } from 'react-router-dom'
+import SharedUserMenu from '../../features/auth/SharedUserMenu.jsx'
 import DashboardLayout from '../layouts/DashboardLayout.jsx'
 import { roles, workspaceNavigation } from './navigation.js'
 import './workspace.css'
+import { useAuth } from '../../features/auth/useAuth.js'
+import AccessDenied from '../../features/auth/AccessDenied.jsx'
 
 export default function WorkspaceLayout() {
-  const { role: roleSlug } = useParams()
-  const navigate = useNavigate()
+  const { role: requestedRole } = useParams()
+  const { user } = useAuth()
+  const roleSlug = requestedRole ?? user.activeRoles[0].toLowerCase()
   const role = roles[roleSlug]
-  if (!role) return <Navigate to="/workspace/barista" replace />
+  if (!role || !user.activeRoles.includes(role.id)) return <DashboardLayout><AccessDenied /></DashboardLayout>
   return <DashboardLayout
     navigation={workspaceNavigation(role.id)}
     sidebarLabel={`${role.label} workspace`}
     breadcrumbs={[{ label: role.label, to: `/workspace/${roleSlug}` }, { label: 'BrewSkill' }]}
-    userMenu={<div className="workspace-user-menu"><span className="workspace-role-label">Viewing as</span><Select aria-label="View as role" value={roleSlug} onChange={event => navigate(`/workspace/${event.target.value}`)}>{Object.entries(roles).map(([slug, item]) => <option key={slug} value={slug}>{item.label}</option>)}</Select><Button to="/login" variant="secondary">Sign in</Button></div>}
-    footer={<span>Role selection is for display only; access control is not implemented.</span>}
+    userMenu={<SharedUserMenu />}
+    footer={<span>{role.id === 'ADMIN' ? 'Administration access' : 'Business pages currently display foundation sample data.'} · Access is checked by the server.</span>}
   ><Outlet context={{ role: role.id, label: role.label }} /></DashboardLayout>
 }

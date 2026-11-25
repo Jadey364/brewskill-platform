@@ -31,8 +31,11 @@ External gates are not completed tasks:
 - EXT-REMOTE: future repository/PR/push/CI execution explicitly authorized; no setup is performed here.
 
 The [five-phase plan](../docs/TEAM_ASSIGNMENTS.md#planned-development-phases) guides order.
-The current next step remains UC-01 planning after design/contract alignment; coordinate
-initial-account provisioning with UC-08 without implementing extra UC-08 scope in UC-01.
+UC-01 Slice 0 was audited on 2026-11-24; its [draft plan](plans/uc01-authentication-plan.md)
+records the owner's four-role/JWT/development-bootstrap decisions. The owner subsequently
+waived pre-coding coordination gates and authorized Slice 1 implementation. See the
+[audit evidence](reports/uc01-slice0-verification.md). Other use cases remain TODO;
+do not implement UC-08 administration as part of UC-01 bootstrap.
 
 
 ## Foundation
@@ -52,8 +55,8 @@ initial-account provisioning with UC-08 without implementing extra UC-08 scope i
 
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC01-P | UC-01 | Võ Nguyễn Ngọc Bích | P0 | FND-05, FND-06 | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. |
-| UC01-I | UC-01 | Võ Nguyễn Ngọc Bích | P1 | UC01-P, FND-06 | TODO | Complete frontend `auth` + backend `identity` + required versioned data/tests/docs. Approved credentials/session, account status, role selection and remember-me flows; use the agreed provisioning contract rather than inventing initial accounts. |
+| UC01-P | UC-01 | Bich | P0 | FND-05, FND-06 | IN_REVIEW | [Shared Profile/ADMIN plan](plans/uc01-profile-admin-plan.md), preserves final single-role decisions. Academic/other-member review pending. |
+| UC01-I | UC-01 | Bich | P1 | UC01-P, FND-06 | IN_PROGRESS | [Shared Profile/ADMIN evidence](reports/uc01-profile-admin-verification.md); real shared Profile/password/avatar and local ADMIN, preserves password/Google/Manager flows and historical reports. No role switching. [CI Flyway lifecycle diagnosis](reports/uc01-ci-flyway-verification.md) records owner-directed test isolation repair. Full UC acceptance and future session-management slice remain incomplete. |
 | UC01-V | UC-01 | Võ Nguyễn Ngọc Bích | P1 | UC01-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
 
 ## UC-02 — Manage Competency Models
