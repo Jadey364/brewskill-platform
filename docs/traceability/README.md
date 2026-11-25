@@ -1,11 +1,16 @@
 # Requirements → Use Case → Design → Code → Tests → Evidence
 
-The report is the source for business scope. All business rows below remain planned.
+The report and explicit owner decisions are the source for business scope. Full
+business UC acceptance remains pending; implemented slices are linked below.
 Technical health/security/render checks establish a foundation, not UC acceptance.
+UC-01 now has a [Slice 1 implementation trace](uc01-authentication.md); later slices
+and full UC acceptance remain pending. Other business rows remain planned.
+The separately approved [Slice 1.5 extension trace](uc01-registration.md) covers
+public email/password registration and verification; academic artifacts are unchanged.
 
 | Requirement | Use case | Sequence / Class design | Planned code boundaries | Tests / evidence | Status |
 |---|---|---|---|---|---|
-| FR-01 | UC-01 Authenticate User | Report p18; full sequence alignment pending | backend `identity`; frontend `auth` | Not implemented | Planned |
+| FR-01 | UC-01 Authenticate User | Report p18; external sequence alignment pending | backend `identity`; frontend `auth` | [Slice 1 trace and evidence](uc01-authentication.md) | Slice 1 implemented; full UC in progress |
 | FR-02 | UC-02 Manage Competency Models | Report p18; full sequence alignment pending | backend `competency`; frontend `competency` | Not implemented | Planned |
 | FR-03 | UC-03 Manage Training Programs | Report p18; full sequence alignment pending | backend `training`; frontend `training` | Not implemented | Planned |
 | FR-04 | UC-04 Submit Practice Evidence | Report p18; full sequence alignment pending | backend `practice`; frontend `practice` | Not implemented | Planned |
@@ -33,5 +38,14 @@ for the responsible member. Each UC owner maintains their requirement → UC →
 code → tests → evidence row, approved provider/consumer contracts and migration impact.
 The other member reviews the PR. Link authorization for any cross-owner business edit,
 actual approval and merged PR before UC DONE. Bích coordinates the index; this does not
-transfer Cường's UC evidence or implementation responsibility. All business rows above
-remain planned. Use the updated sequence-to-code and verification templates.
+transfer Cường's UC evidence or implementation responsibility. Only UC-01 Slice 1 has
+new implementation evidence; all other UCs remain planned. Use the sequence-to-code
+and verification templates without inferring full UC completion from a slice.
+
+Current owner-approved [UC-01 workflow revision](uc01-workflow-revision.md) supersedes conflicting earlier slice traces.
+
+Current final single-role implementation and actual rerun results: [report](../../.agent/reports/uc01-single-role-verification.md). Earlier counts/multi-role evidence are historical.
+
+[Shared Profile and local ADMIN trace](uc01-profile-admin.md) maps the current owner
+request to Identity/UI implementation and automated/live evidence. Historical UC-01
+slice traces remain unchanged.

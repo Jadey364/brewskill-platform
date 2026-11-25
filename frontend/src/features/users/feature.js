@@ -14,6 +14,5 @@ export const userFeature = {
     { key: 'users-new', path: 'users/new', title: 'Create user', kind: 'form', entityLabel: 'User', basePath: 'users', fields },
     { key: 'users-detail', path: 'users/:recordId', title: 'User details', kind: 'detail', rows: users, fields: [{ key: 'name', label: 'Full name' }, { key: 'email', label: 'Email' }, { key: 'role', label: 'Role' }, { key: 'status', label: 'Account status', format: 'status' }], editPath: 'users/:id/edit' },
     { key: 'users-edit', path: 'users/:recordId/edit', title: 'Edit user', kind: 'form', entityLabel: 'User', basePath: 'users', rows: users, fields },
-    { key: 'profile', path: 'profile', title: 'My profile', kind: 'detail', rows: users, fixedRecordId: 'user-1', fields: [{ key: 'name', label: 'Full name' }, { key: 'email', label: 'Email' }, { key: 'role', label: 'Role' }, { key: 'status', label: 'Account status', format: 'status' }] },
   ],
 }

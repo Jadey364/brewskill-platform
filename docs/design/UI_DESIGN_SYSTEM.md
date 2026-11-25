@@ -2,7 +2,8 @@
 
 Status: implemented foundation, v0.1, 2026-11-04. Applies to all future frontend
 work unless the project owner explicitly approves a design change. Business
-features and UC-01–UC-08 remain planned. Workspace values and records are illustrative sample data.
+features remain planned except UC-01 Slice 1 authentication. Full UC-01 is incomplete.
+Workspace business values and records are illustrative sample data.
 
 ## Application shell and routes
 
@@ -10,15 +11,23 @@ BrewSkill combines specialty-coffee warmth with the clarity of a professional
 training SaaS. Use restrained surfaces, strong hierarchy, quiet borders and
 purposeful accents. Avoid decorative cafe imagery and retail/storefront patterns.
 
-- / redirects to /workspace/barista.
-- /workspace/:role is the shared dashboard shell with role-specific menus and breadcrumbs.
+- / redirects to /login, then to the confirmed active-role workspace after sign-in.
+- /workspace/:role is a protected shared shell with role-specific menus and breadcrumbs.
 - Module routes live under the workspace, such as /workspace/trainer/assessments/pending
   and /workspace/manager/users.
-- /login is a nonfunctional form shell. Authentication and route authorization are not implemented.
-- Unknown paths show a workspace entry point.
+- /login authenticates through the backend; JWT is held in memory for the approved active role set.
+- /workspace/admin is an isolated administration shell, with only UC-01 Manager approval, no full UC-08 CRUD.
+- /register creates an ACTIVE role-free account and returns to Sign In; no email verification.
+- /onboarding uses a restricted memory context for Choose Your Role or Manager Approval Pending.
+- /workspace/admin/manager-requests provides the minimal ADMIN approval UI.
+- /auth/google/complete exchanges an HttpOnly one-time handoff then follows the same onboarding rules.
 
-Role switching is presentation-only and does not enforce permissions. Sample records are
-separate fixtures; forms do not persist data and media selection does not upload files.
+Exactly one approved role is active. Onboarding uses native single-choice radios;
+the global header shows username and a noninteractive role label. No role switching.
+Frontend guards complement server authorization; navigation never grants roles.
+Sample records remain separate fixtures; forms do not persist business data and media
+selection does not upload files. The mobile shell hides the full identity label using
+the existing user-menu-label convention; long desktop names are ellipsized.
 
 ## Source organization
 

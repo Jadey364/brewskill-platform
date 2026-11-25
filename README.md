@@ -4,19 +4,24 @@
 
 BrewSkill connects competency models, training programs, practice evidence, trainer
 assessment, analytics, recommendations and certification for BARISTA, TRAINER and
-MANAGER roles.
+MANAGER roles, with a separate ADMIN role for system access.
 
 ## Application foundation
 
-The application opens to a role-specific workspace. Each role menu exposes its main
+After sign-in, the application opens to the confirmed role-specific workspace. Each role menu exposes its main
 modules, with list, detail, form and overview shells using the shared design system.
 Local fixtures are labelled sample data and are not saved.
 
-The login route is a nonfunctional page shell. Workspace role selection is for
-navigation only and does not enforce access control. Module services are explicit
-unconnected interfaces. Authentication, business APIs, authorization, database
-operations, media storage, scoring, eligibility and certificate generation remain
-future work; no use case is considered implemented by these screens.
+UC-01 Slice 1 provides username/email password login, short-lived JWTs, current
+identity/account/version checks, protected navigation and development-only ADMIN
+provisioning. Full UC-01 remains incomplete: rotating refresh, Remember Me/server
+logout, live Google verification and acceptance/review remain pending. Other module services
+remain unconnected; media, scoring, eligibility and certification are future work.
+The current owner-approved [authentication revision](docs/api/uc01-authentication.md)
+adds role-free Sign Up with optional email, one-time single-role onboarding, ADMIN approval for MANAGER and real
+Spring Google OIDC integration. Custom email verification is removed by forward V4.
+Saved approved roles are reused on later sign-ins. [Current evidence](.agent/reports/uc01-single-role-verification.md)
+distinguishes local/provider-simulated tests from unverified live Google.
 
 ## Stack
 
@@ -29,18 +34,21 @@ future work; no use case is considered implemented by these screens.
 ## Run locally
 
 For Docker, use Docker Desktop with Linux containers, Docker Compose v2.20+ and
-PowerShell. From the repository root:
+PowerShell 7.2+ for key provisioning. From the repository root:
 
     .\scripts\Initialize-LocalEnvironment.ps1
+    .\scripts\Initialize-Authentication.ps1
     docker compose config --quiet
     docker compose -p brewskill up -d --build
     docker compose -p brewskill ps
     Invoke-RestMethod http://localhost:8080/api/health
 
-Open http://localhost:8080. The app starts in the Barista workspace; use the
-role selector to inspect Trainer and Manager menu structures. /login is only a
-layout shell. Unknown routes show a workspace link. No /ui design showcase routes
-are part of the application.
+Open http://localhost:8080. The app starts at /login. Add the AUTH_* entries from
+.env.example to existing ignored .env files, and follow the provisioning guide for
+an initial development ADMIN (bootstrap defaults disabled). Signing keys are required.
+Each completed account has exactly one approved role. No role-switch controls exist; editing a URL never grants a role. No /ui
+design showcase routes are part of the application. The isolated review stack for
+this task uses port 18080; an older running stack at 8080 was preserved.
 
 Stop the stack with docker compose -p brewskill down; the database volume is retained.
 
@@ -57,7 +65,9 @@ There are no business APIs connected to the module pages.
 ## Backend foundation
 
 GET /api/health reports database readiness. Other unfinished backend paths remain
-denied by default. PostgreSQL/Flyway contain no business schema or seed data.
+denied by default. Identity uses immutable V1-V3 and forward V4 onboarding migration;
+existing data and legacy grants are preserved. Tests use PostgreSQL Testcontainers
+and require Docker; no H2 migration acceptance is claimed.
 
 ## Architecture and design
 
@@ -67,7 +77,7 @@ for technical contracts; and components/ui/ for reusable primitives.
 
 The design system (docs/design/UI_DESIGN_SYSTEM.md) remains the UI contract. Read
 requirements, module assignments, design alignment and agent instructions before
-extending the foundation. The attached report's page-19 Class Diagram is conceptual;
+extending the foundation. The attached report's PDF-page-18 Class Diagram is conceptual;
 the full-resolution Sequence Diagram and physical ERD remain unapproved/unavailable.
 
 ## Team responsibilities

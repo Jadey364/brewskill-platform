@@ -3,9 +3,10 @@ server:
   servlet:
     context-path: /api
     session:
+      timeout: 5m
       cookie:
         http-only: true
-        secure: ${SESSION_COOKIE_SECURE:true}
+        secure: ${AUTH_COOKIE_SECURE:true}
         same-site: lax
   error:
     include-message: never
@@ -42,3 +43,27 @@ logging:
   level:
     root: INFO
     edu.hcmute.brewskill: INFO
+
+brewskill:
+  avatar:
+    directory: ${AVATAR_STORAGE_DIRECTORY:../private-assets/avatars}
+  google:
+    enabled: ${GOOGLE_OAUTH_ENABLED:false}
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    public-url: ${APP_PUBLIC_URL:http://localhost:8080}
+  registration:
+    register-limit-per-minute: ${REGISTRATION_LIMIT_PER_MINUTE:30}
+  auth:
+    issuer: ${AUTH_JWT_ISSUER:brewskill}
+    audience: ${AUTH_JWT_AUDIENCE:brewskill-api}
+    access-ttl: ${AUTH_ACCESS_TTL:5m}
+    private-key: ${AUTH_JWT_PRIVATE_KEY:}
+    public-key: ${AUTH_JWT_PUBLIC_KEY:}
+    cookie-secure: ${AUTH_COOKIE_SECURE:true}
+    bootstrap:
+      enabled: ${AUTH_BOOTSTRAP_ENABLED:false}
+      username: ${AUTH_BOOTSTRAP_USERNAME:}
+      email: ${AUTH_BOOTSTRAP_EMAIL:}
+      full-name: ${AUTH_BOOTSTRAP_FULL_NAME:}
+      password: ${AUTH_BOOTSTRAP_PASSWORD:}

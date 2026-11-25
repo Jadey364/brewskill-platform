@@ -35,7 +35,8 @@ Selected packaged backend libraries:
 - `spring-security-core-6.5.10.jar`
 
 Quality plugins: ArchUnit 1.4.1, Spotless 2.46.1 (Google Java Format 1.25.2 AOSP),
-JaCoCo 0.8.13, Maven Enforcer 3.6.2. JUnit 5/Mockito/H2 are test-only Boot-managed dependencies.
+JaCoCo 0.8.13, Maven Enforcer 3.6.2. JUnit 5/Mockito are test-only Boot-managed dependencies.
+The baseline H2 context test was replaced by PostgreSQL Testcontainers for UC-01.
 
 Compatible security maintenance changed reference-resolved Vite 8.2.2 → 8.3.5,
 Vitest 4.1.11 → 4.1.12 and refreshed transitive dependencies. A temporary npm 11.21.1
@@ -58,5 +59,39 @@ distributed license is at frontend/public/fonts/Inter-OFL.txt. No UI framework o
 runtime accessibility-checker dependency was added. The prior six moderate lint-tool
 advisories remain; the UI install reported no new high/critical findings.
 
-Current frontend verification is 18 tests, plus browser/accessibility evidence in
-the UI design-system verification report. Earlier foundation counts are historical.
+The UI foundation verification was 18 tests, plus browser/accessibility evidence in
+its report. These counts are historical. UC-01 Slice 1 on 2026-11-24 verifies 30
+frontend and 39 backend tests; see its verification report.
+
+## UC-01 Slice 1 dependency changes
+
+Added only the Boot-managed OAuth2 resource-server starter (including JOSE/JWT support)
+and replaced test-only H2 with Boot-managed PostgreSQL Testcontainers (resolved 1.21.4).
+No Spring Boot/platform upgrade or frontend manifest/lockfile change. Docker is now
+required for Maven integration/context verification. The dated 2026-11-24 npm audit
+found three moderate lint-tool findings, zero high/critical; no forced fix was applied.
+
+## UC-01 Slice 1.5 additions
+
+Only Boot-managed spring-boot-starter-mail is added; platform, frontend manifest and
+lockfile versions stay unchanged. Mailpit v1.34.0 is an explicit development Compose
+profile and disposable SMTP test container, selected from its official releases.
+Current verification:61 backend /45 frontend tests; see the Slice 1.5 report for real
+PostgreSQL/Mailpit/gateway/browser evidence and external-provider limitations.
+
+## Current workflow revision
+
+The Slice1.5 mail starter and dev-mail Compose service are removed. Added only the
+Boot-managed spring-boot-starter-oauth2-client for real Spring Google OIDC; no custom
+OAuth protocol. Frontend package/lock and platform versions unchanged. Historical
+counts above describe earlier builds; use the [current report](../../.agent/reports/uc01-workflow-revision-verification.md).
+
+## Shared Profile extension (2026-11-26)
+
+Only com.twelvemonkeys.imageio:imageio-webp:3.15.3 is added for real WebP decoding
+through ImageIO. JPEG/PNG use JDK readers; canonical output is PNG. No frontend
+manifest/lockfile or platform upgrade. Sources: [official releases](https://github.com/haraldk/TwelveMonkeys/releases),
+[format support](https://haraldk.github.io/TwelveMonkeys/). Maven verify passes with
+this dependency. npm ci retains three moderate existing development-tool advisories;
+no forced unrelated dependency update. Current88backend/68frontend results supersede
+dated counts above; see the Profile verification report.

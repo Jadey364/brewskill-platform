@@ -9,19 +9,20 @@ export class ApiError extends Error {
   }
 }
 
-// Authentication and CSRF integration will follow the approved UC-01 design.
 export async function apiRequest(path, options = {}) {
   if (!path.startsWith('/') || path.startsWith('//')) throw new TypeError('Use an API-relative path.')
+  const { accessToken, responseType, ...requestOptions } = options
   let response
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
-      ...options,
+      ...requestOptions,
       credentials: 'same-origin',
-      headers: { Accept: 'application/json', ...options.headers },
+      headers: { Accept: 'application/json', ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}), ...requestOptions.headers },
     })
   } catch {
     throw new ApiError('The platform is not reachable. Please try again shortly.')
   }
+  if (response.ok && responseType === 'blob') return response.blob()
   let payload
   try { payload = await response.json() } catch {
     throw new ApiError('The server returned an invalid response.', { status: response.status, code: 'INVALID_RESPONSE' })

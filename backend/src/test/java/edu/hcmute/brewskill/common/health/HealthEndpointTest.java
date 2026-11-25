@@ -10,10 +10,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import edu.hcmute.brewskill.common.config.SecurityConfig;
 import edu.hcmute.brewskill.common.health.controller.HealthController;
 import edu.hcmute.brewskill.common.health.service.HealthService;
+import edu.hcmute.brewskill.identity.config.AuthenticationProperties;
+import edu.hcmute.brewskill.identity.security.IdentityJwtAuthenticationConverter;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -23,6 +26,9 @@ import org.springframework.test.web.servlet.MockMvc;
 class HealthEndpointTest {
     @Autowired private MockMvc mvc;
     @MockitoBean private HealthService healthService;
+    @MockitoBean private JwtDecoder decoder;
+    @MockitoBean private IdentityJwtAuthenticationConverter identities;
+    @MockitoBean private AuthenticationProperties properties;
 
     @Test
     void healthIsPublicAndReturnsTheSuccessEnvelope() throws Exception {

@@ -1,9 +1,13 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:brewskill;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ''
+    url: jdbc:tc:postgresql:17-alpine:///brewskill_test
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    username: test
+    password: test
   jpa:
     hibernate:
       ddl-auto: validate
+
+brewskill:
+  avatar:
+    directory: target/test-avatars

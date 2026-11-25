@@ -2,30 +2,129 @@ package edu.hcmute.brewskill.common.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.hcmute.brewskill.common.response.ErrorResponse;
+import edu.hcmute.brewskill.identity.config.AuthenticationProperties;
+import edu.hcmute.brewskill.identity.security.IdentityJwtAuthenticationConverter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 @Configuration
 public class SecurityConfig {
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper mapper)
+    @Order(1)
+    SecurityFilterChain credentialEndpoints(
+            HttpSecurity http, ObjectMapper mapper, AuthenticationProperties properties)
             throws Exception {
-        return http.authorizeHttpRequests(
+        CookieCsrfTokenRepository csrf = new CookieCsrfTokenRepository();
+        csrf.setCookiePath("/api");
+        csrf.setCookieCustomizer(
+                cookie -> cookie.httpOnly(true).secure(properties.cookieSecure()).sameSite("Lax"));
+        // Keep credential/cookie endpoints outside resource-server CSRF exemptions.
+        return baseline(http, mapper)
+                .securityMatcher(
+                        "/auth/csrf",
+                        "/auth/login",
+                        "/auth/register",
+                        "/auth/onboarding",
+                        "/auth/onboarding/roles",
+                        "/auth/google/config",
+                        "/auth/google/exchange")
+                .csrf(config -> config.csrfTokenRepository(csrf))
+                .authorizeHttpRequests(
                         auth ->
-                                auth.requestMatchers(HttpMethod.GET, "/health")
+                                auth.requestMatchers(
+                                                HttpMethod.GET,
+                                                "/auth/csrf",
+                                                "/auth/onboarding",
+                                                "/auth/google/config")
+                                        .permitAll()
+                                        .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/auth/login",
+                                                "/auth/register",
+                                                "/auth/onboarding/roles",
+                                                "/auth/google/exchange")
                                         .permitAll()
                                         .anyRequest()
                                         .denyAll())
+                .build();
+    }
+
+    @Bean
+    @Order(2)
+    SecurityFilterChain resourceEndpoints(
+            HttpSecurity http,
+            ObjectMapper mapper,
+            JwtDecoder decoder,
+            IdentityJwtAuthenticationConverter identities)
+            throws Exception {
+        return baseline(http, mapper)
+                .authorizeHttpRequests(
+                        auth ->
+                                auth.requestMatchers(HttpMethod.GET, "/health")
+                                        .permitAll()
+                                        .requestMatchers(
+                                                "/auth/manager-requests",
+                                                "/auth/manager-requests/*/approve",
+                                                "/auth/manager-requests/*/reject")
+                                        .hasRole("ADMIN")
+                                        .requestMatchers(
+                                                HttpMethod.GET, "/auth/me", "/auth/me/avatar")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers(HttpMethod.PATCH, "/auth/me")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers(HttpMethod.POST, "/auth/me/password")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers(HttpMethod.PUT, "/auth/me/avatar")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers(HttpMethod.DELETE, "/auth/me/avatar")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .anyRequest()
+                                        .denyAll())
                 .csrf(Customizer.withDefaults())
+                .oauth2ResourceServer(
+                        oauth ->
+                                oauth.jwt(
+                                                jwt ->
+                                                        jwt.decoder(decoder)
+                                                                .jwtAuthenticationConverter(
+                                                                        identities))
+                                        .authenticationEntryPoint(
+                                                (request, response, exception) ->
+                                                        writeError(
+                                                                mapper,
+                                                                request,
+                                                                response,
+                                                                401,
+                                                                "UNAUTHORIZED",
+                                                                "Authentication is required."))
+                                        .accessDeniedHandler(
+                                                (request, response, exception) ->
+                                                        writeError(
+                                                                mapper,
+                                                                request,
+                                                                response,
+                                                                403,
+                                                                "FORBIDDEN",
+                                                                "Access is denied.")))
+                .build();
+    }
+
+    private HttpSecurity baseline(HttpSecurity http, ObjectMapper mapper) throws Exception {
+        return http.sessionManagement(
+                        session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .requestCache(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
@@ -49,8 +148,7 @@ public class SecurityConfig {
                                                                 response,
                                                                 403,
                                                                 "FORBIDDEN",
-                                                                "Access is denied.")))
-                .build();
+                                                                "Access is denied.")));
     }
 
     private static void writeError(
