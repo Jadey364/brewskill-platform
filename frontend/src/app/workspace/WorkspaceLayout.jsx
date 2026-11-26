@@ -1,4 +1,4 @@
-import { Outlet, useParams } from 'react-router-dom'
+import { Outlet, useLocation, useParams } from 'react-router-dom'
 import SharedUserMenu from '../../features/auth/SharedUserMenu.jsx'
 import DashboardLayout from '../layouts/DashboardLayout.jsx'
 import { roles, workspaceNavigation } from './navigation.js'
@@ -7,6 +7,7 @@ import { useAuth } from '../../features/auth/useAuth.js'
 import AccessDenied from '../../features/auth/AccessDenied.jsx'
 
 export default function WorkspaceLayout() {
+  const { pathname } = useLocation()
   const { role: requestedRole } = useParams()
   const { user } = useAuth()
   const roleSlug = requestedRole ?? user.activeRoles[0].toLowerCase()
@@ -17,6 +18,6 @@ export default function WorkspaceLayout() {
     sidebarLabel={`${role.label} workspace`}
     breadcrumbs={[{ label: role.label, to: `/workspace/${roleSlug}` }, { label: 'BrewSkill' }]}
     userMenu={<SharedUserMenu />}
-    footer={<span>{role.id === 'ADMIN' ? 'Administration access' : 'Business pages currently display foundation sample data.'} · Access is checked by the server.</span>}
+    footer={<span>{role.id === 'ADMIN' ? 'Administration access' : pathname.endsWith('/competencies/groups') ? 'Competency Models' : 'Business pages currently display foundation sample data.'} · Access is checked by the server.</span>}
   ><Outlet context={{ role: role.id, label: role.label }} /></DashboardLayout>
 }

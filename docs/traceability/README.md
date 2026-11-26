@@ -11,7 +11,7 @@ public email/password registration and verification; academic artifacts are unch
 | Requirement | Use case | Sequence / Class design | Planned code boundaries | Tests / evidence | Status |
 |---|---|---|---|---|---|
 | FR-01 | UC-01 Authenticate User | Report p18; external sequence alignment pending | backend `identity`; frontend `auth` | [Slice 1 trace and evidence](uc01-authentication.md) | Slice 1 implemented; full UC in progress |
-| FR-02 | UC-02 Manage Competency Models | Report p18; full sequence alignment pending | backend `competency`; frontend `competency` | Not implemented | Planned |
+| FR-02 | UC-02 Manage Competency Models | Report p18 and owner layout; full sequence alignment pending | backend `competency`; frontend `competency`; V8 | [Implementation trace](uc02-competency-models.md) | Implemented locally; review/CI/merge and downstream integration pending |
 | FR-03 | UC-03 Manage Training Programs | Report p18; full sequence alignment pending | backend `training`; frontend `training` | Not implemented | Planned |
 | FR-04 | UC-04 Submit Practice Evidence | Report p18; full sequence alignment pending | backend `practice`; frontend `practice` | Not implemented | Planned |
 | FR-05 | UC-05 Assess Performance | Report p18; full sequence alignment pending | backend `assessment`; frontend `assessment` | Not implemented | Planned |

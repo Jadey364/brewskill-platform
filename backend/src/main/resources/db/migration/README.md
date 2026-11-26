@@ -47,3 +47,12 @@ is deleted or reset. New files use a separate persistent avatar volume. V1-V6 un
 Local brewskill8080 now applied V1-V7 successfully; V7 checksum -338196088. The old
 review-only/current-V1 statements above describe historical runs. Fresh/upgrade and
 legacy-date assertions pass in SingleRoleMigrationTest; see current Profile report.
+
+## V8 competency models (2026-11-26)
+
+V8 adds competency_groups, competency_skills and competency_criteria for UC-02.
+Restrictive parent FKs, field/scale checks, criterion ordering, mutation versions
+and persistent assessment protection support real CRUD and future historical integrity.
+No competency fixture/assessment data is inserted. V1-V7 are unchanged.
+See docs/api/uc02-competency-models.md and the UC-02 verification report for
+the transaction-mandatory future assessment integration and its current limits.

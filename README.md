@@ -12,6 +12,10 @@ After sign-in, the application opens to the confirmed role-specific workspace. E
 modules, with list, detail, form and overview shells using the shared design system.
 Local fixtures are labelled sample data and are not saved.
 
+UC-02 now provides real competency group/skill/criteria CRUD for Trainer and Manager,
+with PostgreSQL persistence and the approved two-column Competency Models layout.
+Other business modules remain fixture previews.
+
 UC-01 Slice 1 provides username/email password login, short-lived JWTs, current
 identity/account/version checks, protected navigation and development-only ADMIN
 provisioning. Full UC-01 remains incomplete: rotating refresh, Remember Me/server
@@ -60,7 +64,10 @@ Stop the stack with docker compose -p brewskill down; the database volume is ret
     npm run check
 
 Vite serves at http://localhost:5173 and proxies /api to localhost:8085.
-There are no business APIs connected to the module pages.
+Competency Models (UC-02) uses real protected APIs and PostgreSQL persistence for
+Trainer and Manager. Other business module pages remain fixture previews. See the
+[UC-02 API and manual integration guide](docs/api/uc02-competency-models.md) and
+[local verification](.agent/reports/uc02-competency-models-verification.md).
 
 ## Backend foundation
 

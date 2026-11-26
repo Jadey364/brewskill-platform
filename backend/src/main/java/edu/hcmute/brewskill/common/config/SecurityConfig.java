@@ -91,6 +91,8 @@ public class SecurityConfig {
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
                                         .requestMatchers(HttpMethod.DELETE, "/auth/me/avatar")
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers("/competency/**")
+                                        .hasAnyRole("TRAINER", "MANAGER")
                                         .anyRequest()
                                         .denyAll())
                 .csrf(Customizer.withDefaults())

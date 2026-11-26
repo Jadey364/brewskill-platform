@@ -63,9 +63,9 @@ do not implement UC-08 administration as part of UC-01 bootstrap.
 
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC02-P | UC-02 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. |
-| UC02-I | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-P, UC01-V | TODO | Complete frontend `competency` + backend `competency` + required versioned data/tests/docs. Approved competency groups/skills/criteria/scales and deletion restrictions; stable read contracts for Cường. |
-| UC02-V | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
+| UC02-P | UC-02 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | IN_REVIEW | Owner-authorized [implementation plan](plans/uc02-competency-models-plan.md); full external diagrams, numeric BR-03 policy and other-member review remain pending. |
+| UC02-I | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-P, UC01-V | IN_REVIEW | Real frontend/backend/PostgreSQL CRUD, version/role validation, stable criteria and transaction-mandatory future assessment protection. [API](../docs/api/uc02-competency-models.md) and [trace](../docs/traceability/uc02-competency-models.md). No UC-03-08 consumer implementation. |
+| UC02-V | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-I | IN_PROGRESS | [Local verification](reports/uc02-competency-models-verification.md); hosted CI, other-member approval, real future assessment integration and authorized merge remain pending. Whole UC is not DONE. |
 
 ## UC-03 — Manage Training Programs
 
