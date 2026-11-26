@@ -31,7 +31,19 @@ components/ui primitive library and app/layouts PublicLayout/DashboardLayout.
 shows username and a passive role label; no role-switching controls. V5/V6 evolve
 only forward, preserving the applied V1-V4 checksums.
 
-## Shared Profile extension
+## UC-02 competency models (2026-11-26)
+
+The owner authorizes UC-02 on feature/uc02-competency-models from fetched main408ba08.
+The approved two-column layout replaces competency fixtures only. V8 adds the
+Group/Skill/AssessmentCriterion aggregate; public DTOs, service facade, row locks
+and explicit versions protect atomic edits and stable criterion IDs. Existing
+UC-01 identity and UI primitives remain authoritative. Assessment protection is a
+transaction-mandatory provider contract for future UC-05, not an implemented consumer.
+See [plan](plans/uc02-competency-models-plan.md) and
+[API](../docs/api/uc02-competency-models.md). BR-03 numeric policy and full academic
+sequence alignment remain pending. No other business module is changed.
+
+## Shared Profile implementation
 
 One protected /profile uses GET /api/auth/me and one IdentityMapper for actual profile
 data/sign-in methods. ProfileService resolves the authenticated owner, locks and checks

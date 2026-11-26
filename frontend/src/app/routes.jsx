@@ -13,6 +13,7 @@ import OnboardingPage from '../features/auth/OnboardingPage.jsx'
 import GoogleCompletePage from '../features/auth/GoogleCompletePage.jsx'
 import ProfilePage from '../features/auth/ProfilePage.jsx'
 import ManagerRequestsPage from '../features/auth/ManagerRequestsPage.jsx'
+import CompetencyModelsPage from '../features/competency/CompetencyModelsPage.jsx'
 import { modulePages } from '../features/moduleRegistry.js'
 
 export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, children: [
@@ -28,7 +29,7 @@ export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, child
       { index: true, element: <WorkspacePage /> },
       { path: 'profile', element: <Navigate to="/profile" replace /> },
       { path: 'manager-requests', element: <ModuleAccess roles={['ADMIN']}><ManagerRequestsPage /></ModuleAccess> },
-      ...modulePages.map(({ feature, page }) => ({ path: page.path, element: <ModuleAccess roles={pageRoles(feature, page)}><FeatureModulePage pageKey={page.key} /></ModuleAccess> })),
+      ...modulePages.map(({ feature, page }) => ({ path: page.path, element: <ModuleAccess roles={pageRoles(feature, page)}>{feature.id === 'competency' ? <CompetencyModelsPage /> : <FeatureModulePage pageKey={page.key} />}</ModuleAccess> })),
     ],
   }] },
   { path: '*', element: <NotFound /> },

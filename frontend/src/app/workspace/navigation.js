@@ -7,7 +7,7 @@ export const roles = {
   admin: { id: 'ADMIN', label: 'Administrator' },
 }
 
-// Preview-page visibility only; business APIs remain denied until their UCs exist.
+// Workspace visibility complements server-side authorization for implemented APIs.
 export function pageRoles(feature, page) {
   if (feature.id === 'users') return ['MANAGER']
   if (feature.id === 'practice') return ['BARISTA']

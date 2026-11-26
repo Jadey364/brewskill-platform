@@ -1,5 +1,13 @@
 # BrewSkill project context
 
+Current UC-02 implementation: the owner request dated 2026-11-26 authorizes the
+vertical slice on feature/uc02-competency-models, starting from fetched main408ba08.
+Competency models now have real protected CRUD, PostgreSQL V8, ordered criteria and
+the approved two-column UI. See [evidence](reports/uc02-competency-models-verification.md).
+Local implementation does not establish human review, hosted CI, merge or future
+UC-05 integration. Historical foundation/UC-02 TODO statements below are superseded
+for this implemented scope; unrelated UCs remain unchanged.
+
 Web-Based Barista Training & Competency Assessment Platform. Current owner-approved
 identity roles: BARISTA, TRAINER, MANAGER, ADMIN. Historical report actors remain
 unchanged pending academic reconciliation. Catalogue: UC-01 through UC-08 in `docs/requirements/use-cases`.
