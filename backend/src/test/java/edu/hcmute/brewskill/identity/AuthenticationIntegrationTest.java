@@ -266,8 +266,13 @@ class AuthenticationIntegrationTest {
         changed.replaceRoles(Set.of(Role.ADMIN));
         users.saveAndFlush(changed);
         String admin = token();
-        for (String path :
-                List.of("/users", "/practice", "/assessment", "/auth/refresh", "/auth/logout")) {
+        mvc.perform(
+                        get("/api/users")
+                                .contextPath("/api")
+                                .servletPath("/users")
+                                .header("Authorization", "Bearer " + admin))
+                .andExpect(status().isOk());
+        for (String path : List.of("/practice", "/assessment", "/auth/refresh", "/auth/logout")) {
             mvc.perform(
                             get("/api" + path)
                                     .contextPath("/api")
@@ -316,7 +321,11 @@ class AuthenticationIntegrationTest {
                                 get("/api" + path)
                                         .contextPath("/api")
                                         .header("Authorization", "Bearer " + access))
-                        .andExpect(status().isForbidden());
+                        .andExpect(
+                                status().is(
+                                                path.equals("/users") && role == Role.ADMIN
+                                                        ? 200
+                                                        : 403));
             if (role != Role.ADMIN)
                 mvc.perform(
                                 get("/api/auth/manager-requests")

@@ -1,12 +1,44 @@
 package edu.hcmute.brewskill.identity.dao;
 
+import edu.hcmute.brewskill.identity.domain.AccountStatus;
+import edu.hcmute.brewskill.identity.domain.Role;
+import edu.hcmute.brewskill.identity.dto.AccountStatistics;
 import edu.hcmute.brewskill.identity.entity.User;
+import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 public interface UserRepository extends JpaRepository<User, Long> {
+    @Query(
+            """
+            select u.id from User u
+            where (lower(u.fullName) like :pattern escape '!'
+                or lower(u.username) like :pattern escape '!'
+                or lower(u.email) like :pattern escape '!')
+            and (:role is null or :role member of u.roles)
+            and (:status is null or u.status = :status)
+            order by u.id
+            """)
+    Page<Long> findDirectoryIds(String pattern, Role role, AccountStatus status, Pageable pageable);
+
+    @EntityGraph(attributePaths = "roles")
+    @Query("select distinct u from User u where u.id in :ids")
+    List<User> findDirectoryAccounts(List<Long> ids);
+
+    @Query(
+            """
+            select new edu.hcmute.brewskill.identity.dto.AccountStatistics(
+                count(u),
+                coalesce(sum(case when u.status = edu.hcmute.brewskill.identity.domain.AccountStatus.ACTIVE then 1L else 0L end), 0L),
+                coalesce(sum(case when u.status = edu.hcmute.brewskill.identity.domain.AccountStatus.LOCKED then 1L else 0L end), 0L))
+            from User u
+            """)
+    AccountStatistics accountStatistics();
+
     @Query("select (count(u) > 0) from User u where u.username = :username or u.email = :email")
     boolean existsByUsernameOrEmail(String username, String email);
 
@@ -15,6 +47,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query(value = "select id from users where id = :id for update", nativeQuery = true)
     Optional<Long> lockIdentity(Long id);
+
+    /** Do not wait while holding another row: existing approval writers lock the actor first. */
+    @Query(value = "select id from users where id = :id for update nowait", nativeQuery = true)
+    Optional<Long> lockManagedIdentity(Long id);
 
     /** Serialize development bootstrap across application instances in one transaction. */
     @Query(value = "select 1 from pg_advisory_xact_lock(72431001)", nativeQuery = true)
