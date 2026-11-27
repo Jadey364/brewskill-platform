@@ -109,11 +109,25 @@ do not implement UC-08 administration as part of UC-01 bootstrap.
 
 ## UC-08 — Manage Users
 
+Current owner request (2026-11-27) supersedes the historical Manager/create/edit/
+temporary-password scope: ADMIN-only directory, statistics, search/filter,
+read-only details and lock/unlock. Existing feature/uc08-manage-users equals fetched
+origin/main1caa6cd and contains UC-01/UC-02 merges. S0 inspection and proposed
+[plan](plans/uc08-manage-users-plan.md), [API](../docs/api/uc08-manage-users.md) and
+[trace](../docs/traceability/uc08-manage-users.md) are prepared. Shared-contract/scope
+agreement was explicitly waived by the project/UC-08 owner on2026-11-27, who approved
+the plan/API/trace and shared-file scope (attachment1c6eb3b6). Implementation may proceed.
+See [S0 evidence](reports/uc08-s0-verification.md) and
+[implementation verification](reports/uc08-manage-users-verification.md).
+S1-S5 local work is complete: Maven 119 and frontend 96 tests pass, with actual
+localhost8080 UI/API/PostgreSQL evidence. Other-member review/CI/merge remain pending;
+whole-UC DONE is not claimed.
+
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC08-P | UC-08 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. |
-| UC08-I | UC-08 | Võ Nguyễn Ngọc Bích | P1 | UC08-P, UC01-V | TODO | Complete frontend `users` + backend `identity` + required versioned data/tests/docs. Approved account/role administration, uniqueness, temporary-password/provisioning and lock rules; prevent own active-session locking. |
-| UC08-V | UC-08 | Võ Nguyễn Ngọc Bích | P1 | UC08-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
+| UC08-P | UC-08 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | IN_REVIEW | Owner approved S0 and explicitly waived pre-coding coordination; other-member PR review and external diagram alignment remain pending. |
+| UC08-I | UC-08 | Võ Nguyễn Ngọc Bích | P1 | UC08-P, UC01-V | IN_REVIEW | Implemented approved Admin-only frontend/users and backend/identity scope; no migration; 119 backend/96 frontend tests and actual localhost:8080 evidence pass. No creation/deletion/editing/role reassignment. Cuong PR review pending. |
+| UC08-V | UC-08 | Võ Nguyễn Ngọc Bích | P1 | UC08-I | IN_PROGRESS | Local success/alternate/exception/security/concurrency/regression/API/UI/PostgreSQL checks and English documentation complete. Hosted CI, other-member PR approval, academic alignment and authorized merge remain pending. |
 
 ## Integration
 

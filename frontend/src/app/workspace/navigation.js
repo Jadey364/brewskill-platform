@@ -9,7 +9,7 @@ export const roles = {
 
 // Workspace visibility complements server-side authorization for implemented APIs.
 export function pageRoles(feature, page) {
-  if (feature.id === 'users') return ['MANAGER']
+  if (feature.id === 'users') return ['ADMIN']
   if (feature.id === 'practice') return ['BARISTA']
   if (feature.id === 'assessment') return ['TRAINER']
   if (feature.id === 'competency') return ['TRAINER', 'MANAGER']
@@ -23,7 +23,8 @@ export function pageRoles(feature, page) {
 const navigationByRole = {
   BARISTA: [['training', 'training-programs'], ['practice', 'assigned-tasks'], ['analytics', 'analytics-overview'], ['recommendation', 'recommendations'], ['certification', 'certifications']],
   TRAINER: [['competency', 'competency-groups'], ['training', 'training-programs'], ['assessment', 'pending-assessments'], ['analytics', 'analytics-people'], ['recommendation', 'recommendations'], ['certification', 'certifications'], ['certification', 'certification-eligible']],
-  MANAGER: [['users', 'users-list'], ['competency', 'competency-groups'], ['training', 'training-programs'], ['analytics', 'analytics-people'], ['certification', 'certifications'], ['certification', 'certification-eligible']],
+  MANAGER: [['competency', 'competency-groups'], ['training', 'training-programs'], ['analytics', 'analytics-people'], ['certification', 'certifications'], ['certification', 'certification-eligible']],
+  ADMIN: [['users', 'users-list']],
 }
 
 const icons = { users: 'info', competency: 'layers', training: 'cup', practice: 'box', assessment: 'check', analytics: 'panel', recommendation: 'layers', certification: 'box' }

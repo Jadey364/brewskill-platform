@@ -67,11 +67,10 @@ it('shows role-specific Trainer assessment and analytics areas', async () => {
   expect(screen.getByRole('link', { name: 'Barista Progress' }).getAttribute('href')).toBe('/workspace/trainer/analytics/baristas')
 })
 
-it('shows Manager user management and opens a sample user detail', async () => {
+it('denies obsolete Manager user management access', async () => {
   await authenticatedRoute('MANAGER', '/workspace/manager/users')
-  fireEvent.click(screen.getAllByRole('link', { name: 'View details' })[0])
-  expect(await screen.findByRole('heading', { level: 1, name: 'User details' })).toBeTruthy()
-  expect(screen.getByText('linh@example.test')).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Access denied' })).toBeTruthy()
+  expect(screen.queryByRole('link', { name: 'User Management' })).toBeNull()
 })
 
 it('keeps practice file selection local and sends no upload', async () => {

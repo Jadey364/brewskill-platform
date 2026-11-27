@@ -76,6 +76,17 @@ public class SecurityConfig {
                                 auth.requestMatchers(HttpMethod.GET, "/health")
                                         .permitAll()
                                         .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/users",
+                                                "/users/statistics",
+                                                "/users/{id}")
+                                        .hasRole("ADMIN")
+                                        .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/users/{id}/lock",
+                                                "/users/{id}/unlock")
+                                        .hasRole("ADMIN")
+                                        .requestMatchers(
                                                 "/auth/manager-requests",
                                                 "/auth/manager-requests/*/approve",
                                                 "/auth/manager-requests/*/reject")
