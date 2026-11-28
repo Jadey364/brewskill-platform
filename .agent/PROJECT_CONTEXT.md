@@ -8,6 +8,10 @@ Local implementation does not establish human review, hosted CI, merge or future
 UC-05 integration. Historical foundation/UC-02 TODO statements below are superseded
 for this implemented scope; unrelated UCs remain unchanged.
 
+UC-07 certification management is implemented locally with a placeholder
+`analytics` table; real integration with UC-05/UC-06 assessment results is
+pending. See [UC-07 evidence](reports/uc07-manage-certifications-verification.md).
+
 Web-Based Barista Training & Competency Assessment Platform. Current owner-approved
 identity roles: BARISTA, TRAINER, MANAGER, ADMIN. Historical report actors remain
 unchanged pending academic reconciliation. Catalogue: UC-01 through UC-08 in `docs/requirements/use-cases`.

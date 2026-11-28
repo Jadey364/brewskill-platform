@@ -11,7 +11,7 @@ All rows are **planned, not implemented**. Report page references point to the
 | UC-04 | Submit Practice Evidence | BARISTA | 12–13 | practice | practice | Trần Nguyễn Minh Cường |
 | UC-05 | Assess Performance | TRAINER | 13–14 | assessment | assessment | Trần Nguyễn Minh Cường |
 | UC-06 | View Competency Analytics | BARISTA, TRAINER, MANAGER | 14–15 | analytics, recommendation | analytics, recommendation | Trần Nguyễn Minh Cường |
-| UC-07 | Manage Certifications | TRAINER, MANAGER | 15–16 | certification | certification | Trần Nguyễn Minh Cường |
+| UC-07 | Manage Certifications | TRAINER, MANAGER | 15–16 | certification | certification | Trần Nguyễn Minh Cường | Implemented locally; review pending |
 | UC-08 | Manage Users | MANAGER | 16–17 | identity | users | Võ Nguyễn Ngọc Bích |
 
 FR-01–FR-07 correspond to UC-01–UC-07. User administration is explicitly described
