@@ -23,8 +23,7 @@ public class Certificate {
     @Column(length = 2000, nullable = false)
     private String comments;
 
-    protected Certificate() {
-    }
+    protected Certificate() {}
 
     public Certificate(Long baristaId, Long issuedById, Instant issueDate, String comments) {
         this.baristaId = Objects.requireNonNull(baristaId);

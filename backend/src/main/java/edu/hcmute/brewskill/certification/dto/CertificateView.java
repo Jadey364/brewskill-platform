@@ -10,5 +10,4 @@ public record CertificateView(
         Long issuedById,
         String issuedByName,
         Instant issueDate,
-        String comments) {
-}
+        String comments) {}

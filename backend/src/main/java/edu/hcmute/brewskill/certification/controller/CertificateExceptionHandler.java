@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice(assignableTypes = CertificateController.class)
 public class CertificateExceptionHandler {
     @ExceptionHandler(CertificateFailure.class)
-    public ResponseEntity<ErrorResponse> handleFailure(CertificateFailure ex, HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleFailure(
+            CertificateFailure ex, HttpServletRequest request) {
         return ResponseEntity.status(ex.getStatus())
                 .body(ErrorResponse.of(ex.getCode(), ex.getMessage(), request.getRequestURI()));
     }

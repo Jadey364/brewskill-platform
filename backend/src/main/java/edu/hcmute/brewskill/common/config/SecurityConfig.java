@@ -32,7 +32,7 @@ public class SecurityConfig {
         csrf.setCookiePath("/api");
         csrf.setCookieCustomizer(
                 cookie -> cookie.httpOnly(true).secure(properties.cookieSecure()).sameSite("Lax"));
-        
+
         return baseline(http, mapper)
                 .securityMatcher(
                         "/auth/csrf",
@@ -92,7 +92,8 @@ public class SecurityConfig {
                                                 "/auth/manager-requests/*/approve",
                                                 "/auth/manager-requests/*/reject")
                                         .hasRole("ADMIN")
-                                        .requestMatchers(HttpMethod.GET, "/auth/me", "/auth/me/avatar")
+                                        .requestMatchers(
+                                                HttpMethod.GET, "/auth/me", "/auth/me/avatar")
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
                                         .requestMatchers(HttpMethod.PATCH, "/auth/me")
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
@@ -104,7 +105,8 @@ public class SecurityConfig {
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
                                         .requestMatchers("/competency/**")
                                         .hasAnyRole("TRAINER", "MANAGER")
-                                        .requestMatchers("/certificates/**") // <-- This is the key rule
+                                        .requestMatchers(
+                                                "/certificates/**") // <-- This is the key rule
                                         .authenticated()
                                         .anyRequest()
                                         .denyAll())
