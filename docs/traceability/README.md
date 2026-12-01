@@ -16,7 +16,7 @@ public email/password registration and verification; academic artifacts are unch
 | FR-04 | UC-04 Submit Practice Evidence | Report p18; full sequence alignment pending | backend `practice`; frontend `practice` | Not implemented | Planned |
 | FR-05 | UC-05 Assess Performance | Report p18; full sequence alignment pending | backend `assessment`; frontend `assessment` | Not implemented | Planned |
 | FR-06 | UC-06 View Competency Analytics | Report p18; full sequence alignment pending | backend `analytics, recommendation`; frontend `analytics, recommendation` | Not implemented | Planned |
-| FR-07 | UC-07 Manage Certifications | Report p18; full sequence alignment pending | backend `certification`; frontend `certification` | Not implemented | Planned |
+| FR-07 | UC-07 Manage Certifications | Report p18; external sequence alignment pending | backend `certification`; frontend `certification`; V9 | [Implementation trace](uc07-manage-certifications.md) | Implemented locally; review/CI/merge and downstream integration pending |
 | UC-08 report specification | UC-08 Manage Users | Report p18; full sequence alignment pending | backend `identity`; frontend `users` | Not implemented | Planned |
 | Foundation task | Technical readiness | [Architecture](../architecture/README.md) | common health/config/response; app/shared | Backend context/health/security/ArchUnit; frontend render/client; [verification](../../.agent/reports/foundation-verification.md) | Foundation only |
 

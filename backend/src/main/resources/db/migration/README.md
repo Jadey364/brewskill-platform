@@ -56,3 +56,11 @@ and persistent assessment protection support real CRUD and future historical int
 No competency fixture/assessment data is inserted. V1-V7 are unchanged.
 See docs/api/uc02-competency-models.md and the UC-02 verification report for
 the transaction-mandatory future assessment integration and its current limits.
+
+## V9 certifications (2026-11-28)
+V9 adds `certificates` table for UC-07 with `barista_id`, `issued_by_id`,
+`issue_date`, and `comments`. Restrictive FKs to `users` table; indexed on
+`barista_id` for efficient listing.
+Also creates a placeholder `analytics` table (`user_id` PK, `competency_score`)
+for UC-07 eligibility checks. UC-05/UC-06 will populate or replace this table
+with actual assessment calculations.

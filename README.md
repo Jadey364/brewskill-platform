@@ -12,9 +12,11 @@ After sign-in, the application opens to the confirmed role-specific workspace. E
 modules, with list, detail, form and overview shells using the shared design system.
 Local fixtures are labelled sample data and are not saved.
 
-UC-02 now provides real competency group/skill/criteria CRUD for Trainer and Manager,
-with PostgreSQL persistence and the approved two-column Competency Models layout.
-Other business modules remain fixture previews.
+UC-02 now provides real competency group/skill/criteria CRUD for Trainer and
+Manager, with PostgreSQL persistence and the approved two-column Competency
+Models layout. UC-07 provides real certification eligibility checks and
+issuance for Trainer and Manager, with PostgreSQL persistence and the approved
+two-tab Certifications layout. Other business modules remain fixture previews.
 
 UC-01 Slice 1 provides username/email password login, short-lived JWTs, current
 identity/account/version checks, protected navigation and development-only ADMIN

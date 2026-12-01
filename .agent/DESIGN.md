@@ -43,6 +43,18 @@ See [plan](plans/uc02-competency-models-plan.md) and
 [API](../docs/api/uc02-competency-models.md). BR-03 numeric policy and full academic
 sequence alignment remain pending. No other business module is changed.
 
+## UC-07 certifications (2026-11-28)
+
+The owner authorizes UC-07 on `feature/uc07-certifications`.
+V9 adds the `certificates` aggregate and placeholder `analytics` table; public
+DTOs, service facade and role checks protect atomic issuance. Existing UC-01
+identity and UI primitives remain authoritative. Placeholder analytics will be
+replaced by UC-05/UC-06 real integration.
+See [plan](plans/uc07-manage-certifications-plan.md) and
+[API](../docs/api/uc07-manage-certifications.md).
+BR-03 numeric policy and full academic sequence alignment remain pending.
+No other business module is changed.
+
 ## Shared Profile implementation
 
 One protected /profile uses GET /api/auth/me and one IdentityMapper for actual profile

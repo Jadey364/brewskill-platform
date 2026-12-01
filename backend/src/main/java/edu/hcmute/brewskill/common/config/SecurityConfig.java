@@ -22,6 +22,7 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 @Configuration
 public class SecurityConfig {
+
     @Bean
     @Order(1)
     SecurityFilterChain credentialEndpoints(
@@ -31,7 +32,7 @@ public class SecurityConfig {
         csrf.setCookiePath("/api");
         csrf.setCookieCustomizer(
                 cookie -> cookie.httpOnly(true).secure(properties.cookieSecure()).sameSite("Lax"));
-        // Keep credential/cookie endpoints outside resource-server CSRF exemptions.
+
         return baseline(http, mapper)
                 .securityMatcher(
                         "/auth/csrf",
@@ -104,6 +105,9 @@ public class SecurityConfig {
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
                                         .requestMatchers("/competency/**")
                                         .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                "/certificates/**") // <-- This is the key rule
+                                        .authenticated()
                                         .anyRequest()
                                         .denyAll())
                 .csrf(Customizer.withDefaults())

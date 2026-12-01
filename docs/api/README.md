@@ -23,3 +23,6 @@ Current [role onboarding and Manager approval](uc01-onboarding.md) and [Google O
 The [shared Profile contract](uc01-profile.md) extends existing current identity with
 real profile metadata and adds owner-only edit/password/avatar operations. All four
 completed roles use the same contract; no UC-08 user administration is exposed.
+
+The [UC-07 certification contract](uc07-manage-certifications.md) extends the
+system with eligibility checks and certificate issuance for Trainers/Managers.

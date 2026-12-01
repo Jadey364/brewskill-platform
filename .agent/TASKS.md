@@ -103,9 +103,9 @@ do not implement UC-08 administration as part of UC-01 bootstrap.
 
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC07-P | UC-07 | Trần Nguyễn Minh Cường | P2 | FND-08, UC06-P | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. |
-| UC07-I | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-P, FND-08, UC06-V | TODO | Complete frontend `certification` + backend `certification` + required versioned data/tests/docs. Approved eligibility thresholds, issue/list/download certificate flows and ineligible-user handling. |
-| UC07-V | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
+| UC07-P | UC-07 | Trần Nguyễn Minh Cường | P2 | FND-08, UC06-P | IN_REVIEW | Owner-authorized [implementation plan](plans/uc07-manage-certifications-plan.md); full external diagrams and other-member review remain pending. |
+| UC07-I | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-P, FND-08, UC06-V | IN_REVIEW | Real frontend/backend/PostgreSQL CRUD, eligibility threshold, role validation, two-tab UI. [API](../docs/api/uc07-manage-certifications.md) and [trace](../docs/traceability/uc07-manage-certifications.md). Uses placeholder analytics table; UC-05/UC-06 integration pending. |
+| UC07-V | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-I | IN_PROGRESS | [Local verification](reports/uc07-manage-certifications-verification.md); hosted CI, other-member approval, real UC-05/UC-06 integration and authorized merge remain pending. Whole UC is not DONE. |
 
 ## UC-08 — Manage Users
 
