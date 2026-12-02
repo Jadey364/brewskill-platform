@@ -38,6 +38,11 @@ public class CompetencyController {
         return ApiResponse.success(competency.listSkills(id));
     }
 
+    @GetMapping("/skills")
+    public ApiResponse<List<SkillView>> allSkills() {
+        return ApiResponse.success(competency.listAllSkills());
+    }
+
     @PostMapping("/groups/{id}/skills")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<SkillView> createSkill(

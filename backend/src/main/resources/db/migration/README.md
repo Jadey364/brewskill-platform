@@ -62,5 +62,15 @@ V9 adds `certificates` table for UC-07 with `barista_id`, `issued_by_id`,
 `issue_date`, and `comments`. Restrictive FKs to `users` table; indexed on
 `barista_id` for efficient listing.
 Also creates a placeholder `analytics` table (`user_id` PK, `competency_score`)
-for UC-07 eligibility checks. UC-05/UC-06 will populate or replace this table
-with actual assessment calculations.
+for UC-07 eligibility checks. UC-05 populates this table with real assessment
+data.
+
+## V10 practice and assessments (2026-12-02)
+V10 adds practice_evidence, assessments, and criterion_scores tables for
+UC-04/UC-05.
+practice_evidence: Barista practice evidence with skill, file URL, notes, status.
+assessments: Trainer assessments with total score, feedback, linked to evidence.
+criterion_scores: Individual criterion scores within assessments.
+Restrictive FKs to users, competency_skills, competency_criteria, and
+practice_evidence.
+Indexed on barista_id, status, and assessment_id for efficient queries.

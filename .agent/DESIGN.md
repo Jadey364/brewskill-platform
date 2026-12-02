@@ -38,18 +38,45 @@ The approved two-column layout replaces competency fixtures only. V8 adds the
 Group/Skill/AssessmentCriterion aggregate; public DTOs, service facade, row locks
 and explicit versions protect atomic edits and stable criterion IDs. Existing
 UC-01 identity and UI primitives remain authoritative. Assessment protection is a
-transaction-mandatory provider contract for future UC-05, not an implemented consumer.
+transaction-mandatory provider contract consumed by the UC-05 assessment service.
+The consumer calls `protectForAssessment()` within the same transaction before
+saving assessment scores, preserving historical competency integrity.
 See [plan](plans/uc02-competency-models-plan.md) and
 [API](../docs/api/uc02-competency-models.md). BR-03 numeric policy and full academic
 sequence alignment remain pending. No other business module is changed.
 
+## UC-04 practice evidence (2026-12-02)
+
+The owner authorizes UC-04 barebone on feature/uc04-practice-evidence.
+V10 adds practice_evidence table; public DTOs, service facade and role checks
+protect atomic submission. Existing UC-01 identity and UI primitives remain authoritative.
+File upload/storage (FND-07), enrollment validation (UC-03), and media validation
+are not implemented; current implementation uses URL references only.
+See [plan](plans/uc04-submit-practice-evidence-plan.md) and
+[API](../docs/api/uc04-submit-practice-evidence.md).
+BR-01 enrollment validation remains pending. No other business module is changed.
+
+## UC-05 assess performance (2026-12-02)
+
+The owner authorizes UC-05 on feature/uc05-assess-performance.
+V10 adds assessments and criterion_scores tables; public DTOs, service facade,
+skill protection via CompetencyAssessmentCatalog, and role checks protect atomic
+assessment creation. Existing UC-01 identity and UI primitives remain authoritative.
+Assessment service calls protectForAssessment() within the same transaction
+(MANDATORY propagation), validates all criteria are scored, marks evidence as ASSESSED,
+and recalculates barista's average competency score in analytics table (completes UC-07).
+See [plan](plans/uc05-assess-performance-plan.md) and
+[API](../docs/api/uc05-assess-performance.md).
+BR-02 Trainer scope validation and BR-03 weighted scoring remain pending.
+No other business module is changed.
+
 ## UC-07 certifications (2026-11-28)
 
-The owner authorizes UC-07 on `feature/uc07-certifications`.
-V9 adds the `certificates` aggregate and placeholder `analytics` table; public
+The owner authorizes UC-07 on feature/uc07-certifications.
+V9 adds the certificates aggregate and placeholder analytics table; public
 DTOs, service facade and role checks protect atomic issuance. Existing UC-01
-identity and UI primitives remain authoritative. Placeholder analytics will be
-replaced by UC-05/UC-06 real integration.
+identity and UI primitives remain authoritative. UC-05 now populates the analytics
+table with real assessment data, completing the UC-07 eligibility loop.
 See [plan](plans/uc07-manage-certifications-plan.md) and
 [API](../docs/api/uc07-manage-certifications.md).
 BR-03 numeric policy and full academic sequence alignment remain pending.

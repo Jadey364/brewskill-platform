@@ -103,11 +103,16 @@ public class SecurityConfig {
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
                                         .requestMatchers(HttpMethod.DELETE, "/auth/me/avatar")
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers("/competency/skills")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER")
                                         .requestMatchers("/competency/**")
                                         .hasAnyRole("TRAINER", "MANAGER")
-                                        .requestMatchers(
-                                                "/certificates/**") // <-- This is the key rule
+                                        .requestMatchers("/certificates/**")
                                         .authenticated()
+                                        .requestMatchers("/practice/**")
+                                        .authenticated() // Barista submits, Trainer views
+                                        .requestMatchers("/assessments/**")
+                                        .hasRole("TRAINER") // Only Trainer assesses
                                         .anyRequest()
                                         .denyAll())
                 .csrf(Customizer.withDefaults())
