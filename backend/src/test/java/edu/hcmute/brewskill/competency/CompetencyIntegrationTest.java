@@ -624,7 +624,7 @@ class CompetencyIntegrationTest {
                 var previous = jdbc.queryForList(
                         "SELECT version,checksum FROM " + schema + ".flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank");
                 
-                new org.springframework.transaction.support.TransactionTemplate(transactions)
+                new org.springframework.transaction.support.TransactionTemplate(manager)
                         .executeWithoutResult(state -> {
                         jdbc.execute("SET LOCAL search_path TO " + schema);
                         jdbc.update(
