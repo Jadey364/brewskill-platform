@@ -75,7 +75,7 @@ it('denies obsolete Manager user management access', async () => {
 
 it('keeps practice file selection local and sends no upload', async () => {
   await authenticatedRoute('BARISTA', '/workspace/barista/practice/submissions/new')
-  expect(screen.getByLabelText('Image or video evidence')).toBeTruthy()
+  expect(screen.getByLabelText('File URL')).toBeTruthy()
   expect(screen.getByLabelText('Image or video evidence').getAttribute('accept')).toBe('image/jpeg,video/mp4')
   fireEvent.click(screen.getByRole('button', { name: 'Check submission fields' }))
   expect(screen.getByRole('status').textContent).toContain('No evidence was uploaded or saved')

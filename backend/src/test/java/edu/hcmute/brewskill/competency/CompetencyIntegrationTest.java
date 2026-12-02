@@ -607,60 +607,63 @@ class CompetencyIntegrationTest {
     @Test
     void upgradesV7WithoutChangingExistingIdentityDataOrMigrationHistory() {
         String schema = "uc02_v7_upgrade_test";
-        var history =
-                jdbc.queryForList(
-                        "SELECT version,checksum FROM public.flyway_schema_history ORDER BY installed_rank");
+        
+        // Dynamically capture the current public history
+        var history = jdbc.queryForList(
+                "SELECT version,checksum FROM public.flyway_schema_history ORDER BY installed_rank");
+
         try {
-            org.flywaydb.core.Flyway.configure()
-                    .dataSource(dataSource)
-                    .schemas(schema)
-                    .defaultSchema(schema)
-                    .target("7")
-                    .load()
-                    .migrate();
-            var previous =
-                    jdbc.queryForList(
-                            "SELECT version,checksum FROM "
-                                    + schema
-                                    + ".flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank");
-            new TransactionTemplate(manager)
-                    .executeWithoutResult(
-                            state -> {
-                                jdbc.execute("SET LOCAL search_path TO " + schema);
-                                jdbc.update(
-                                        "INSERT INTO users(username,password_hash,full_name,status) VALUES ('uc02.upgrade','synthetic-upgrade-hash','Legacy identity','ACTIVE')");
-                            });
-            org.flywaydb.core.Flyway.configure()
-                    .dataSource(dataSource)
-                    .schemas(schema)
-                    .defaultSchema(schema)
-                    .load()
-                    .migrate();
-            assertThat(
-                            jdbc.queryForObject(
-                                    "SELECT password_hash FROM "
-                                            + schema
-                                            + ".users WHERE username='uc02.upgrade'",
-                                    String.class))
-                    .isEqualTo("synthetic-upgrade-hash");
-            assertThat(
-                            jdbc.queryForList(
-                                    "SELECT version,checksum FROM "
-                                            + schema
-                                            + ".flyway_schema_history WHERE version < '8' ORDER BY installed_rank"))
-                    .isEqualTo(previous);
-            assertThat(
-                            jdbc.queryForObject(
-                                    "SELECT count(*) FROM " + schema + ".competency_groups",
-                                    Long.class))
-                    .isZero();
-        } finally {
-            jdbc.execute("DROP SCHEMA IF EXISTS " + schema + " CASCADE");
-        }
-        assertThat(jdbc.queryForObject("SELECT current_schema", String.class)).isEqualTo("public");
-        assertThat(
+                org.flywaydb.core.Flyway.configure()
+                        .dataSource(dataSource)
+                        .schemas(schema)
+                        .defaultSchema(schema)
+                        .target("7")
+                        .load()
+                        .migrate();
+
+                var previous = jdbc.queryForList(
+                        "SELECT version,checksum FROM " + schema + ".flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank");
+                
+                new org.springframework.transaction.support.TransactionTemplate(transactions)
+                        .executeWithoutResult(state -> {
+                        jdbc.execute("SET LOCAL search_path TO " + schema);
+                        jdbc.update(
+                                "INSERT INTO users(username,password_hash,full_name,status) VALUES ('uc02.upgrade','synthetic-upgrade-hash','Legacy identity','ACTIVE')");
+                        });
+
+                org.flywaydb.core.Flyway.configure()
+                        .dataSource(dataSource)
+                        .schemas(schema)
+                        .defaultSchema(schema)
+                        .load()
+                        .migrate();
+
+                assertThat(
+                        jdbc.queryForObject(
+                                "SELECT password_hash FROM " + schema + ".users WHERE username='uc02.upgrade'",
+                                String.class))
+                        .isEqualTo("synthetic-upgrade-hash");
+
+                assertThat(
                         jdbc.queryForList(
-                                "SELECT version,checksum FROM public.flyway_schema_history ORDER BY installed_rank"))
+                                "SELECT version,checksum FROM " + schema + ".flyway_schema_history WHERE version < '8' ORDER BY installed_rank"))
+                        .isEqualTo(previous);
+
+                assertThat(
+                        jdbc.queryForObject(
+                                "SELECT count(*) FROM " + schema + ".competency_groups",
+                                Long.class))
+                        .isZero();
+        } finally {
+                jdbc.execute("DROP SCHEMA IF EXISTS " + schema + " CASCADE");
+        }
+
+        assertThat(jdbc.queryForObject("SELECT current_schema", String.class)).isEqualTo("public");
+
+        // Verify the public schema history remained completely unchanged
+        assertThat(
+                jdbc.queryForList(
+                        "SELECT version,checksum FROM public.flyway_schema_history ORDER BY installed_rank"))
                 .isEqualTo(history);
     }
 

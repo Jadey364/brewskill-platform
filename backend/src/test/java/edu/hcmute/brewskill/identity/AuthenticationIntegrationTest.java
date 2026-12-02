@@ -272,7 +272,7 @@ class AuthenticationIntegrationTest {
                                 .servletPath("/users")
                                 .header("Authorization", "Bearer " + admin))
                 .andExpect(status().isOk());
-        for (String path : List.of("/practice", "/assessment", "/auth/refresh", "/auth/logout")) {
+        for (String path : List.of("/practice/pending", "/auth/refresh", "/auth/logout")) {
             mvc.perform(
                             get("/api" + path)
                                     .contextPath("/api")
@@ -316,7 +316,7 @@ class AuthenticationIntegrationTest {
                                             .decode(access.split("\\.")[1]));
             assertThat(claims.path("roles").size()).isEqualTo(1);
             assertThat(claims.path("roles").get(0).asText()).isEqualTo(role.name());
-            for (String path : List.of("/practice", "/assessment", "/users"))
+            for (String path : List.of("/practice/pending", "/users"))
                 mvc.perform(
                                 get("/api" + path)
                                         .contextPath("/api")
