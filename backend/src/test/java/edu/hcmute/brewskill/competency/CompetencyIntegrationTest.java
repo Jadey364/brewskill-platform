@@ -654,7 +654,7 @@ class CompetencyIntegrationTest {
                             jdbc.queryForList(
                                     "SELECT version,checksum FROM "
                                             + schema
-                                            + ".flyway_schema_history WHERE CAST(version AS INTEGER) < 8 ORDER BY installed_rank"))
+                                            + ".flyway_schema_history WHERE version IS NOT NULL AND version::integer < 8 ORDER BY installed_rank"))
                     .isEqualTo(previous);
 
             assertThat(

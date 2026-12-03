@@ -1,7 +1,7 @@
 # UC-04 changed-file inventory (barebone)
 
-**Base:** Existing working tree at time of implementation  
-**Branch:** `feature/uc04-practice-evidence` (proposed)  
+**Base:** Existing working tree at time of implementation\
+**Branch:** `feature/uc04-practice-evidence` (proposed)\
 **Status:** All changes are uncommitted.
 
 No dependency, identity implementation or other business module is changed.

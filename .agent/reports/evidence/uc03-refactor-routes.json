@@ -1,0 +1,22 @@
+[
+  {
+    "method": "POST",
+    "path": "/training-programs/17/status",
+    "status": 403
+  },
+  {
+    "method": "POST",
+    "path": "/training-programs/17/assignments",
+    "status": 403
+  },
+  {
+    "requested": "/workspace/manager/training/assignments",
+    "result": "/workspace/manager/training/programs",
+    "actualTable": true
+  },
+  {
+    "requested": "/workspace/manager/training/tasks",
+    "deferred": true,
+    "forms": 0
+  }
+]

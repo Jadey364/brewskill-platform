@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import Button from '../../components/ui/Button.jsx'
 import Icon from '../../components/ui/Icon.jsx'
 
-export default function BackButton({ fallbackTo }) {
+export default function BackButton({ fallbackTo, to, disabled = false }) {
   const navigate = useNavigate()
 
   function goBack() {
@@ -14,5 +14,5 @@ export default function BackButton({ fallbackTo }) {
     navigate(fallbackTo, { replace: true })
   }
 
-  return <Button variant="secondary" icon={<Icon name="arrow-left" />} onClick={goBack}>Back</Button>
+  return <Button variant="secondary" icon={<Icon name="arrow-left" />} to={to} disabled={disabled} onClick={to ? undefined : goBack}>Back</Button>
 }

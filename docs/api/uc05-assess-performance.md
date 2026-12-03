@@ -1,7 +1,7 @@
 # UC-05 - Assess Performance API
 
-**Owner:** Trần Nguyễn Minh Cường  
-**Reviewer:** Võ Nguyễn Ngọc Bích (pending)  
+**Owner:** Trần Nguyễn Minh Cường\
+**Reviewer:** Võ Nguyễn Ngọc Bích (pending)\
 **Authority:** Owner UC-05 request, FR-05, report pages 13-14
 
 [Implementation Plan](../../.agent/plans/uc05-assess-performance-plan.md)

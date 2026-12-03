@@ -1,7 +1,7 @@
 # UC-05 Development Assistance Log
 
-**Date:** 2026-12-02  
-**Feature:** UC-05 Assess Performance  
+**Date:** 2026-12-02\
+**Feature:** UC-05 Assess Performance\
 **Human reviewer:** Bích, pending
 
 ## Sources Read

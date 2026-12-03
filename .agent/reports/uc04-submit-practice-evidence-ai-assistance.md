@@ -1,7 +1,7 @@
 # UC-04 Development Assistance Log
 
-**Date:** 2026-12-02  
-**Feature:** UC-04 Submit Practice Evidence (barebone)  
+**Date:** 2026-12-02\
+**Feature:** UC-04 Submit Practice Evidence (barebone)\
 **Human reviewer:** Bích, pending
 
 ## Sources Read

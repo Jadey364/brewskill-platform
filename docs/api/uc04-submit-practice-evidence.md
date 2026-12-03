@@ -1,7 +1,7 @@
 # UC-04 - Submit Practice Evidence API (Barebone)
 
-**Owner:** Trần Nguyễn Minh Cường  
-**Reviewer:** Võ Nguyễn Ngọc Bích (pending)  
+**Owner:** Trần Nguyễn Minh Cường\
+**Reviewer:** Võ Nguyễn Ngọc Bích (pending)\
 **Authority:** Owner UC-04 request, FR-04, report pages 12-13
 
 [Implementation Plan](../../.agent/plans/uc04-submit-practice-evidence-plan.md)

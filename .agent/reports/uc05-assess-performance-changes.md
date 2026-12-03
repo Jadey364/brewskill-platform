@@ -1,7 +1,7 @@
 # UC-05 changed-file inventory
 
-**Base:** Existing working tree at time of implementation  
-**Branch:** `feature/uc05-assess-performance` (proposed)  
+**Base:** Existing working tree at time of implementation\
+**Branch:** `feature/uc05-assess-performance` (proposed)\
 **Status:** All changes are uncommitted.
 
 No dependency, identity implementation or other business module is changed.

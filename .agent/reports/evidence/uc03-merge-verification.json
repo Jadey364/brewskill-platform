@@ -1,0 +1,1592 @@
+{
+  "verdict": "CONFLICTS RESOLVED — INTEGRATED DEPLOYMENT BLOCKED",
+  "quality": {
+    "backend": {
+      "tests": 224,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "command": "Java17 .\\mvnw.cmd --batch-mode spotless:apply verify",
+      "exit": 0
+    },
+    "frontend": {
+      "tests": 185,
+      "files": 15,
+      "commands": [
+        "npm ci",
+        "VITEST_MAX_WORKERS=2 npm run check"
+      ],
+      "exit": 0
+    },
+    "composeConfigExit": 0,
+    "gitDiffCheckExit": 0,
+    "gitCachedDiffCheckExit": 0
+  },
+  "git": {
+    "branch": "feature/uc03-manage-training-programs",
+    "head": "15ba7d179a29d65ab949a64b1705b41809739b98",
+    "mergeHead": "e40983063b6c8e1ab12b32174a08e2a139f1628b",
+    "mergeStillPending": true,
+    "unmergedPaths": [],
+    "status": "M  .agent/DESIGN.md\nM  .agent/PROJECT_CONTEXT.md\nM  .agent/TASKS.md\nM  .agent/plans/uc03-manage-training-programs-plan.md\nA  .agent/plans/uc04-submit-practice-evidence-plan.md\nA  .agent/plans/uc05-assess-performance-plan.md\nM  .agent/plans/uc07-manage-certifications-plan.md\nA  .agent/reports/evidence/uc03-merge-assessment-success-1440.png\nA  .agent/reports/evidence/uc03-merge-barista-details-390.png\nA  .agent/reports/evidence/uc03-merge-manager-create-success-1440.png\nA  .agent/reports/evidence/uc03-merge-manager-edit-1440.png\nA  .agent/reports/evidence/uc03-merge-manager-edit-320.png\nA  .agent/reports/evidence/uc03-merge-manager-edit-390.png\nA  .agent/reports/evidence/uc03-merge-manager-edit-768.png\nA  .agent/reports/evidence/uc03-merge-manager-success-1440.png\nA  .agent/reports/evidence/uc03-merge-practice-success-1440.png\nA  .agent/reports/evidence/uc03-merge-protected-preview-1440.png\nA  .agent/reports/evidence/uc03-merge-protected-preview-390.png\nA  .agent/reports/evidence/uc03-merge-saved-get-retry-1440.png\nA  .agent/reports/evidence/uc03-merge-stale-draft-390.png\nA  .agent/reports/evidence/uc03-merge-trainer-edit-390.png\nA  .agent/reports/evidence/uc03-merge-trainer-success-390.png\nA  .agent/reports/evidence/uc03-merge-verification.json\nM  .agent/reports/uc03-manage-training-programs-ai-assistance.md\nA  .agent/reports/uc03-merge-verification.md\nA  .agent/reports/uc04-submit-practice-evidence-ai-assistance.md\nA  .agent/reports/uc04-submit-practice-evidence-changes.md\nA  .agent/reports/uc04-submit-practice-evidence-verification.md\nA  .agent/reports/uc05-assess-performance-ai-assistance.md\nA  .agent/reports/uc05-assess-performance-changes.md\nA  .agent/reports/uc05-assess-performance-verification.md\nM  .agent/reports/uc07-manage-certifications-ai-assistance.md\nM  .agent/reports/uc07-manage-certifications-changes.md\nM  .agent/reports/uc07-manage-certifications-verification.md\nD  .postman/resources.yaml\nM  README.md\nM  backend/src/main/java/edu/hcmute/brewskill/assessment/README.md\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/controller/AssessmentController.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/controller/AssessmentExceptionHandler.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/dao/AssessmentRepository.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/dao/CriterionScoreRepository.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/dto/AssessmentInput.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/dto/AssessmentView.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/dto/CriterionScoreInput.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/entity/Assessment.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/entity/CriterionScore.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/service/AssessmentFailure.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/service/AssessmentService.java\nA  backend/src/main/java/edu/hcmute/brewskill/assessment/service/impl/AssessmentServiceImpl.java\nM  backend/src/main/java/edu/hcmute/brewskill/common/config/SecurityConfig.java\nM  backend/src/main/java/edu/hcmute/brewskill/competency/README.md\nM  backend/src/main/java/edu/hcmute/brewskill/competency/controller/CompetencyController.java\nM  backend/src/main/java/edu/hcmute/brewskill/competency/dao/SkillRepository.java\nM  backend/src/main/java/edu/hcmute/brewskill/competency/service/CompetencyService.java\nM  backend/src/main/java/edu/hcmute/brewskill/competency/service/impl/CompetencyServiceImpl.java\nM  backend/src/main/java/edu/hcmute/brewskill/practice/README.md\nA  backend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeController.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeExceptionHandler.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/dao/PracticeEvidenceRepository.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/dto/PendingEvidenceView.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceInput.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceView.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/entity/PracticeEvidence.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeFailure.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeService.java\nA  backend/src/main/java/edu/hcmute/brewskill/practice/service/impl/PracticeServiceImpl.java\nM  backend/src/main/resources/db/migration/README.md\nA  backend/src/main/resources/db/migration/V11__practice_and_assessments.sql\nM  backend/src/test/java/edu/hcmute/brewskill/competency/CompetencyIntegrationTest.java\nM  backend/src/test/java/edu/hcmute/brewskill/identity/AuthenticationIntegrationTest.java\nM  backend/src/test/java/edu/hcmute/brewskill/training/TrainingMigrationTest.java\nM  docs/api/README.md\nA  docs/api/uc04-submit-practice-evidence.md\nA  docs/api/uc05-assess-performance.md\nM  docs/api/uc07-manage-certifications.md\nA  docs/testing/uc04-submit-practice-evidence-manual.md\nA  docs/testing/uc05-assess-performance-manual.md\nM  docs/testing/uc07-manage-certifications-manual.md\nM  docs/traceability/README.md\nM  docs/traceability/uc03-manage-training-programs.md\nA  docs/traceability/uc04-submit-practice-evidence.md\nA  docs/traceability/uc05-assess-performance.md\nA  docs/traceability/uc07-manage-certifications.md\nM  frontend/src/app/routes.jsx\nM  frontend/src/app/routes.test.jsx\nM  frontend/src/components/ui/Select.jsx\nA  frontend/src/features/assessment/AssessmentPage.jsx\nM  frontend/src/features/assessment/README.md\nM  frontend/src/features/assessment/feature.js\nM  frontend/src/features/assessment/service.js\nM  frontend/src/features/moduleRegistry.js\nA  frontend/src/features/practice/PracticePage.jsx\nM  frontend/src/features/practice/README.md\nM  frontend/src/features/practice/feature.js\nM  frontend/src/features/practice/service.js\nD  postman/globals/workspace.globals.yaml",
+    "statusCounts": {
+      "M ": 37,
+      "A ": 57,
+      "D ": 2
+    },
+    "totalChangedPaths": 96,
+    "reviewedStagePaths": [
+      ".agent/TASKS.md",
+      ".agent/plans/uc03-manage-training-programs-plan.md",
+      ".agent/plans/uc04-submit-practice-evidence-plan.md",
+      ".agent/plans/uc05-assess-performance-plan.md",
+      ".agent/reports/evidence/uc03-merge-assessment-success-1440.png",
+      ".agent/reports/evidence/uc03-merge-barista-details-390.png",
+      ".agent/reports/evidence/uc03-merge-manager-create-success-1440.png",
+      ".agent/reports/evidence/uc03-merge-manager-edit-1440.png",
+      ".agent/reports/evidence/uc03-merge-manager-edit-320.png",
+      ".agent/reports/evidence/uc03-merge-manager-edit-390.png",
+      ".agent/reports/evidence/uc03-merge-manager-edit-768.png",
+      ".agent/reports/evidence/uc03-merge-manager-success-1440.png",
+      ".agent/reports/evidence/uc03-merge-practice-success-1440.png",
+      ".agent/reports/evidence/uc03-merge-protected-preview-1440.png",
+      ".agent/reports/evidence/uc03-merge-protected-preview-390.png",
+      ".agent/reports/evidence/uc03-merge-saved-get-retry-1440.png",
+      ".agent/reports/evidence/uc03-merge-stale-draft-390.png",
+      ".agent/reports/evidence/uc03-merge-trainer-edit-390.png",
+      ".agent/reports/evidence/uc03-merge-trainer-success-390.png",
+      ".agent/reports/evidence/uc03-merge-verification.json",
+      ".agent/reports/uc03-manage-training-programs-ai-assistance.md",
+      ".agent/reports/uc03-merge-verification.md",
+      ".agent/reports/uc04-submit-practice-evidence-ai-assistance.md",
+      ".agent/reports/uc04-submit-practice-evidence-changes.md",
+      ".agent/reports/uc04-submit-practice-evidence-verification.md",
+      ".agent/reports/uc05-assess-performance-ai-assistance.md",
+      ".agent/reports/uc05-assess-performance-changes.md",
+      ".agent/reports/uc05-assess-performance-verification.md",
+      "backend/src/main/resources/db/migration/README.md",
+      "backend/src/test/java/edu/hcmute/brewskill/competency/CompetencyIntegrationTest.java",
+      "backend/src/test/java/edu/hcmute/brewskill/training/TrainingMigrationTest.java",
+      "docs/api/uc04-submit-practice-evidence.md",
+      "docs/api/uc05-assess-performance.md",
+      "docs/traceability/uc03-manage-training-programs.md",
+      "frontend/src/app/routes.jsx",
+      "frontend/src/features/assessment/AssessmentPage.jsx",
+      "frontend/src/features/practice/PracticePage.jsx"
+    ],
+    "files": [
+      {
+        "path": ".agent/DESIGN.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "199346a89622263cd57563132aec7ccdcff340fde4c9c42d76d0ac6af5f5b66f",
+        "indexEntry": "100644 a476f117e38ab3181394ca6008c3800f0a9e767e 0\t.agent/DESIGN.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/PROJECT_CONTEXT.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "8720a5f1613e0de978ba0462ab39d2feb84fb4c7dadb334b1a4c16082852c0c7",
+        "indexEntry": "100644 366e2c15e60152d9b05616b9af6c9659eb2b6f53 0\t.agent/PROJECT_CONTEXT.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/TASKS.md",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "9ff317a11f7bb8c9dbace895ba3316a43662af769a1d290c4c5439c34d455621",
+        "indexEntry": "100644 91f66e7f2dd8b12f767ca423a8bfc40bac4a555f 0\t.agent/TASKS.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/plans/uc03-manage-training-programs-plan.md",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "8d4a4b5fc41fffac02889fce9fb2688ee82cb5b917619c4588e359201c2778b4",
+        "indexEntry": "100644 ae23185888d1b47871096dd1ced35089c6a2b2b5 0\t.agent/plans/uc03-manage-training-programs-plan.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/plans/uc04-submit-practice-evidence-plan.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "ff1986d5d12f69b9e53072b59b7e5d7a92a83c6c3f2ac3a5afc148e16c332bee",
+        "indexEntry": "100644 e050921cd180e8d383e51a445c3fa82286fee521 0\t.agent/plans/uc04-submit-practice-evidence-plan.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/plans/uc05-assess-performance-plan.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "d686b2fbb26df78c401a23795898b6f39457424448b8ec2b2432e76e24d0df67",
+        "indexEntry": "100644 14df7bd15aa285f3074c44ea037fc2658c77a78e 0\t.agent/plans/uc05-assess-performance-plan.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/plans/uc07-manage-certifications-plan.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "9ab49a49a67878f77671910cba176cb27424159ed13cd7e96d75038540d17a51",
+        "indexEntry": "100644 9645371c891e6e93d25064d7de15deb6c8a1591a 0\t.agent/plans/uc07-manage-certifications-plan.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-assessment-success-1440.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "363a8fd77fa9c7bf358a753b1e09a6da9964d02143b467144db325738b1eed4d",
+        "indexEntry": "100644 6ff4380f406b140fcd67f15cd074bf857286d1c5 0\t.agent/reports/evidence/uc03-merge-assessment-success-1440.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-barista-details-390.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "e153a3ab6fbea644cbf3b4a5ba83c6a7a002567da09dc739acc87b085da4d13c",
+        "indexEntry": "100644 6941363ac44c1b73f86f3cd8243a5028df7c2e2c 0\t.agent/reports/evidence/uc03-merge-barista-details-390.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-manager-create-success-1440.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "d0c9a8f50517b07462d7cc3f17ed840eb1fba7df3a0e01ee8824684cf16583f3",
+        "indexEntry": "100644 12892c0d6249b996685d797ae4c4de962c4b0ec5 0\t.agent/reports/evidence/uc03-merge-manager-create-success-1440.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-manager-edit-1440.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "92155a227bd8c76b0385308579ebaee6b9b7cea3ad79ce549c2d898f59a1bae8",
+        "indexEntry": "100644 f0433c9174fb69fda95a56587e50340077bf5513 0\t.agent/reports/evidence/uc03-merge-manager-edit-1440.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-manager-edit-320.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "ea5d044c42e54887871d328266b6b05f921083882278fcfcc2c33deb8821387c",
+        "indexEntry": "100644 2d0bbd4bcf997599bdff90d2652fc25ed741ce88 0\t.agent/reports/evidence/uc03-merge-manager-edit-320.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-manager-edit-390.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "8c6281cfc0717262fda803d897316066de3e95b706c4744dce0be435f98ee345",
+        "indexEntry": "100644 1e8955ade65fa0ca92ac35fba0addd627c77a136 0\t.agent/reports/evidence/uc03-merge-manager-edit-390.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-manager-edit-768.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "001d48d8753d204d8a8366ef7b6243e5116635f3b27173737e88ac6c46e30382",
+        "indexEntry": "100644 8bb280dd940888a160f123506ac436e4ce1252ca 0\t.agent/reports/evidence/uc03-merge-manager-edit-768.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-manager-success-1440.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "b3ecce48f409381a2936bf968951c9e26ea058f1022ac7b4d473e24e51250012",
+        "indexEntry": "100644 9b581ef963de5642d914eba16502256d89ba0c3c 0\t.agent/reports/evidence/uc03-merge-manager-success-1440.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-practice-success-1440.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "2d11b08eca1f86fffef11ff1fc26ae0f40c32edb4e49395372aa2a3aa1e26443",
+        "indexEntry": "100644 c61314ff9dfdfdada8f89e740854d57613cbcca9 0\t.agent/reports/evidence/uc03-merge-practice-success-1440.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-protected-preview-1440.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "03f2dec0c3d31af414081a7a43719fa627d1ae1221799e30bb25b452519aa0fe",
+        "indexEntry": "100644 dcab82d5543a21c2b58c18ac726d2e4826303d72 0\t.agent/reports/evidence/uc03-merge-protected-preview-1440.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-protected-preview-390.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "92b1b8ebd5a1cfc917bce4e0a3ab6a6b44cfee66f753a161b5159634bc2afd42",
+        "indexEntry": "100644 cb9811afa2e51b83a9deb7ad1e27932d498326e7 0\t.agent/reports/evidence/uc03-merge-protected-preview-390.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-saved-get-retry-1440.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "701f536a2277a335e97ae632e79ac3c51761e915eb20c75474778cc3fcb59aee",
+        "indexEntry": "100644 025fea9ebc182869efa2d40ebc66013e47ffe5b4 0\t.agent/reports/evidence/uc03-merge-saved-get-retry-1440.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-stale-draft-390.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "81a2bb7f27e1334a323a33060c454932664f760eef4c8cf8d886fd7e505d47d8",
+        "indexEntry": "100644 6f08db14cd708a57892aa2b80e4e25c00a91cef6 0\t.agent/reports/evidence/uc03-merge-stale-draft-390.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-trainer-edit-390.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "6c8582612177c32f74efcf9107f128552fd621e2027150e543e3193ee37b1d54",
+        "indexEntry": "100644 66b4119b4bad6fb7ad5bcab01d7d186da2a55f8f 0\t.agent/reports/evidence/uc03-merge-trainer-edit-390.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-trainer-success-390.png",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "69335105dce0faca45e5262b56051c683cb45d3624b24eb25aad1c63c51e5c08",
+        "indexEntry": "100644 59728e9c655a261907c1a0cc471620888c70e97f 0\t.agent/reports/evidence/uc03-merge-trainer-success-390.png",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/evidence/uc03-merge-verification.json",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": null,
+        "indexEntry": null,
+        "selfHashOmitted": true
+      },
+      {
+        "path": ".agent/reports/uc03-manage-training-programs-ai-assistance.md",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "db8c74e2c678664763a8944be4785b4cb88360c9e42e00e6f05476836a3a585d",
+        "indexEntry": "100644 e6c6d15f9f4da887a697b86817c035253e849b62 0\t.agent/reports/uc03-manage-training-programs-ai-assistance.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc03-merge-verification.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "dd7fb11036e09e7ea7b64af7d405c955db37243002210ee1058dbdf094cafd3b",
+        "indexEntry": "100644 4afca8381556167bf7f57c221aac6bf732fe65e4 0\t.agent/reports/uc03-merge-verification.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc04-submit-practice-evidence-ai-assistance.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "c3997b9189b655a21a1e90b80596be4f9c4dd803b960a26bf713cadd8ae80538",
+        "indexEntry": "100644 1bc0ced3eaf1ee77b51634edff457fd68cc40282 0\t.agent/reports/uc04-submit-practice-evidence-ai-assistance.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc04-submit-practice-evidence-changes.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "07e644215f1cb8c38bc2a09692fb32c63e7034a78ff864f3a3b846a16ca68178",
+        "indexEntry": "100644 cb3730558fd867687c37429a7ab097613c3b7a02 0\t.agent/reports/uc04-submit-practice-evidence-changes.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc04-submit-practice-evidence-verification.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "059d265c8ad8e02bfd4461571d14382f7e3ca87dd1ce6950e6ece1e3b95e7239",
+        "indexEntry": "100644 5cd89f84a8856d5b248e0445c28159682260194e 0\t.agent/reports/uc04-submit-practice-evidence-verification.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc05-assess-performance-ai-assistance.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "25026d4ce07e2ae318260d4f05b91b43cc1d3155ac9c0e5df4a09ad5aca62901",
+        "indexEntry": "100644 e3beaabb3fa60904cc0a6c00df145ee4c17514de 0\t.agent/reports/uc05-assess-performance-ai-assistance.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc05-assess-performance-changes.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "3568da9d4abc92d83ba86339b6c873d1e2898bb9da9c11bb4a0e24e44fd25b2f",
+        "indexEntry": "100644 a9a1c103a6936871b39c5c93055702c3867e3656 0\t.agent/reports/uc05-assess-performance-changes.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc05-assess-performance-verification.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "e04bdc228bc305aa4e67a254a6d57476b8c56c2133c1f9464ba3c546d73fe41a",
+        "indexEntry": "100644 54d590fc458389e8be2b8801df7b5e350330e4b1 0\t.agent/reports/uc05-assess-performance-verification.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc07-manage-certifications-ai-assistance.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "4bbc09ecc0214ec7f386f69d63ec7ff105ce9f3ce2a33ab828e126d5895f6546",
+        "indexEntry": "100644 82ae828c0eebdd712b8ec7c2f86b6cfc30449129 0\t.agent/reports/uc07-manage-certifications-ai-assistance.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc07-manage-certifications-changes.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "7bb8fb0e21d941426e01d1eaf30d5817bf9fe0a1ea73db96a660a696ea73cc99",
+        "indexEntry": "100644 81f3db645dd6d6ec1555c4e5f6c848c2d47c3ff3 0\t.agent/reports/uc07-manage-certifications-changes.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".agent/reports/uc07-manage-certifications-verification.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "7e16edf2a84883312b6914dbb0e4d6b899f3ec220524b4bc9787b318155510ee",
+        "indexEntry": "100644 193b7582294fd1796820f20845b9f24e75bf8091 0\t.agent/reports/uc07-manage-certifications-verification.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": ".postman/resources.yaml",
+        "status": "D ",
+        "provenance": "preserved-incoming-change",
+        "sha256": null,
+        "indexEntry": "",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "7a67ee03fdc7c6090df515f5a719235c2b03846f37959aade17f58b53e195be3",
+        "indexEntry": "100644 fefeff00439ccc22d1a7fb5b7292f5d27de44afe 0\tREADME.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "f7270125d0f7b51910d0cdc93971e3e79ac72d7b7f94bd18254c95d0a53eab38",
+        "indexEntry": "100644 130c65612b08a10523b6df7b3a672c9aebbcc5b6 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/controller/AssessmentController.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "3559d16f12cad5ccfb35bc8d5abfad18633f4597658a9b575bb8cb0b808fcf27",
+        "indexEntry": "100644 808eb914b68a46ad954a4f4aadee854ae2e66b58 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/controller/AssessmentController.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/controller/AssessmentExceptionHandler.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "e20cf1d17821606cb380c0243f824bafc1ee58d172dd093fdedb8c3d18fefc06",
+        "indexEntry": "100644 2d68ee001e984735cbf27da500f5d677985583d3 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/controller/AssessmentExceptionHandler.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/dao/AssessmentRepository.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "cc9332bfbcd5fda1d4e020ad9e09e0f98689b7ecd0e4e0ebe2f9fb7fe84b4c76",
+        "indexEntry": "100644 0dd8d2ac1f95a0ef1a45250373c6b4c59875c62a 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/dao/AssessmentRepository.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/dao/CriterionScoreRepository.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "0072388b192a4e98d5b115c16a9b4f35515e06336226d876512cb9b6810aa4e8",
+        "indexEntry": "100644 4e4c70b03397f3e78384005653e6b699c7be9ab4 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/dao/CriterionScoreRepository.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/dto/AssessmentInput.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "eadc98c0bf5523a3ecb60db437f133f627f3ef586ae5d248fd396dc73a1570f6",
+        "indexEntry": "100644 0c5a19d4d2766fcc28b02f475a6dd0bf6f092ade 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/dto/AssessmentInput.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/dto/AssessmentView.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "9a1b965f81f3f40dfad7905a0db8a7ef6c2e62105c21191e88f42e10fccf5684",
+        "indexEntry": "100644 a47ca8632d2274006163269774094ad8bbdca21a 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/dto/AssessmentView.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/dto/CriterionScoreInput.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "903e69639dedcda8fee845da8a811ec5dd67ec784467157a324737cc653fa9e5",
+        "indexEntry": "100644 fb382e7456b9917a52f77c8aab9b9b9de2cc9427 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/dto/CriterionScoreInput.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/entity/Assessment.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "57a2cc87e0fbe41469ffeb4415c03eb270ef8b8f2a0f711b9719e188f9cc0167",
+        "indexEntry": "100644 a71b90dcda538f3053e81bc91168ecc45924673c 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/entity/Assessment.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/entity/CriterionScore.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "d99ec5fa61799bfb4320fd786f5436fd9b0237d342eb8519d18f401fb7e5d9d1",
+        "indexEntry": "100644 740d6a21066027dffdaa44fa0bdc988e9bf31c85 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/entity/CriterionScore.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/service/AssessmentFailure.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "89114a4635fdc90af610e1c154b1b3d6f37326a0276ba9c81e042675086bd854",
+        "indexEntry": "100644 cbf1f9d074470cd4bad6d358870c0e0d8d49b099 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/service/AssessmentFailure.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/service/AssessmentService.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "84a81526c70e7632eaa222284901a5978a350674ee7706fc38a51f07a9754f19",
+        "indexEntry": "100644 6f794d652b2ed71f2924aed2d6b58e5e54de1a02 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/service/AssessmentService.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/assessment/service/impl/AssessmentServiceImpl.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "e9d605c5bcf07b6e0559320ffc6b1d84bd68cd0909014f86b455c7336cdbbbc4",
+        "indexEntry": "100644 8fd7a2ffb7230bb858c9164262c53defc920e27c 0\tbackend/src/main/java/edu/hcmute/brewskill/assessment/service/impl/AssessmentServiceImpl.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/common/config/SecurityConfig.java",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "f7da2e3e50777da252ddffb9569d1bf5424977a4b793fb876e271276d5146843",
+        "indexEntry": "100644 3707c3f7272f8dec860c3df3425a9ee02f7be216 0\tbackend/src/main/java/edu/hcmute/brewskill/common/config/SecurityConfig.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/competency/README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "41967fb2c5aca9d845f7609a5c85993cb1254db78155330638697d4d4dfed195",
+        "indexEntry": "100644 6f127eb012dfebffa58119ee06a60bc378755f09 0\tbackend/src/main/java/edu/hcmute/brewskill/competency/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/competency/controller/CompetencyController.java",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "8c62076cc0c687ff7f34d1bc47b9e968ba30806cade00bb0df92ba05d78bdb63",
+        "indexEntry": "100644 b739a0aba1d878d0abe300d8f8b8c2779ac8a15a 0\tbackend/src/main/java/edu/hcmute/brewskill/competency/controller/CompetencyController.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/competency/dao/SkillRepository.java",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "7e579b819a2a822832e43f0355ef32a89c1b0330ff238de14e272c5d0379bcff",
+        "indexEntry": "100644 83e0598b23406204b526998821dcf5b18eb4d664 0\tbackend/src/main/java/edu/hcmute/brewskill/competency/dao/SkillRepository.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/competency/service/CompetencyService.java",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "58875738c6dfc9b8d4d09ac217391600fe6419ab5fc8799643b853645a67564c",
+        "indexEntry": "100644 b77f5d084d1f586f4ad4b259f2c4c88378bd726f 0\tbackend/src/main/java/edu/hcmute/brewskill/competency/service/CompetencyService.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/competency/service/impl/CompetencyServiceImpl.java",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "4b65f66e6eec9b67e856fe389f8c8a5d0c97011021a6ed13156bda4072d35c08",
+        "indexEntry": "100644 1409bbf6c9ae6a87b3a6ac7ee6e0019820ccf129 0\tbackend/src/main/java/edu/hcmute/brewskill/competency/service/impl/CompetencyServiceImpl.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "a86dc3fa359cba4fc42d77f54b5ab67a06f84f83f523637465850ba97f02a2a6",
+        "indexEntry": "100644 ac383ba368b6856ee29a2caf36ec6a1258f884f1 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeController.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "07139085cdc62c876650e5768979957bae880e292b3271d2d71e760112a64967",
+        "indexEntry": "100644 e173664c7048539b95d285c39d7047edbd2e0b56 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeController.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeExceptionHandler.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "d9180251442dd26e85d6bf65ef8fffb702ab3e3059fb23083bb6a1a0f49db54a",
+        "indexEntry": "100644 730b94d6786f0e3911d2bed499cd2864bafd9189 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeExceptionHandler.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/dao/PracticeEvidenceRepository.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "c61abb3ab34237656eb0b106d62996d2d5c3bcf1ff561abbf46f64415d195627",
+        "indexEntry": "100644 76c19dce994ee0066584059d13ed80fab8e6f27b 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/dao/PracticeEvidenceRepository.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/dto/PendingEvidenceView.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "967b245e10c0c5ce6a702e6354f4cdca577cbd4fb76bae0dfda8aafd8c10ef36",
+        "indexEntry": "100644 279b1548af80861873a05101334985f3d9ec0a20 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/dto/PendingEvidenceView.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceInput.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "1c1cd7e502dcff65da8f9d4179e113902237667cd049f898aa9f7e960a6880f5",
+        "indexEntry": "100644 c905e5307239c56fa22184b2ff1c1f29a9de1962 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceInput.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceView.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "9a5fcab81934e19102354a9faeabdb28a6d5e17a8a5d1d630ef4159b1fde16cf",
+        "indexEntry": "100644 d71a6c6bd03400c7e86fb3a5e9613ccc93e3d695 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceView.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/entity/PracticeEvidence.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "3e0280c14149bf0706ad8d17c6ef09fc5af5be053134212278139632f9626950",
+        "indexEntry": "100644 1c82f055ceb84f3f4807ded4c52da8bb322c8ed7 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/entity/PracticeEvidence.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeFailure.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "1d0f66386af292ba40e443ac7a858cc87bc619c4bf0440c497f1852ee605046d",
+        "indexEntry": "100644 7961a8b0555ae61e03138d31626081cc740a2fad 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeFailure.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeService.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "663c8b01395171dfd5c3fdb3165eff9675a6eda10b178d7f66f9599b6653d084",
+        "indexEntry": "100644 ed70517525be32024b0f541871c8af5df3cffa2d 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeService.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/java/edu/hcmute/brewskill/practice/service/impl/PracticeServiceImpl.java",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "b2bfc16142d92f24c9999a85f904609a334c965b9636fa4c0e60300696eccb50",
+        "indexEntry": "100644 8976f568da1796f82a22bc4ab04daa044d60edfa 0\tbackend/src/main/java/edu/hcmute/brewskill/practice/service/impl/PracticeServiceImpl.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/README.md",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "22a8f0f397694c579402dff010d1d61b47d4653e126e7770f1d75086c22c8eb1",
+        "indexEntry": "100644 5b82c9f467e72a201c2d4e938c7ced2ce9d00b9d 0\tbackend/src/main/resources/db/migration/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V11__practice_and_assessments.sql",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "771673cdacd68d0f175c74c462bfff5f615223aa2dd9240cbaf63976756f0063",
+        "indexEntry": "100644 2e0178558ca1d3311352b6fcbc5f070befc33ee7 0\tbackend/src/main/resources/db/migration/V11__practice_and_assessments.sql",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/test/java/edu/hcmute/brewskill/competency/CompetencyIntegrationTest.java",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "86b53098f0bd94d44ecec0dc13a810c819cf5bae24e284f2df105891ccfd0cfe",
+        "indexEntry": "100644 17fe56fc1776ee88000fa50af8f86b92456c8e28 0\tbackend/src/test/java/edu/hcmute/brewskill/competency/CompetencyIntegrationTest.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/test/java/edu/hcmute/brewskill/identity/AuthenticationIntegrationTest.java",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "b46bbdc8c83ea829abd503dacfba79791880ee8ff48dd567ea16a8771032272d",
+        "indexEntry": "100644 b5986b0651202c9cd9fb3655001807f300ffbad3 0\tbackend/src/test/java/edu/hcmute/brewskill/identity/AuthenticationIntegrationTest.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "backend/src/test/java/edu/hcmute/brewskill/training/TrainingMigrationTest.java",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "132145e751f8e9f5b6df03af7c1b291cbfa34cb1c0162036ac97ebaa42ea6288",
+        "indexEntry": "100644 beb6d2b72f7a62e7fbe985b78f3bafcccc4b1d06 0\tbackend/src/test/java/edu/hcmute/brewskill/training/TrainingMigrationTest.java",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/api/README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "a55216a9f8799c77aa5c84ad2a62b0f6a391ebefc45897ceb330b6e6fcb54f27",
+        "indexEntry": "100644 8c46c1e4a7ed7e9a6516217b12e1460299f5f53b 0\tdocs/api/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/api/uc04-submit-practice-evidence.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "d6c5527c42ea74304fc32fa3be26756aa772840c1b9f60a3aae593cdf746233c",
+        "indexEntry": "100644 d64ab5d31f3bd5e00a27499afb6e3eb53afd0b5c 0\tdocs/api/uc04-submit-practice-evidence.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/api/uc05-assess-performance.md",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "93b0f48766f66f2443f1af1fc93f2b60544e291a55ea06fc4cc69c43e624fb8a",
+        "indexEntry": "100644 b8bb91464ab1ad758cac1dd3a799173f18e7a2b4 0\tdocs/api/uc05-assess-performance.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/api/uc07-manage-certifications.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "74a0836205ff8d6d85e60245623cd107fe7f4b0587894fa752bdd4f39505d4b0",
+        "indexEntry": "100644 505d0335a8756d1cfd1ce5fa056079ebfe9e2f53 0\tdocs/api/uc07-manage-certifications.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/testing/uc04-submit-practice-evidence-manual.md",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "d3a2d00bb76876f4e6a52414af2d0e032928294f650f18755ada5f6eddaa0854",
+        "indexEntry": "100644 69f830f66fb5be37140226014eef3a4b02d520bd 0\tdocs/testing/uc04-submit-practice-evidence-manual.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/testing/uc05-assess-performance-manual.md",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "f1183a8edefe79d4b43df68379568043acc954eda165988da5d6be96834e2d9c",
+        "indexEntry": "100644 64351696c4386ae321f832e5c0bbddae5047bd2a 0\tdocs/testing/uc05-assess-performance-manual.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/testing/uc07-manage-certifications-manual.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "6fb7c8e6200ccfc999854a1da364fe26efd3a2466c23d8e4117c8a3992bf3a9d",
+        "indexEntry": "100644 5b69d318223e348de258fb56a9efcf9a75dd9988 0\tdocs/testing/uc07-manage-certifications-manual.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/traceability/README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "042db94c5ff4136cb1df550e11747bbdd08e9ccfa0a1781e444cd3468d125471",
+        "indexEntry": "100644 8268baeed36a2ea9e73221193bffc2dc601b9495 0\tdocs/traceability/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/traceability/uc03-manage-training-programs.md",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "879d502c0a5cf202f70e2082ffe44118e6b5fdfa0aae3dfcbef6902707ca49dc",
+        "indexEntry": "100644 3529185788c7229ecf7f22e0995aafba3a1acce2 0\tdocs/traceability/uc03-manage-training-programs.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/traceability/uc04-submit-practice-evidence.md",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "a0a88a513d237cfd65ae4425e3ad68ce78c1f7692a3e7c95060f71dc646a077f",
+        "indexEntry": "100644 6abe19b6bdb9a23e173855436c1a31dd714fe60e 0\tdocs/traceability/uc04-submit-practice-evidence.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/traceability/uc05-assess-performance.md",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "42892ae13c7e1d186587f657699948c62e0694a6bdeb70731e0c4496e5bcefc2",
+        "indexEntry": "100644 ad719ce5dd7cc4ace93c6dddfce59d8494297dd4 0\tdocs/traceability/uc05-assess-performance.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "docs/traceability/uc07-manage-certifications.md",
+        "status": "A ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "95a85312768b28d87b500278ca963b6e0a0b9397f856670830c49924399c5a47",
+        "indexEntry": "100644 a7fbb8da085e451a7e24c003b5d9e3f16ce4137a 0\tdocs/traceability/uc07-manage-certifications.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/app/routes.jsx",
+        "status": "M ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "b96fd08ce95cb32037f6cf8ca9984579ed573aec1dfc8331b0f99ceef8e9dbf9",
+        "indexEntry": "100644 9081427138bfc1365eb3aea388745d96a9511368 0\tfrontend/src/app/routes.jsx",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/app/routes.test.jsx",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "f78be2de3ac695c0f10589dbeba7163bfa7bb3aef59ea281e78ba7ec2688b7b9",
+        "indexEntry": "100644 2dd3f6b002d9afe4e1b3706e88cb527c4da030d1 0\tfrontend/src/app/routes.test.jsx",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/components/ui/Select.jsx",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "3d6a2ec2340e3c84b9ac4c08d0074ed50f63fd2c1258fa748af43382652f427a",
+        "indexEntry": "100644 845eb2f850d6f7ec394224706dcce18bc9487348 0\tfrontend/src/components/ui/Select.jsx",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/assessment/AssessmentPage.jsx",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "744dbf50f8d6465087b5a6e7036c56d97b536d2af514709523f7a7d6febd18bc",
+        "indexEntry": "100644 ea51deb97061221197a92f64ee599882407f2f6d 0\tfrontend/src/features/assessment/AssessmentPage.jsx",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/assessment/README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "b54a4c91f7d32177e8c96f468e09c7781f360ed7caa0d1f200ad25fc64b3648b",
+        "indexEntry": "100644 bbe259e66f86c04394d6c254b8c4a6fe43ade564 0\tfrontend/src/features/assessment/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/assessment/feature.js",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "50684cc9196aa4dc4893b53b5a44287d001e089001a8de65b38fea8f0e911b7a",
+        "indexEntry": "100644 9ad82e86052b6ade6b96d1239be4b55b201c8ae4 0\tfrontend/src/features/assessment/feature.js",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/assessment/service.js",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "15713bdce7adf72ae6e6c2cc489ec27db808dfeb7aa02144aa1f518a7c5a4bc8",
+        "indexEntry": "100644 e730e60f01f4e0a784543dce68ab4411b89b008e 0\tfrontend/src/features/assessment/service.js",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/moduleRegistry.js",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "edc6e4360ab32dd91c6c97b0f9a2f8bb6a808d26f5cc53b3270214e32b2bebf3",
+        "indexEntry": "100644 a9687ccce30a58450b5f178e108e8b3d1611cba9 0\tfrontend/src/features/moduleRegistry.js",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/practice/PracticePage.jsx",
+        "status": "A ",
+        "provenance": "reviewed-agent-change",
+        "sha256": "8c2ef8c2eac1e41b4fbe59be1d2dfdd3e11cf7961a9c4e3f387ccfcfe36e03a2",
+        "indexEntry": "100644 18055c952234aff85a601bfb44c093ef3f4ba521 0\tfrontend/src/features/practice/PracticePage.jsx",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/practice/README.md",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "afc9937ff881ccdd221022a9e70bc450313251c2cb5aca576ef9d2b707928bda",
+        "indexEntry": "100644 c0b601841bd7c38a7cc110f5af94e40db9cbe44c 0\tfrontend/src/features/practice/README.md",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/practice/feature.js",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "5becfaefe4ef7a060fef63d06dfd8636ec92451297b1066cd364aefcaef6983d",
+        "indexEntry": "100644 18e77ab4397857747da57cc84fe45b39ec3a3fea 0\tfrontend/src/features/practice/feature.js",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "frontend/src/features/practice/service.js",
+        "status": "M ",
+        "provenance": "preserved-incoming-change",
+        "sha256": "0cbba2776785b1a87acd79d7570d0afc9e7829c057ba224b85b2fef7c3346cc1",
+        "indexEntry": "100644 4cbcb79a90a0d8e74b58681ed927e4d623b47a57 0\tfrontend/src/features/practice/service.js",
+        "selfHashOmitted": false
+      },
+      {
+        "path": "postman/globals/workspace.globals.yaml",
+        "status": "D ",
+        "provenance": "preserved-incoming-change",
+        "sha256": null,
+        "indexEntry": "",
+        "selfHashOmitted": false
+      }
+    ],
+    "unstaged": [],
+    "allUnreviewedIncomingContentPreserved": true,
+    "allSqlByteIdentical": true,
+    "originalCompetencyAssertionsPreserved": true,
+    "noSecretsJwtDumpsBuildIgnoredArtifacts": true,
+    "otherMemberBusinessLogicNotChanged": true,
+    "whitespaceReview": [
+      {
+        "path": ".agent/plans/uc04-submit-practice-evidence-plan.md",
+        "lines": [
+          3,
+          4,
+          5,
+          6,
+          41,
+          42
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": ".agent/plans/uc05-assess-performance-plan.md",
+        "lines": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": ".agent/reports/uc04-submit-practice-evidence-ai-assistance.md",
+        "lines": [
+          3,
+          4
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": ".agent/reports/uc04-submit-practice-evidence-changes.md",
+        "lines": [
+          3,
+          4
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": ".agent/reports/uc04-submit-practice-evidence-verification.md",
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": ".agent/reports/uc05-assess-performance-ai-assistance.md",
+        "lines": [
+          3,
+          4
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": ".agent/reports/uc05-assess-performance-changes.md",
+        "lines": [
+          3,
+          4
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": ".agent/reports/uc05-assess-performance-verification.md",
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": "docs/api/uc04-submit-practice-evidence.md",
+        "lines": [
+          3,
+          4
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": "docs/api/uc05-assess-performance.md",
+        "lines": [
+          3,
+          4
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": "frontend/src/features/assessment/AssessmentPage.jsx",
+        "lines": [
+          35,
+          36,
+          38,
+          39,
+          63,
+          86,
+          88
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      },
+      {
+        "path": "frontend/src/features/practice/PracticePage.jsx",
+        "lines": [
+          36,
+          37,
+          39
+        ],
+        "onlyTrailingWhitespaceOrEquivalentMarkdownBreaks": true
+      }
+    ]
+  },
+  "backup": [
+    {
+      "label": "standard",
+      "path": "D:\\HocTap\\POSE\\brewskill-platform\\work\\uc03-merge\\standard-before.dump",
+      "bytes": 59014,
+      "timestamp": "2026-12-03T16:29:54.334205+00:00",
+      "sha256": "eeedb8ef7f72238921e902b843634cad2d66b44b54de947d60cbcd178799e1ee",
+      "readable": true,
+      "sourceVersion": "10"
+    }
+  ],
+  "restore": [
+    {
+      "label": "standard",
+      "restored": true,
+      "tables": 18,
+      "rows": 156,
+      "everyRowHashMatches": true,
+      "timestamp": "2026-12-03T16:30:05.939240+00:00"
+    }
+  ],
+  "isolatedMigration": {
+    "history": [
+      {
+        "installed_rank": 1,
+        "version": "1",
+        "script": "V1__create_identity.sql",
+        "checksum": -1798850963,
+        "success": true
+      },
+      {
+        "installed_rank": 2,
+        "version": "2",
+        "script": "V2__secure_identity_access.sql",
+        "checksum": -869936802,
+        "success": true
+      },
+      {
+        "installed_rank": 3,
+        "version": "3",
+        "script": "V3__email_verification.sql",
+        "checksum": -1307840543,
+        "success": true
+      },
+      {
+        "installed_rank": 4,
+        "version": "4",
+        "script": "V4__role_onboarding.sql",
+        "checksum": 517140516,
+        "success": true
+      },
+      {
+        "installed_rank": 5,
+        "version": "5",
+        "script": "V5__optional_email_and_role_remediation.sql",
+        "checksum": 2056508622,
+        "success": true
+      },
+      {
+        "installed_rank": 6,
+        "version": "6",
+        "script": "V6__single_role_policy.sql",
+        "checksum": 1136320066,
+        "success": true
+      },
+      {
+        "installed_rank": 7,
+        "version": "7",
+        "script": "V7__self_service_profile.sql",
+        "checksum": -338196088,
+        "success": true
+      },
+      {
+        "installed_rank": 8,
+        "version": "8",
+        "script": "V8__competency_models.sql",
+        "checksum": -664484837,
+        "success": true
+      },
+      {
+        "installed_rank": 9,
+        "version": "9",
+        "script": "V9__certifications.sql",
+        "checksum": 455339451,
+        "success": true
+      },
+      {
+        "installed_rank": 10,
+        "version": "10",
+        "script": "V10__training_programs.sql",
+        "checksum": -1714113546,
+        "success": true
+      },
+      {
+        "installed_rank": 11,
+        "version": "11",
+        "script": "V11__practice_and_assessments.sql",
+        "checksum": 1160746351,
+        "success": true
+      }
+    ],
+    "allV10BackupRowsPreserved": true,
+    "addedTables": [
+      "assessments",
+      "criterion_scores",
+      "practice_evidence"
+    ],
+    "jarSha256": "67d081af1c70b0071623f3ccd7aab831c0ec319501f59a303e361d20790eedd6",
+    "canonicalModified": false
+  },
+  "canonical": {
+    "origin": "http://localhost:8080",
+    "services": {
+      "brewskill-gateway-1": {
+        "id": "c1ab4df46da68d86d5d9d7cb333b4474366e876871f90d44cd5b92d90f95b513",
+        "image": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+        "startedAt": "2026-12-03T14:47:21.340113636Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "bind",
+            "name": null,
+            "destination": "/etc/nginx/conf.d/default.conf"
+          }
+        ]
+      },
+      "brewskill-frontend-1": {
+        "id": "d75b11bcb70f00e28969e4c8a55084adaee352cc24b7638597ed7b0b67660cb9",
+        "image": "sha256:6e11e952cd0aa5b9b30ee5535f0c67eadc2fc76c2765385c57b2cb197866b239",
+        "startedAt": "2026-12-03T14:39:10.515376655Z",
+        "health": "healthy",
+        "mounts": []
+      },
+      "brewskill-backend-1": {
+        "id": "ef240dea33f4af7f4aac0ffd6e2c74231ee6d1c1924781362f6697a22cc2fad8",
+        "image": "sha256:7993d15b5271bdfca95f4a96f80dbc6d37ba9038c263c6ed705eeace32bbc291",
+        "startedAt": "2026-12-03T14:47:04.198445132Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "bind",
+            "name": null,
+            "destination": "/run/secrets/brewskill"
+          },
+          {
+            "type": "volume",
+            "name": "brewskill_brewskill_avatar_data",
+            "destination": "/var/lib/brewskill/avatars"
+          }
+        ]
+      },
+      "brewskill-postgres-1": {
+        "id": "7d2f23240981d209837b9fdb82639bfdc440fd01065fb7eb19826f10d61e0114",
+        "image": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+        "startedAt": "2026-12-03T01:12:40.423689216Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "brewskill_brewskill_postgres_data",
+            "destination": "/var/lib/postgresql/data"
+          }
+        ]
+      }
+    },
+    "allCanonicalContainersImagesStartsMountsUnchanged": true,
+    "history": [
+      {
+        "installed_rank": 1,
+        "version": "1",
+        "script": "V1__create_identity.sql",
+        "checksum": -1798850963,
+        "success": true
+      },
+      {
+        "installed_rank": 2,
+        "version": "2",
+        "script": "V2__secure_identity_access.sql",
+        "checksum": -869936802,
+        "success": true
+      },
+      {
+        "installed_rank": 3,
+        "version": "3",
+        "script": "V3__email_verification.sql",
+        "checksum": -1307840543,
+        "success": true
+      },
+      {
+        "installed_rank": 4,
+        "version": "4",
+        "script": "V4__role_onboarding.sql",
+        "checksum": 517140516,
+        "success": true
+      },
+      {
+        "installed_rank": 5,
+        "version": "5",
+        "script": "V5__optional_email_and_role_remediation.sql",
+        "checksum": 2056508622,
+        "success": true
+      },
+      {
+        "installed_rank": 6,
+        "version": "6",
+        "script": "V6__single_role_policy.sql",
+        "checksum": 1136320066,
+        "success": true
+      },
+      {
+        "installed_rank": 7,
+        "version": "7",
+        "script": "V7__self_service_profile.sql",
+        "checksum": -338196088,
+        "success": true
+      },
+      {
+        "installed_rank": 8,
+        "version": "8",
+        "script": "V8__competency_models.sql",
+        "checksum": -664484837,
+        "success": true
+      },
+      {
+        "installed_rank": 9,
+        "version": "9",
+        "script": "V9__certifications.sql",
+        "checksum": 455339451,
+        "success": true
+      },
+      {
+        "installed_rank": 10,
+        "version": "10",
+        "script": "V10__training_programs.sql",
+        "checksum": -1714113546,
+        "success": true
+      }
+    ],
+    "deploymentPerformed": false
+  },
+  "canonicalApi": {
+    "publicUrl": "http://localhost:8080",
+    "healthStatus": 200,
+    "frontendStatus": 200,
+    "results": [
+      {
+        "role": "MANAGER",
+        "trainingReadStatus": 200,
+        "programCount": 11
+      },
+      {
+        "role": "TRAINER",
+        "trainingReadStatus": 200,
+        "programCount": 8
+      },
+      {
+        "role": "TRAINER",
+        "undeployedConsumerStatus": 403
+      }
+    ]
+  },
+  "canonicalDataPreserved": [
+    {
+      "table": "analytics",
+      "originalCount": 0,
+      "currentCount": 0,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "auth_grants",
+      "originalCount": 0,
+      "currentCount": 0,
+      "originalRowsPreserved": false,
+      "operational": true
+    },
+    {
+      "table": "auth_request_limits",
+      "originalCount": 1,
+      "currentCount": 1,
+      "originalRowsPreserved": false,
+      "operational": true
+    },
+    {
+      "table": "certificates",
+      "originalCount": 0,
+      "currentCount": 0,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "competency_criteria",
+      "originalCount": 8,
+      "currentCount": 8,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "competency_groups",
+      "originalCount": 2,
+      "currentCount": 2,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "competency_skills",
+      "originalCount": 4,
+      "currentCount": 4,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "flyway_schema_history",
+      "originalCount": 10,
+      "currentCount": 10,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "identity_contexts",
+      "originalCount": 5,
+      "currentCount": 5,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "manager_role_requests",
+      "originalCount": 5,
+      "currentCount": 5,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "role_policy_remediations",
+      "originalCount": 0,
+      "currentCount": 0,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "training_assignment_notices",
+      "originalCount": 19,
+      "currentCount": 19,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "training_program_enrollments",
+      "originalCount": 16,
+      "currentCount": 16,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "training_program_skills",
+      "originalCount": 21,
+      "currentCount": 21,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "training_programs",
+      "originalCount": 11,
+      "currentCount": 11,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "user_default_roles",
+      "originalCount": 18,
+      "currentCount": 18,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "user_roles",
+      "originalCount": 18,
+      "currentCount": 18,
+      "originalRowsPreserved": true,
+      "operational": false
+    },
+    {
+      "table": "users",
+      "originalCount": 18,
+      "currentCount": 18,
+      "originalRowsPreserved": true,
+      "operational": false
+    }
+  ],
+  "trainingAcceptance": {
+    "timestamp": "2026-12-03T16:47:38.202Z",
+    "origin": "http://127.0.0.1:19180",
+    "results": [
+      {
+        "name": "Real shared Create UI selectors and POST201 lead to authoritative Details",
+        "programId": 14
+      },
+      {
+        "name": "Real Manager Edit prefill and one Details Back at four responsive widths",
+        "dimensions": [
+          {
+            "width": 320,
+            "client": 320,
+            "scroll": 320
+          },
+          {
+            "width": 390,
+            "client": 390,
+            "scroll": 390
+          },
+          {
+            "width": 768,
+            "client": 768,
+            "scroll": 768
+          },
+          {
+            "width": 1440,
+            "client": 1440,
+            "scroll": 1440
+          }
+        ]
+      },
+      {
+        "name": "Manager real PUT updates metadata/date/associations and authoritative Details, preserving creator and retained link ID",
+        "programId": 14,
+        "version": 1
+      },
+      {
+        "name": "Details and List Edit navigation use real route; Cancel returns without saving"
+      },
+      {
+        "name": "Two real sessions: winner200 then stale409 preserves draft; explicit confirmation reloads latest version"
+      },
+      {
+        "name": "Assigned Trainer saves self; peer Trainer reads/writes404; unchanged assignment timestamp and no repeated notice"
+      },
+      {
+        "name": "Real differential reactivation preserves enrollment ID and creates exactly one activation notice"
+      },
+      {
+        "name": "Current Barista card and self-only Details; retired recipient404, Barista/Admin PUT403, DELETE403"
+      },
+      {
+        "name": "Manager reassignment updates current Trainer scope atomically and leaves creator immutable"
+      },
+      {
+        "name": "Real PUT200 plus controlled destination GET500: success retained and Retry GET does not repeat write",
+        "puts": 1,
+        "controlledReadFailure": true
+      },
+      {
+        "name": "Persisted edit survives browser reload and manual reauthentication; auth restoration remains unresolved"
+      },
+      {
+        "name": "Controlled protected/unavailable DTO preview disables removals and Trainer selector; no write attempted",
+        "controlledDto": true,
+        "realProtectionEvidence": "TrainingUpdateIntegrationTest"
+      },
+      {
+        "name": "No browser page errors and all API requests remain same-origin",
+        "apiRequests": 108
+      },
+      {
+        "name": "Real recipient notice API retains inactive history and exactly one current activation",
+        "details": [
+          {
+            "recipient": "Synthetic Barista 1",
+            "noticeCount": 2,
+            "activeCount": 1,
+            "activationVersions": [
+              1,
+              0
+            ]
+          },
+          {
+            "recipient": "Synthetic Barista 2",
+            "noticeCount": 1,
+            "activeCount": 0,
+            "activationVersions": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "consoleErrors": [],
+    "networkFailures": [],
+    "screens": [
+      "uc03-merge-manager-create-success-1440.png",
+      "uc03-merge-manager-edit-320.png",
+      "uc03-merge-manager-edit-390.png",
+      "uc03-merge-manager-edit-768.png",
+      "uc03-merge-manager-edit-1440.png",
+      "uc03-merge-manager-success-1440.png",
+      "uc03-merge-stale-draft-390.png",
+      "uc03-merge-trainer-edit-390.png",
+      "uc03-merge-trainer-success-390.png",
+      "uc03-merge-barista-details-390.png",
+      "uc03-merge-saved-get-retry-1440.png",
+      "uc03-merge-protected-preview-390.png",
+      "uc03-merge-protected-preview-1440.png"
+    ],
+    "apiRequests": 108
+  },
+  "consumerVerification": {
+    "origin": "http://127.0.0.1:19180",
+    "isolatedOnly": true,
+    "canonicalChanged": false,
+    "results": [
+      {
+        "name": "Real provider-backed program/Skill/criterion creation on restored V11 clone",
+        "programId": 16
+      },
+      {
+        "name": "Assigned Barista can persist actual evidence",
+        "evidenceId": 12
+      },
+      {
+        "name": "Role-level consumer boundaries still deny Trainer/Admin submission and Barista assessment"
+      },
+      {
+        "name": "Actual merged Practice/Assessment UI routes perform positive HTTP201 writes",
+        "uiEvidenceId": 14,
+        "securityAcceptance": false
+      },
+      {
+        "name": "No browser page errors in positive consumer route exercise"
+      }
+    ],
+    "findings": [
+      {
+        "id": "INT-01",
+        "name": "Unenrolled Barista submission accepted",
+        "expected": "403/404; no evidence insert",
+        "actual": 201,
+        "evidenceId": 11,
+        "activeEnrollmentCount": 0
+      },
+      {
+        "id": "INT-02",
+        "name": "Unassigned Trainer reads another Trainer scope evidence",
+        "expected": "404",
+        "actual": 200,
+        "evidenceId": 12
+      },
+      {
+        "id": "INT-03",
+        "name": "Submission does not protect/capture Training association identity",
+        "expected": "All three reference marks true; evidence retains stable association/activation IDs",
+        "actual": {
+          "program": false,
+          "skill": false,
+          "enrollment": false
+        },
+        "evidenceColumns": "id,barista_id,skill_id,file_url,notes,status,submission_date"
+      },
+      {
+        "id": "INT-04",
+        "name": "Trainer can be reassigned after persisted submission",
+        "expected": "409 protected historical reference",
+        "actual": 200,
+        "programId": 16
+      },
+      {
+        "id": "INT-05",
+        "name": "Former/unassigned Trainer assessment accepted",
+        "expected": "403/404; no assessment insert",
+        "actual": 201,
+        "assessmentId": 4,
+        "evidenceId": 12,
+        "currentTrainerIsPeer": true
+      },
+      {
+        "id": "INT-06",
+        "name": "Persisted evidence/assessment does not prevent Training association retirement",
+        "expected": "409; referenced rows remain active",
+        "actual": 200,
+        "originalLinkRetired": "t",
+        "originalEnrollmentRetired": "t"
+      },
+      {
+        "id": "INT-07",
+        "name": "Submission bypasses Training program lock protocol",
+        "expected": "409 NOWAIT scope conflict",
+        "actual": 201,
+        "evidenceId": 13,
+        "programLockHeld": true
+      }
+    ],
+    "pageErrors": [],
+    "screens": [
+      "uc03-merge-practice-success-1440.png",
+      "uc03-merge-assessment-success-1440.png"
+    ],
+    "integrationVerified": false
+  },
+  "security": {
+    "full": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 1,
+      "critical": 1,
+      "total": 6
+    },
+    "production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0,
+      "total": 2
+    },
+    "auditExit": 1,
+    "remediated": false
+  },
+  "temporaryStackStopped": true,
+  "newBrokenLinks": [],
+  "preexistingMissingLinks": [],
+  "canonicalDeploymentPerformed": false,
+  "commitOrPushPerformed": false,
+  "mainMergePerformed": false,
+  "newMergeOrBranchPerformed": false,
+  "authSessionImplemented": false,
+  "requiredNextStep": "Consumer owner coordination and actual enrollment/scope/reference/lock integration before secure rollout"
+}

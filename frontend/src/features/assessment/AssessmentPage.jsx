@@ -32,11 +32,11 @@ export default function AssessmentPage() {
         evidence.criteria.forEach(c => { initialScores[c.id] = ''; });
       }
       setScores(initialScores);
-      setTotalScore(''); 
-      setFeedback(''); 
+      setTotalScore('');
+      setFeedback('');
       setError('');
-    } catch (err) { 
-      setError(err.message); 
+    } catch (err) {
+      setError(err.message);
       setAssessDialog(null); // Clear dialog state if API fails so the error alert can show
     }
   }
@@ -60,7 +60,7 @@ export default function AssessmentPage() {
       <PageHeader title="Pending Assessments" description="Review practice evidence and assign scores." />
       {notice && <Alert tone="success" onDismiss={() => setNotice('')}>{notice}</Alert>}
       {error && !assessDialog && <Alert tone="error" onDismiss={() => setError('')}>{error}</Alert>}
-      
+
       <Card title="Submissions Awaiting Review" headingLevel={2}>
         {pending.loading && <LoadingSpinner label="Loading pending evidence" />}
         {pending.error && <Alert tone="error">{pending.error}</Alert>}
@@ -83,9 +83,9 @@ export default function AssessmentPage() {
       </Card>
 
       {assessDialog && (
-        <Dialog 
+        <Dialog
           open={!!assessDialog} // <-- Add this line
-          title={`Assess ${assessDialog.baristaName} - ${assessDialog.skillName}`} 
+          title={`Assess ${assessDialog.baristaName} - ${assessDialog.skillName}`}
           onClose={() => setAssessDialog(null)}
         >
           <div className="stack">

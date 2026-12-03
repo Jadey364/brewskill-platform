@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Real UC01 registration, role selection, Manager approval and JWT login",
+    "actors": [
+      {
+        "role": "TRAINER",
+        "id": 2,
+        "fullName": "S2 Review Trainer"
+      },
+      {
+        "role": "MANAGER",
+        "id": 3,
+        "fullName": "S2 Review Manager"
+      },
+      {
+        "role": "BARISTA",
+        "id": 4,
+        "fullName": "S2 Review Barista Alpha"
+      },
+      {
+        "role": "BARISTA",
+        "id": 5,
+        "fullName": "S2 Review Barista Beta"
+      }
+    ]
+  },
+  {
+    "name": "Real UC02 grouped competency provider",
+    "groupId": 1,
+    "skillIds": [
+      1,
+      2
+    ]
+  },
+  {
+    "name": "Selectors minimal DTO, nullable email, actual totals, ID order, escaped search",
+    "page": 0,
+    "size": 1,
+    "totalElements": 2,
+    "totalPages": 2
+  },
+  {
+    "name": "Manager POST201 and committed program, skills, enrollments, notices",
+    "programId": 10,
+    "creatorId": 3,
+    "trainerId": 2,
+    "counts": [
+      2,
+      2,
+      2
+    ],
+    "targetDate": "2020-02-29"
+  },
+  {
+    "name": "Trainer POST201 and committed program, skills, enrollments, notices",
+    "programId": 11,
+    "creatorId": 2,
+    "trainerId": 2,
+    "counts": [
+      2,
+      2,
+      2
+    ],
+    "targetDate": "2020-02-29"
+  },
+  {
+    "name": "Exact validation, forbidden null version, roles, unfinished routes, Admin directory, anonymous and unchanged CSRF denials"
+  },
+  {
+    "name": "UC08 real candidate lock after selection revalidated with atomic rejection",
+    "status": 400
+  },
+  {
+    "name": "Real HTTP notice INSERT failure rolls back all four tables",
+    "status": 500,
+    "before": "8,15,15,15",
+    "after": "8,15,15,15"
+  },
+  {
+    "name": "Manager UI exact required-name and no-Skill errors",
+    "screenshot": "uc03-s2-manager-validation-1440.png"
+  },
+  {
+    "name": "Real Dialog local selection, search persistence, keyboard trap, Escape and focus return",
+    "screenshot": "uc03-s2-manager-barista-dialog-1440.png"
+  },
+  {
+    "name": "Confirm and remove update form only, no premature Enrollment write",
+    "counts": "8,15,15,15"
+  },
+  {
+    "name": "Real Create form responsive widths without horizontal overflow",
+    "responsive": [
+      {
+        "width": 1440,
+        "client": 1440,
+        "scroll": 1440,
+        "screenshot": "uc03-s2-manager-form-1440.png"
+      },
+      {
+        "width": 768,
+        "client": 768,
+        "scroll": 768,
+        "screenshot": "uc03-s2-manager-form-768.png"
+      },
+      {
+        "width": 390,
+        "client": 390,
+        "scroll": 390,
+        "screenshot": "uc03-s2-manager-form-390.png"
+      },
+      {
+        "width": 320,
+        "client": 320,
+        "scroll": 320,
+        "screenshot": "uc03-s2-manager-form-320.png"
+      }
+    ]
+  },
+  {
+    "name": "Mobile Dialog usable and initially focused",
+    "screenshot": "uc03-s2-manager-barista-dialog-390.png"
+  },
+  {
+    "name": "Real UI sanitized500 and ambiguous result notice preserve full draft; transaction rolled back",
+    "screenshot": "uc03-s2-manager-server-error-1440.png"
+  },
+  {
+    "name": "Manager actual201 response confirmation, disabled pending fields and one POST, no fixture Details",
+    "programId": 14,
+    "screenshot": "uc03-s2-manager-success-1440.png"
+  },
+  {
+    "name": "Trainer actual UI self assignment and POST201 confirmation",
+    "programId": 15,
+    "screenshots": [
+      "uc03-s2-trainer-form-390.png",
+      "uc03-s2-trainer-success-390.png"
+    ]
+  },
+  {
+    "name": "No browser page errors observed"
+  },
+  {
+    "name": "Isolated V10 runtime and all enrollments have matching durable initial notices",
+    "origin": "http://127.0.0.1:19080",
+    "backend": "http://127.0.0.1:19085/api",
+    "history": "1:-1798850963:true\n2:-869936802:true\n3:-1307840543:true\n4:517140516:true\n5:2056508622:true\n6:1136320066:true\n7:-338196088:true\n8:-664484837:true\n9:455339451:true\n10:-1714113546:true",
+    "counts": "10,18,18,18",
+    "unmatchedNotices": 0
+  }
+]

@@ -1,9 +1,9 @@
 # UC-04 - Submit Practice Evidence (Barebone Implementation)
 
-**Tasks:** UC04-P/I: IN_REVIEW; UC04-V: IN_PROGRESS (review/CI/merge pending), 2026-12-02.  
-**Owner:** Trần Nguyễn Minh Cường (complete vertical slice).  
-**Other-member reviewer:** Võ Nguyễn Ngọc Bích; implementation review pending.  
-**Branch:** `feature/uc04-practice-evidence` (proposed).  
+**Tasks:** UC04-P/I: IN_REVIEW; UC04-V: IN_PROGRESS (review/CI/merge pending), 2026-12-02.\
+**Owner:** Trần Nguyễn Minh Cường (complete vertical slice).\
+**Other-member reviewer:** Võ Nguyễn Ngọc Bích; implementation review pending.\
+**Branch:** `feature/uc04-practice-evidence` (proposed).\
 **Baseline:** Existing working tree at time of implementation.
 
 No commit, push, PR or main merge authorized here.
@@ -38,8 +38,8 @@ Explicit exclusions: File upload/storage (requires FND-07), draft functionality,
 
 ## Cross-module agreement
 
-**Provider:** Cường/practice.  
-**Consumer:** Cường/assessment (UC-05).  
+**Provider:** Cường/practice.\
+**Consumer:** Cường/assessment (UC-05).\
 **Contract:** PracticeService facade provides pending evidence list and individual evidence with criteria for assessment.
 
 Uses `EntityManager` native queries to read from `users`, `competency_skills`, and `competency_criteria` tables to respect the no-direct-cross-module-DAO rule.

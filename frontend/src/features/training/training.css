@@ -1,0 +1,25 @@
+.training-form-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.training-form-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: var(--space-6); align-items: start; }
+.training-form-layout > * { min-width: 0; }
+.training-summary { position: sticky; top: calc(var(--layout-header) + var(--space-6)); }
+.training-summary-list { display: grid; gap: var(--space-4); margin: 0 0 var(--space-6); }
+.training-summary-list div { display: grid; gap: var(--space-1); }
+.training-summary-list dt { color: var(--color-text-secondary); font-size: var(--font-size-small); }
+.training-summary-list dd { margin: 0; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.training-skill-group { border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: var(--space-4); min-width: 0; }
+.training-skill-group legend { padding: 0 var(--space-2); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.training-option-list { max-height: 40dvh; overflow-y: auto; display: grid; gap: var(--space-2); }
+.training-option-list .checkbox-label, .training-skill-group .checkbox-label { overflow-wrap: anywhere; min-width: 0; }
+.training-assignee { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.training-assignee > span { min-width: 0; display: grid; overflow-wrap: anywhere; }
+.training-pagination { justify-content: space-between; font-size: var(--font-size-small); }
+@media (max-width: 1023px) { .training-form-layout { grid-template-columns: minmax(0, 1fr); } .training-summary { position: static; } }
+
+.training-list-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); gap: var(--space-4); align-items: end; }
+.training-read-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; }
+.training-read-summary dt { color: var(--color-text-secondary); font-size: var(--font-size-small); }
+.training-read-summary dd { margin: var(--space-1) 0 0; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.training-read-skills { display: grid; gap: var(--space-4); padding-inline-start: var(--space-5); margin: 0; }
+.training-read-skills li > span { display: block; }
+.training-program-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-4); }
+@media (max-width: 639px) { .training-list-controls, .training-read-summary { grid-template-columns: minmax(0, 1fr); } }

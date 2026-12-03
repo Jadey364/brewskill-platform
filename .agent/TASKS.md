@@ -69,11 +69,38 @@ do not implement UC-08 administration as part of UC-01 bootstrap.
 
 ## UC-03 — Manage Training Programs
 
+Existing branch `feature/uc03-manage-training-programs`, fetched baseline cd67229.
+Team coordination confirmed by the project owner on 2026-12-01.
+Owner attachment96700883 confirms D01-D06/C01-C06/A-E and permits S1 using merged
+UC-01/02/08 while their formal verification tasks remain open. V10 was reserved
+before SQL creation after available-ref/live-history checks; authenticated open PR
+contents remain unavailable and must be rechecked before merge.
+
+[Plan](plans/uc03-manage-training-programs-plan.md),
+[API/contracts](../docs/api/uc03-manage-training-programs.md),
+[trace](../docs/traceability/uc03-manage-training-programs.md), preserved
+[S0 evidence](reports/uc03-s0-verification.md) and
+[S1 verification](reports/uc03-s1-verification.md) record exact boundaries/history.
+S1/S2 baseline remains preserved (72 paths;163 backend/114 frontend cases).
+Owner attachment4024b7a7 authorizes S3 only and extends scoped real merged provider
+use. The project owner manually tested S2 and confirmed satisfactory functionality.
+S3 implements scoped management List/Details, dedicated own-only Barista reads,
+recipient notices/UI and official Create-to-Details/legacy navigation. Local gates:
+174 backend tests,141 frontend tests/lint/build, Compose;20 real API/UI check groups,
+20 screenshots and supplemental route/security checks. See
+[S3 evidence](reports/uc03-s3-verification.md) for actual limits and commands.
+Existing isolated V10 and original S2/owner training rows are preserved; primary
+live remainsV8. Actual remote UC05 da4630e also contains a different V10: integration
+requires owner/two-member applied-history/PR coordination before merge. No unilateral
+migration change. Cuong PR review, hosted CI, actual UC04/05 consumers and full UC
+verification remain open; no upstream V task or whole UC is DONE. S4/S5 and any
+commit/push/PR/merge remain unauthorized. Stop for explicit S4 approval.
+
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC03-P | UC-03 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. |
-| UC03-I | UC-03 | Võ Nguyễn Ngọc Bích | P1 | UC03-P, UC01-V, UC02-V, UC08-V | TODO | Complete frontend `training` + backend `training` + required versioned data/tests/docs. Approved program/competency links, Barista enrollment and authoritative Trainer assignment scope. |
-| UC03-V | UC-03 | Võ Nguyễn Ngọc Bích | P1 | UC03-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
+| UC03-P | UC-03 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | IN_REVIEW | Owner-approved design and owner-confirmed team agreement; working adaptation/reservation recorded; required other-member PR review remains. |
+| UC03-I | UC-03 | Võ Nguyễn Ngọc Bích | P1 | UC03-P, UC01-V, UC02-V, UC08-V | IN_REVIEW | S1-S4 fully implemented and manually accepted by owner b081280a. Upstream V tasks remain open under scoped authorization; Cuong review and integrated consumer evidence remain pending. |
+| UC03-V | UC-03 | Võ Nguyễn Ngọc Bích | P1 | UC03-I | IN_PROGRESS | S5 standalone verification and manual PR package complete locally:222 backend/185 frontend and actual8080 acceptance. Main now contains UC05 V11; combined integration/security disposition/hosted CI/Cuong approval/reviewed merge remain pending. [S5 evidence](reports/uc03-s5-verification.md). |
 
 ## UC-04 — Submit Practice Evidence
 
@@ -160,3 +187,89 @@ whole-UC DONE is not claimed.
 |---|---|---|---|---|---|---|
 | VFY-01 | All UCs / final technical gates | Trần Nguyễn Minh Cường | P1 | TST-01, TST-02, TST-03, DOC-02, DOC-03 | TODO | Coordinate reproducible final Maven/npm/Compose, health and end-to-end acceptance evidence; record actual versions/PR/commit and known gaps. |
 | VFY-02 | All UCs / final team acceptance | Võ Nguyễn Ngọc Bích | P1 | VFY-01, DOC-01 | TODO | Both members review full UC DoD, merged PRs, diagrams/traceability and report evidence; unresolved blocking findings prevent completion. |
+
+
+## Foundation refactoring and owner direction - 2026-12-03
+
+The project owner manually tested S3 and confirmed satisfactory functionality.
+The owner identified excessive foundation duplication and authorized refactoring
+without S4/S5 or Git publication. See the [refactoring verification](reports/uc03-refactoring-verification.md) for the
+source audit, actual changes, regression results and complete-tree measurements.
+
+UC03 retains the exact V10__training_programs.sql (checksum -1714113546). This owner
+decision supersedes earlier proposals to move UC03 to V11. Cuong is responsible
+for moving UC05 to V11__practice_and_assessments.sql. Fetched UC05 2e060be still
+contains V10__practice_and_assessments.sql and is not merged into main cd67229.
+The collision remains an integration blocker; no migration is edited or renumbered.
+Authenticated open-PR inspection and mandatory other-member review remain pending.
+
+## Current UC03 standard runtime - 2026-12-03
+
+Owner-authorized8080 Compose deployment and backed-up V8->V9->V10 upgrade verified;
+174 backend/143 frontend tests plus real API/UI foundation regression pass. Existing
+primary data/volume preserved, isolated apps stopped with DB/backups retained.
+UC05 b27c229 now uses V11 in remote source; no automatic integration or applied-history
+acceptance. See [current runtime evidence](reports/uc03-refactoring-verification.md#standard-runtime-integration-2026-12-03).
+Owner manual test, mandatory review/CI/actual consumers and S4/S5 remain; UC03 is not DONE.
+
+## UC03 owner-feedback disposition - 2026-12-03
+
+Owner59a04ae7 confirms satisfactory business behavior. All-route Back and Barista
+card deduplication verified/deployed on8080:174 backend/169 frontend tests,20 role-route
+and22 additional state checks at4 widths; notice API/persistence/history preserved.
+[Current findings](reports/uc03-refactoring-verification.md#owner-feedback-ui-corrections-and-authentication-review-2026-12-03):
+UI FIXES VERIFIED — AUTHENTICATION APPROVAL REQUIRED. Standard refresh loses memory-
+only credentials; shared non-Training return routes also need the proposed UC01
+contract. No new auth infrastructure/migration implemented. Existing UC status stays;
+owner UI retest, separate auth approval/coordination, S4/S5/review/CI remain open.
+
+
+## UC01 Slice3 and UC03 S4 disposition - 2026-12-03
+
+The project owner completed the manual acceptance checklist for the corrected UC03 UI and confirmed satisfactory functionality. Authentication refresh remains unresolved before UC01 Slice3 implementation.
+
+| Slice | Owner | Current status | Actual evidence / next gate |
+|---|---|---|---|
+| UC01 Slice3 session restoration | Bich | BLOCKED | Product policy approved; actual auth migration reservation/coordination and separate authorized UC01 branch procedure remain. No session source/schema/deployment. [Current UC03 limitation and archived proposal](reports/uc03-s5-verification.md#authentication-boundary) |
+| UC03 S4 Edit | Bich | IN_REVIEW | Real versioned PUT/shared Edit form,222 backend/185 frontend tests and13 actual8080 acceptance groups pass. [S4 report](reports/uc03-s4-verification.md); owner manual acceptance/Cuong review pending |
+
+Owner confirms Cuong's UC05 V11. Intended migration order is unchanged UC03V10 ->
+UC05V11 -> actually coordinated auth migration (candidateV12, not reserved here).
+Canonical DB remains V1-V10 and every original business/history row is preserved.
+S4 requires no SQL. [Merge preview/resolution preparation](reports/uc03-s4-merge-preparation.md)
+records three conflicting shared files after LF normalization; no merge was performed.
+The entry140-path working tree was snapshotted/recoverable; source/evidence inventories
+attribute Task A/B/C separately. No new branch/commit/push/PR, S5 or UC DoD completion.
+
+
+## Owner acceptance and S5 publication preparation - 2026-12-03
+
+Owner b081280a confirms satisfactory manual acceptance of Create, List/Details,
+Barista assigned programs, foundation alignment, UI deduplication, standard8080,
+Edit and S4 validation/concurrent editing. S5 local verification passes222 backend,
+185 frontend and14 actual UI/API/notice acceptance groups. UC03 is not DONE.
+[Current verification](reports/uc03-s5-verification.md) and
+[exact publication allowlist/exclusions](reports/uc03-publication-inventory.md).
+Five unrelated UC01 Task A documents are safely archived with a checked patch under
+ignored work/uc03-s5; four tracked files restored to HEAD, untracked report excluded.
+Refresh/server logout/general route restoration remain a separate blocked UC01 task.
+Fresh main e409830 has merged UC05 b27c229/V11 via PR5. Local branch/HEAD remain
+cd67229 and0 ahead/9 behind; no merge/staging/commit/push/PR/new branch performed.
+Canonical DB/volume/original row hashes and V1-V10 remain unchanged. Full npm audit
+still has6 findings (4 moderate/1 high/1 critical); production audit2 (1 moderate/1 high).
+No dependency fix or security clearance is claimed. Combined consumer integration,
+security review, hosted CI, Cuong approval and reviewed merge remain official gates.
+
+## In-progress UC03/main merge verification
+
+Owner authorizes resolving the existing feature-branch merge (HEAD15ba7d1,
+MERGE_HEADe409830), not a second merge or publication. Three conflicts are resolved;
+224 backend/185 frontend tests pass, including fresh V1-V11, retained V10->V11 and
+fail-closed V11-first validation. UC03 passes14 actual acceptance groups on a cloned
+combined app. Consumer positive routes work, but7 real enrollment/scope/reference/
+locking failures prevent integrated security acceptance. See
+[merge verification](reports/uc03-merge-verification.md).
+Canonical8080 remains healthy on unchanged V10, with original data/volume preserved;
+unsafe combined endpoints are not deployed. Cuong-owned consumer wiring must be
+coordinated before secure integration. No commit/push/PR/main merge/new branch or
+UC01 session implementation is performed; owner retains the pending merge commit.

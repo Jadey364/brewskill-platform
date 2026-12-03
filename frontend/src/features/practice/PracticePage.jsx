@@ -33,10 +33,10 @@ export default function PracticePage() {
       try {
         const response = await request('/competency/skills');
         const data = response?.data?.data ?? response?.data ?? response;
-        const skillList = Array.isArray(data) 
-          ? data 
+        const skillList = Array.isArray(data)
+          ? data
           : data?.skills ?? data?.content ?? [];
-          
+
         if (!Array.isArray(skillList)) {
           throw new Error('The competency API returned an invalid skills list.');
         }

@@ -1,8 +1,8 @@
 # UC-04 - Submit Practice Evidence (Barebone) Implementation and Local Verification
 
-**Date:** 2026-12-02 (Asia/Saigon)  
-**Owner:** Trần Nguyễn Minh Cường  
-**Other-member PR reviewer:** Võ Nguyễn Ngọc Bích, pending  
+**Date:** 2026-12-02 (Asia/Saigon)\
+**Owner:** Trần Nguyễn Minh Cường\
+**Other-member PR reviewer:** Võ Nguyễn Ngọc Bích, pending\
 **Branch:** `feature/uc04-practice-evidence` (proposed)
 
 Delivery is an uncommitted working tree. No commit, push, PR or merge was performed.

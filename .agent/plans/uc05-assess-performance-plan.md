@@ -1,9 +1,9 @@
 # UC-05 - Assess Performance
 
-**Tasks:** UC05-P/I: IN_REVIEW; UC05-V: IN_PROGRESS (review/CI/merge pending), 2026-12-02.  
-**Owner:** Trần Nguyễn Minh Cường (complete vertical slice).  
-**Other-member reviewer:** Võ Nguyễn Ngọc Bích; implementation review pending.  
-**Branch:** `feature/uc05-assess-performance` (proposed).  
+**Tasks:** UC05-P/I: IN_REVIEW; UC05-V: IN_PROGRESS (review/CI/merge pending), 2026-12-02.\
+**Owner:** Trần Nguyễn Minh Cường (complete vertical slice).\
+**Other-member reviewer:** Võ Nguyễn Ngọc Bích; implementation review pending.\
+**Branch:** `feature/uc05-assess-performance` (proposed).\
 **Baseline:** Existing working tree at time of implementation.
 
 No commit, push, PR or main merge authorized here.

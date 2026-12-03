@@ -62,8 +62,21 @@ V9 adds `certificates` table for UC-07 with `barista_id`, `issued_by_id`,
 `issue_date`, and `comments`. Restrictive FKs to `users` table; indexed on
 `barista_id` for efficient listing.
 Also creates a placeholder `analytics` table (`user_id` PK, `competency_score`)
-for UC-07 eligibility checks. UC-05 populates this table with real assessment
-data.
+for UC-07 eligibility checks. V9 initially creates placeholder data; the incoming
+UC-05 implementation writes assessment-derived averages into this table. Training
+scope/reference integration must be independently verified.
+
+## V10 training foundation (2026-12-01)
+
+Reserved in docs/TEAM_ASSIGNMENTS.md before SQL creation, author Vo Nguyen Ngoc Bich.
+Team coordination confirmed by the project owner on 2026-12-01.
+V10 adds training_programs, training_program_skills, training_program_enrollments and
+training_assignment_notices with stable IDs, restrictive provider FKs, retirement,
+activation/version/audit fields and uniqueness. No TrainingTask, data duplication,
+seed business records or lifecycle transitions. V1-V9 are unchanged. Verification
+uses disposable PostgreSQL; existing live V1-V8 is deliberately not upgraded by S1.
+See the UC-03 API/plan/S1 verification for exact migration and concurrency evidence.
+
 
 ## V11 practice and assessments (2026-12-02)
 V11 adds practice_evidence, assessments, and criterion_scores tables for
@@ -74,3 +87,87 @@ criterion_scores: Individual criterion scores within assessments.
 Restrictive FKs to users, competency_skills, competency_criteria, and
 practice_evidence.
 Indexed on barista_id, status, and assessment_id for efficient queries.
+
+### S3 coordination recheck (2026-12-03)
+
+UC03 S3 does not add or change SQL. V1-V10 remain immutable. The isolated UC03
+runtime has V10 training checksum -1714113546; primary live remains V1-V8.
+Fetched origin/feature/uc05-assess-performance (bf8d327) separately contains
+V10__practice_and_assessments.sql, colliding with reserved UC03 V10. Integration is
+blocked until owner/two-member coordination checks applied histories and open PRs
+and agrees a safe allocation. Do not repair/clean/reset/rename applied history or
+merge the competing branch automatically. See the dated TEAM_ASSIGNMENTS recheck
+and .agent/reports/uc03-s3-verification.md. Authenticated PR inspection remains open.
+
+
+Final S3 fetch recheck: origin/feature/uc05-assess-performance now da4630e
+(2026-12-03), main remains cd67229. The competing V10 SQL is unchanged; the new
+commit changes an exception handler, upstream tests and frontend moduleRegistry.
+No integration performed. The migration/shared-contract pre-merge gate above remains.
+
+
+## Foundation refactoring and owner direction - 2026-12-03
+
+The project owner manually tested S3 and confirmed satisfactory functionality.
+The owner identified excessive foundation duplication and authorized refactoring
+without S4/S5 or Git publication. See the [refactoring verification](../../../../../../.agent/reports/uc03-refactoring-verification.md) for the
+source audit, actual changes, regression results and complete-tree measurements.
+
+UC03 retains the exact V10__training_programs.sql (checksum -1714113546). This owner
+decision supersedes earlier proposals to move UC03 to V11. Cuong is responsible
+for moving UC05 to V11__practice_and_assessments.sql. Fetched UC05 2e060be still
+contains V10__practice_and_assessments.sql and is not merged into main cd67229.
+The collision remains an integration blocker; no migration is edited or renumbered.
+Authenticated open-PR inspection and mandatory other-member review remain pending.
+
+
+### Standard runtime observation - 2026-12-03
+
+Owner attachment888a6297 authorizes canonical localhost:8080 deployment. Verified
+backup/restore precedes normal Flyway V8->V9->UC03V10; V10 SQL/checksum-1714113546
+unchanged, original data/volume preserved. Actual remote UC05 b27c229 now contains
+V11__practice_and_assessments.sql (unchanged SQL rename), not V10; not merged into
+main cd67229. Source numbering collision is resolved. Cuong applied-history safety,
+actual consumer contracts/integrated verification and mandatory review remain open.
+No UC05 code integrated. Current local runtime is8080; isolated apps stopped, DB and
+backup preserved. This supersedes earlier dated runtime/collision observations only.
+
+
+### Owner follow-up and S4 ordering - 2026-12-03
+
+Owner confirms Cuong moved UC05 V10 to V11 and requests compatible merge ordering.
+The observed source order is V1-V9, UC03 V10__training_programs.sql, then remote UC05
+V11__practice_and_assessments.sql. UC03 V10 stays byte-identical with applied checksum
+-1714113546. S4 Edit needs no migration. Main still lacks both feature migrations;
+canonical DB contains V1-V10 only. Source numbering compatibility does not mean UC05
+has been merged/applied or reviewed. Preserve Cuong's applied-history safety check.
+
+Auth's next candidate is V12 only after actual reservation/required coordination;
+it is not reserved by this note. Do not deploy auth ahead of V11 or fabricate/copy
+V11 into this branch. No applied history, Flyway settings or Cuong SQL is changed.
+
+
+### S5 latest remote observation - 2026-12-03
+
+Fresh origin/main e40983063b6c8e1ab12b32174a08e2a139f1628b merges UC05
+b27c229c66d9b77f2b6494a44bac4f3dd80b4643 via PR5. Actual UC05 migration is
+V11__practice_and_assessments.sql, and main still lacks UC03 V10. Local UC03
+HEAD/main cd67229 and canonical DB V1-V10 are unchanged; no UC05 integration is
+performed here. Preserve exact UC03 V10 checksum-1714113546 and V1-V10 source bytes.
+Future combined order is V10 -> V11 -> separately coordinated auth migration.
+Any environment already atV11 needs its real applied-history plan reviewed before
+UC03 rollout; no automatic out-of-order/repair/reset or applied SQL rename is allowed.
+Owner accepted UC03 S1-S4 and authorized S5 manual-publication preparation. Actual
+consumer integration, hosted CI, Cuong review/security disposition and merge remain.
+
+
+### Current authorized feature-branch merge
+
+Owner authorizes continuing the existing UC03/main merge, preserving both V10 and
+V11 exactly. Source order is V1-V9 -> V10 training -> V11 practice/assessments.
+Earlier no-integration observations above are historical. Canonical database history
+must be inspected, backed up and restore-verified before any V11 upgrade. Validate
+fresh V1-V11 and V10->V11 on retained data; V11-first environments require a reviewed
+plan and must fail closed without out-of-order/repair/reset/applied SQL edits.
+Resolving documentation conflicts does not establish consumer authorization or
+transaction/reference integration; actual checks are recorded in the merge report.
