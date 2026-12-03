@@ -65,8 +65,8 @@ Also creates a placeholder `analytics` table (`user_id` PK, `competency_score`)
 for UC-07 eligibility checks. UC-05 populates this table with real assessment
 data.
 
-## V10 practice and assessments (2026-12-02)
-V10 adds practice_evidence, assessments, and criterion_scores tables for
+## V11 practice and assessments (2026-12-02)
+V11 adds practice_evidence, assessments, and criterion_scores tables for
 UC-04/UC-05.
 practice_evidence: Barista practice evidence with skill, file URL, notes, status.
 assessments: Trainer assessments with total score, feedback, linked to evidence.

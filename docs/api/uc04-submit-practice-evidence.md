@@ -89,7 +89,7 @@ Content-Type: application/json
 
 ## Persistence and Concurrency
 
-- V10 adds the `practice_evidence` table.
+- V11 adds the `practice_evidence` table.
 - BIGINT IDs.
 - Bounded fields.
 - Restrictive parent foreign keys to `users(id)` and `competency_skills(id)` with `ON DELETE RESTRICT`.

@@ -8,7 +8,7 @@ No dependency, identity implementation or other business module is changed.
 
 Backend adds controller, DTO, facade, entity, repository and PostgreSQL migration. Frontend replaces practice fixtures with the approved API-backed submission form.
 
-V10 adds `practice_evidence`, `assessments` and `criterion_scores` tables; V1-V9 remain unchanged.
+V11 adds `practice_evidence`, `assessments` and `criterion_scores` tables; V1-V9 remain unchanged.
 
 ## Changed-file inventory
 
@@ -44,7 +44,7 @@ V10 adds `practice_evidence`, `assessments` and `criterion_scores` tables; V1-V9
 | Added | `backend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeFailure.java` |
 | Added | `backend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeService.java` |
 | Added | `backend/src/main/java/edu/hcmute/brewskill/practice/service/impl/PracticeServiceImpl.java` |
-| Added | `backend/src/main/resources/db/migration/V10__practice_and_assessments.sql` |
+| Added | `backend/src/main/resources/db/migration/V11__practice_and_assessments.sql` |
 | Added | `docs/api/uc04-submit-practice-evidence.md` |
 | Added | `docs/traceability/uc04-submit-practice-evidence.md` |
 | Added | `docs/testing/uc04-submit-practice-evidence-manual.md` |

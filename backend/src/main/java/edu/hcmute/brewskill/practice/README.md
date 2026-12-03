@@ -49,7 +49,7 @@ Practice evidence submission and pending list.
 
 ## Database
 
-`V10__practice_and_assessments.sql` adds the `practice_evidence` table.
+`V11__practice_and_assessments.sql` adds the `practice_evidence` table.
 
 Flyway migrations V1-V9 remain unchanged and immutable.
 

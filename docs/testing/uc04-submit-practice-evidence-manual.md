@@ -6,7 +6,7 @@ Use the current integrated local target at [http://localhost:8080](http://localh
 
 ## Prerequisites
 
-1. Ensure the backend is running with the latest Flyway migration (V10).
+1. Ensure the backend is running with the latest Flyway migration (V11).
 2. Ensure the frontend is running.
 3. Have at least one user with the BARISTA role.
 4. Have at least one user with the TRAINER or MANAGER role.

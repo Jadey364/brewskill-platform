@@ -29,7 +29,7 @@ Explicit exclusions: File upload/storage (requires FND-07), draft functionality,
 | Path/layer | Owner | Change | Authorization/review |
 | --- | --- | --- | --- |
 | `backend/.../practice/{controller,service,service/impl,dto,entity,dao}` | Cường | HTTP/facades/transactions/persistence | Owner UC-04 request; Bích review pending |
-| `backend/.../db/migration/V10__practice_and_assessments.sql` | Cường | New practice_evidence table + assessment tables | V1-V9 immutable; Bích review pending |
+| `backend/.../db/migration/V11__practice_and_assessments.sql` | Cường | New practice_evidence table + assessment tables | V1-V9 immutable; Bích review pending |
 | `frontend/src/features/practice/{PracticePage.jsx,service.js,feature.js}` | Cường | Real API page, skill dropdown, submission form | Owner UC-04 request; Bích review pending |
 | `frontend/src/app/routes.jsx` | Shared/Cường | Render PracticePage under existing guards | Necessary integration; Bích reviews |
 | `frontend/src/app/workspace/navigation.js` | Shared/Cường | Add practice entry for BARISTA | Required permission; Bích reviews |
@@ -53,7 +53,7 @@ This is a minimal foundation to support UC-05.
 - Server route checks AND facade role checks require Barista for submission, Trainer/Manager for viewing pending evidence.
 - Barista cannot view other baristas' evidence (future: enrollment scope).
 - Transaction atomicity: evidence creation in single transaction.
-- No migration of existing data; V10 is forward-only.
+- No migration of existing data; V11 is forward-only.
 - BR-01 enrollment validation not enforced (requires UC-03).
 - File upload not implemented; URL references only.
 

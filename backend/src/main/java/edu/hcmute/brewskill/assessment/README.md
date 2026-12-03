@@ -49,7 +49,7 @@ Trainer assessments and criterion-based scoring.
 
 ## Database
 
-`V10__practice_and_assessments.sql` adds the following tables:
+`V11__practice_and_assessments.sql` adds the following tables:
 
 - `assessments`
 - `criterion_scores`

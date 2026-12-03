@@ -22,7 +22,7 @@ Full external Class/Sequence sources remain unavailable; the following maps impl
 | Authorization: Barista submits | `CurrentIdentityFacade.requireCurrentIdentity` + service role check + `SecurityConfig` | Pending security test |
 | Authorization: Trainer/Manager views | `CurrentIdentityFacade.requireCurrentIdentity` + service role check + `SecurityConfig` | Pending security test |
 | UI: Submission form | `PracticePage` with skill dropdown, file URL input, notes textarea | Pending UI test |
-| Database: V10 migration | `V10__practice_and_assessments.sql` adds `practice_evidence` | Pending migration test |
+| Database: V11 migration | `V11__practice_and_assessments.sql` adds `practice_evidence` | Pending migration test |
 
 ## Sequence Diagram Alignment
 

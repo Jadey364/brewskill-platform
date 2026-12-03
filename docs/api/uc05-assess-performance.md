@@ -93,7 +93,7 @@ Content-Type: application/json
 
 ## Persistence and Concurrency
 
-V10 adds the `assessments` and `criterion_scores` tables.
+V11 adds the `assessments` and `criterion_scores` tables.
 
 - BIGINT IDs.
 - Bounded fields.

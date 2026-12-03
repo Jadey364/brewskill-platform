@@ -11,7 +11,7 @@ for this implemented scope; unrelated UCs remain unchanged.
 
 Current UC-04 barebone implementation: the owner request dated 2026-12-02 authorizes
 the minimal practice evidence foundation on feature/uc04-practice-evidence.
-Practice evidence now has real submission and pending list, PostgreSQL V10, URL-based
+Practice evidence now has real submission and pending list, PostgreSQL V11, URL-based
 file references (not file upload), and role-based access. File upload/storage (FND-07),
 enrollment validation (UC-03), and media validation are not implemented.
 See [evidence](reports/uc04-submit-practice-evidence-verification.md).
@@ -19,7 +19,7 @@ See [evidence](reports/uc04-submit-practice-evidence-verification.md).
 Current UC-05 implementation: the owner request dated 2026-12-02 authorizes the
 vertical slice on feature/uc05-assess-performance.
 Assessments now have real criteria scoring, skill protection via CompetencyAssessmentCatalog,
-PostgreSQL V10, analytics recalculation (completes UC-07), and Trainer-only access.
+PostgreSQL V11, analytics recalculation (completes UC-07), and Trainer-only access.
 BR-02 Trainer scope validation and BR-03 weighted scoring remain pending.
 See [evidence](reports/uc05-assess-performance-verification.md).
 

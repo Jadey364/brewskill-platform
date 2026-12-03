@@ -8,7 +8,7 @@ No dependency, identity implementation or other business module is changed.
 
 Backend adds controller, DTO, facade, entity, repository and PostgreSQL migration. Frontend replaces assessment fixtures with the approved API-backed scoring interface.
 
-V10 adds `assessments` and `criterion_scores` tables (shared with UC-04); V1-V9 remain unchanged.
+V11 adds `assessments` and `criterion_scores` tables (shared with UC-04); V1-V9 remain unchanged.
 
 ## Changed-file inventory
 

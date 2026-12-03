@@ -32,7 +32,7 @@ Explicit exclusions: Draft functionality, BR-02 Trainer scope validation (requir
 | Path/layer | Owner | Change | Authorization/review |
 | --- | --- | --- | --- |
 | `backend/.../assessment/{controller,service,service/impl,dto,entity,dao}` | Cường | HTTP/facades/transactions/persistence | Owner UC-05 request; Bích review pending |
-| `backend/.../db/migration/V10__practice_and_assessments.sql` | Cường | New assessments and criterion_scores tables | V1-V9 immutable; Bích review pending |
+| `backend/.../db/migration/V11__practice_and_assessments.sql` | Cường | New assessments and criterion_scores tables | V1-V9 immutable; Bích review pending |
 | `frontend/src/features/assessment/{AssessmentPage.jsx,service.js,feature.js}` | Cường | Real API page, criteria scoring, feedback | Owner UC-05 request; Bích review pending |
 | `frontend/src/app/routes.jsx` | Shared/Cường | Render AssessmentPage under existing guards | Necessary integration; Bích reviews |
 | `frontend/src/app/workspace/navigation.js` | Shared/Cường | Add assessment entry for TRAINER | Required permission; Bích reviews |
@@ -55,7 +55,7 @@ Contract: Assessment service reads pending evidence with criteria, validates all
 - Server route checks AND facade role checks require Trainer for assessment.
 - Barista/Manager/Admin are denied assessment submission.
 - Transaction atomicity: skill protection, assessment creation, criterion scores, evidence status update, and analytics recalculation in single transaction.
-- No migration of existing data; V10 is forward-only.
+- No migration of existing data; V11 is forward-only.
 - BR-02 Trainer scope validation not enforced (requires UC-03).
 - BR-03 weighted scoring not implemented (simple average used).
 - Analytics table updated with average competency score per barista.

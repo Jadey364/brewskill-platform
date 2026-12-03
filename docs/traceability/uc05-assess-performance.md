@@ -24,7 +24,7 @@ Full external Class/Sequence sources remain unavailable; the following maps impl
 | Analytics recalculation | `JdbcTemplate` updates analytics table with average score | Pending integration test |
 | UI: Pending list | `AssessmentPage` with table of pending evidence | Pending UI test |
 | UI: Assessment dialog | `AssessmentPage` with criteria scoring inputs and feedback | Pending UI test |
-| Database: V10 migration | `V10__practice_and_assessments.sql` adds `assessments` and `criterion_scores` | Pending migration test |
+| Database: V11 migration | `V11__practice_and_assessments.sql` adds `assessments` and `criterion_scores` | Pending migration test |
 
 ## Sequence Diagram Alignment
 

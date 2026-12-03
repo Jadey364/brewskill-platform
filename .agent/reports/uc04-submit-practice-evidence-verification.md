@@ -24,7 +24,7 @@ Local implementation and verification are complete; whole-UC DONE is not claimed
   - `PracticeEvidenceInput`
 - `PracticeExceptionHandler`
 
-**Database:** `V10__practice_and_assessments.sql` adds `practice_evidence` table (along with assessment tables for UC-05).
+**Database:** `V11__practice_and_assessments.sql` adds `practice_evidence` table (along with assessment tables for UC-05).
 
 **Frontend:**
 - `PracticePage` (skill dropdown, submission form)
@@ -53,7 +53,7 @@ All require appropriate bearer identity.
 
 ## Database Migration
 
-V10 adds:
+V11 adds:
 
 **`practice_evidence` table:**
 - `id`

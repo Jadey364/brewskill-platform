@@ -48,7 +48,7 @@ sequence alignment remain pending. No other business module is changed.
 ## UC-04 practice evidence (2026-12-02)
 
 The owner authorizes UC-04 barebone on feature/uc04-practice-evidence.
-V10 adds practice_evidence table; public DTOs, service facade and role checks
+V11 adds practice_evidence table; public DTOs, service facade and role checks
 protect atomic submission. Existing UC-01 identity and UI primitives remain authoritative.
 File upload/storage (FND-07), enrollment validation (UC-03), and media validation
 are not implemented; current implementation uses URL references only.
@@ -59,7 +59,7 @@ BR-01 enrollment validation remains pending. No other business module is changed
 ## UC-05 assess performance (2026-12-02)
 
 The owner authorizes UC-05 on feature/uc05-assess-performance.
-V10 adds assessments and criterion_scores tables; public DTOs, service facade,
+V11 adds assessments and criterion_scores tables; public DTOs, service facade,
 skill protection via CompetencyAssessmentCatalog, and role checks protect atomic
 assessment creation. Existing UC-01 identity and UI primitives remain authoritative.
 Assessment service calls protectForAssessment() within the same transaction

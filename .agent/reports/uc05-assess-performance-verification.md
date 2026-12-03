@@ -12,7 +12,7 @@ Local implementation and verification are complete; whole-UC DONE is not claimed
 ## Implemented scope
 
 - **Backend:** `AssessmentController`, `AssessmentService`, `AssessmentServiceImpl`, `AssessmentFailure`, `Assessment` entity, `CriterionScore` entity, `AssessmentRepository`, `CriterionScoreRepository`, DTOs (`AssessmentView`, `AssessmentInput`, `CriterionScoreInput`), `AssessmentExceptionHandler`.
-- **Database:** `V10__practice_and_assessments.sql` adds `assessments` and `criterion_scores` tables (along with `practice_evidence` for UC-04).
+- **Database:** `V11__practice_and_assessments.sql` adds `assessments` and `criterion_scores` tables (along with `practice_evidence` for UC-04).
 - **Frontend:** `AssessmentPage` (pending list, criteria scoring dialog, feedback), `service.js`, `feature.js`.
 - **Integration:** Route registration in `routes.jsx`, feature registration in `moduleRegistry.js`, navigation entry in `navigation.js`, security matcher in `SecurityConfig.java`.
 - **Documentation:** API contract, traceability matrix, plan, verification report, assistance log, README updates.
@@ -26,7 +26,7 @@ See [UC-05 API](../../docs/api/uc05-assess-performance.md).
 
 ## Database migration
 
-V10 adds the following tables (see UC-04 report for `practice_evidence`):
+V11 adds the following tables (see UC-04 report for `practice_evidence`):
 
 ### `assessments`
 
