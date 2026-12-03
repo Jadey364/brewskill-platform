@@ -24,5 +24,15 @@ The [shared Profile contract](uc01-profile.md) extends existing current identity
 real profile metadata and adds owner-only edit/password/avatar operations. All four
 completed roles use the same contract; no UC-08 user administration is exposed.
 
+The [UC-02 competency model contract](uc02-competency-models.md) provides group/skill/criteria
+CRUD for Trainer/Manager with assessment protection for UC-05.
+
+The [UC-04 practice evidence contract](uc04-submit-practice-evidence.md) provides barebone
+evidence submission for Barista and pending list for Trainer/Manager.
+
+The [UC-05 assessment contract](uc05-assess-performance.md) provides Trainer assessment
+with criteria scoring, skill protection, and analytics recalculation (completes UC-07).
+
 The [UC-07 certification contract](uc07-manage-certifications.md) extends the
-system with eligibility checks and certificate issuance for Trainers/Managers.
+system with eligibility checks and certificate issuance for Trainers/Managers,
+now using real analytics data from UC-05.

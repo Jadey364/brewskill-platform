@@ -14,9 +14,13 @@ Local fixtures are labelled sample data and are not saved.
 
 UC-02 now provides real competency group/skill/criteria CRUD for Trainer and
 Manager, with PostgreSQL persistence and the approved two-column Competency
-Models layout. UC-07 provides real certification eligibility checks and
-issuance for Trainer and Manager, with PostgreSQL persistence and the approved
-two-tab Certifications layout. Other business modules remain fixture previews.
+Models layout. UC-04 provides barebone practice evidence submission for Barista
+and pending list for Trainer/Manager, with PostgreSQL persistence (URL-based file
+references, not file upload). UC-05 provides real Trainer assessment with criteria
+scoring, skill protection, and analytics recalculation, with PostgreSQL persistence.
+UC-07 provides real certification eligibility checks and issuance for Trainer and
+Manager, with PostgreSQL persistence and the approved two-tab Certifications layout,
+now using real analytics data from UC-05. Other business modules remain fixture previews.
 
 UC-01 Slice 1 provides username/email password login, short-lived JWTs, current
 identity/account/version checks, protected navigation and development-only ADMIN

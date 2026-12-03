@@ -103,11 +103,24 @@ public class SecurityConfig {
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
                                         .requestMatchers(HttpMethod.DELETE, "/auth/me/avatar")
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers("/competency/skills")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER")
                                         .requestMatchers("/competency/**")
                                         .hasAnyRole("TRAINER", "MANAGER")
-                                        .requestMatchers(
-                                                "/certificates/**") // <-- This is the key rule
+                                        .requestMatchers("/certificates/**")
                                         .authenticated()
+                                        .requestMatchers(HttpMethod.POST, "/practice/submit")
+                                        .hasRole("BARISTA") // Barista submits evidence
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/practice/pending",
+                                                "/practice/pending/*")
+                                        .hasAnyRole(
+                                                "TRAINER",
+                                                "MANAGER") // Trainer/Manager review pending
+                                        // evidence
+                                        .requestMatchers("/assessments/**")
+                                        .hasRole("TRAINER") // Only Trainer assesses
                                         .anyRequest()
                                         .denyAll())
                 .csrf(Customizer.withDefaults())

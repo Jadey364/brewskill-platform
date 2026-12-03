@@ -12,6 +12,8 @@ public interface CompetencyService {
 
     List<SkillView> listSkills(long groupId);
 
+    List<SkillView> listAllSkills();
+
     SkillView createSkill(long groupId, SkillInput input);
 
     SkillView updateSkill(long id, SkillInput input);

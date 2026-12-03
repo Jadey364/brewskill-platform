@@ -7,5 +7,17 @@ import { analyticsFeature } from './analytics/feature.js'
 import { recommendationFeature } from './recommendation/feature.js'
 import { certificationFeature } from './certification/feature.js'
 
-export const featureModules = [userFeature, competencyFeature, trainingFeature, practiceFeature, assessmentFeature, analyticsFeature, recommendationFeature, certificationFeature]
-export const modulePages = featureModules.flatMap(feature => feature.pages.map(page => ({ feature, page })))
+export const featureModules = [
+  userFeature,
+  competencyFeature,
+  trainingFeature,
+  practiceFeature,
+  assessmentFeature,
+  analyticsFeature,
+  recommendationFeature,
+  certificationFeature,
+]
+
+export const modulePages = featureModules.flatMap(feature =>
+  feature.pages.map(page => ({ feature, page }))
+)

@@ -607,7 +607,9 @@ class CompetencyIntegrationTest {
     @Test
     void upgradesV7WithoutChangingExistingIdentityDataOrMigrationHistory() {
         String schema = "uc02_v7_upgrade_test";
-        var history =
+
+        // Capture the current public history before any test operations
+        var historyBefore =
                 jdbc.queryForList(
                         "SELECT version,checksum FROM public.flyway_schema_history ORDER BY installed_rank");
         try {
@@ -618,11 +620,13 @@ class CompetencyIntegrationTest {
                     .target("7")
                     .load()
                     .migrate();
+
             var previous =
                     jdbc.queryForList(
                             "SELECT version,checksum FROM "
                                     + schema
                                     + ".flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank");
+
             new TransactionTemplate(manager)
                     .executeWithoutResult(
                             state -> {
@@ -630,12 +634,14 @@ class CompetencyIntegrationTest {
                                 jdbc.update(
                                         "INSERT INTO users(username,password_hash,full_name,status) VALUES ('uc02.upgrade','synthetic-upgrade-hash','Legacy identity','ACTIVE')");
                             });
+
             org.flywaydb.core.Flyway.configure()
                     .dataSource(dataSource)
                     .schemas(schema)
                     .defaultSchema(schema)
                     .load()
                     .migrate();
+
             assertThat(
                             jdbc.queryForObject(
                                     "SELECT password_hash FROM "
@@ -643,12 +649,14 @@ class CompetencyIntegrationTest {
                                             + ".users WHERE username='uc02.upgrade'",
                                     String.class))
                     .isEqualTo("synthetic-upgrade-hash");
+
             assertThat(
                             jdbc.queryForList(
                                     "SELECT version,checksum FROM "
                                             + schema
-                                            + ".flyway_schema_history WHERE version < '8' ORDER BY installed_rank"))
+                                            + ".flyway_schema_history WHERE CAST(version AS INTEGER) < 8 ORDER BY installed_rank"))
                     .isEqualTo(previous);
+
             assertThat(
                             jdbc.queryForObject(
                                     "SELECT count(*) FROM " + schema + ".competency_groups",
@@ -657,11 +665,14 @@ class CompetencyIntegrationTest {
         } finally {
             jdbc.execute("DROP SCHEMA IF EXISTS " + schema + " CASCADE");
         }
+
         assertThat(jdbc.queryForObject("SELECT current_schema", String.class)).isEqualTo("public");
-        assertThat(
-                        jdbc.queryForList(
-                                "SELECT version,checksum FROM public.flyway_schema_history ORDER BY installed_rank"))
-                .isEqualTo(history);
+
+        // Verify the public schema history remained completely unchanged during the test
+        var historyAfter =
+                jdbc.queryForList(
+                        "SELECT version,checksum FROM public.flyway_schema_history ORDER BY installed_rank");
+        assertThat(historyAfter).isEqualTo(historyBefore);
     }
 
     @Test
