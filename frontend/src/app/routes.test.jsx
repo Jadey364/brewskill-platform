@@ -76,9 +76,9 @@ it('denies obsolete Manager user management access', async () => {
 it('shows the barista practice evidence submission form', async () => {
   await authenticatedRoute('BARISTA', '/workspace/barista/practice/submit')
   expect(screen.getByRole('heading', { level: 1, name: 'Submit Practice Evidence' })).toBeTruthy()
-  expect(screen.getByLabelText('Competency Skill')).toBeTruthy()
-  expect(screen.getByLabelText('File URL')).toBeTruthy()
-  expect(screen.getByLabelText('Notes')).toBeTruthy()
+  expect(screen.getByLabelText(/^Competency Skill/)).toBeTruthy()
+  expect(screen.getByLabelText(/^File URL/)).toBeTruthy()
+  expect(screen.getByLabelText(/^Notes/)).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Submit Evidence' })).toBeTruthy()
 })
 

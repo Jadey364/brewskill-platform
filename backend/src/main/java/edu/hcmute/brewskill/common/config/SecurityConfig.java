@@ -111,8 +111,14 @@ public class SecurityConfig {
                                         .authenticated()
                                         .requestMatchers(HttpMethod.POST, "/practice/submit")
                                         .hasRole("BARISTA") // Barista submits evidence
-                                        .requestMatchers(HttpMethod.GET, "/practice/pending", "/practice/pending/*")
-                                        .hasAnyRole("TRAINER", "MANAGER") // Trainer/Manager review pending evidence
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/practice/pending",
+                                                "/practice/pending/*")
+                                        .hasAnyRole(
+                                                "TRAINER",
+                                                "MANAGER") // Trainer/Manager review pending
+                                        // evidence
                                         .requestMatchers("/assessments/**")
                                         .hasRole("TRAINER") // Only Trainer assesses
                                         .anyRequest()
