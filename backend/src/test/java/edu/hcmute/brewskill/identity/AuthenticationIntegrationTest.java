@@ -279,6 +279,14 @@ class AuthenticationIntegrationTest {
                                     .header("Authorization", "Bearer " + admin))
                     .andExpect(status().isForbidden());
         }
+        // Explicitly test the assessment POST endpoint
+        mvc.perform(
+                        post("/api/assessments/submit")
+                                .contextPath("/api")
+                                .header("Authorization", "Bearer " + admin)
+                                .contentType("application/json")
+                                .content("{}"))
+                .andExpect(status().isForbidden());
     }
 
     @Test
