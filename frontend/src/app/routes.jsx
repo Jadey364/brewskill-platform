@@ -18,6 +18,8 @@ import UsersPage from '../features/users/UsersPage.jsx'
 import UserDetailsPage from '../features/users/UserDetailsPage.jsx'
 import CertificationsPage from '../features/certification/CertificationsPage.jsx'
 import TrainingProgramsEntryPage from '../features/training/TrainingProgramsEntryPage.jsx'
+import PracticePage from '../features/practice/PracticePage.jsx'
+import AssessmentPage from '../features/assessment/AssessmentPage.jsx'
 import { modulePages } from '../features/moduleRegistry.js'
 
 export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, children: [
@@ -33,7 +35,7 @@ export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, child
       { index: true, element: <WorkspacePage /> },
       { path: 'profile', element: <Navigate to="/profile" replace /> },
       { path: 'manager-requests', element: <ModuleAccess roles={['ADMIN']}><ManagerRequestsPage /></ModuleAccess> },
-      ...modulePages.map(({ feature, page }) => ({ path: page.path, element: <ModuleAccess roles={pageRoles(feature, page)}>{feature.id === 'training' ? <TrainingProgramsEntryPage pageKey={page.key} /> : feature.id === 'users' ? page.kind === 'detail' ? <UserDetailsPage /> : <UsersPage /> : feature.id === 'competency' ? <CompetencyModelsPage /> : feature.id === 'certification' ? <CertificationsPage /> : <FeatureModulePage pageKey={page.key} />}</ModuleAccess> })),
+      ...modulePages.map(({ feature, page }) => ({ path: page.path, element: <ModuleAccess roles={pageRoles(feature, page)}>{feature.id === 'training' ? <TrainingProgramsEntryPage pageKey={page.key} /> : feature.id === 'users' ? page.kind === 'detail' ? <UserDetailsPage /> : <UsersPage /> : feature.id === 'competency' ? <CompetencyModelsPage /> : feature.id === 'certification' ? <CertificationsPage /> : feature.id === 'practice' ? <PracticePage /> : feature.id === 'assessment' ? <AssessmentPage /> : <FeatureModulePage pageKey={page.key} />}</ModuleAccess> })),
     ],
   }] },
   { path: '*', element: <NotFound /> },

@@ -32,4 +32,7 @@ public interface SkillRepository extends JpaRepository<Skill, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select s from Skill s where s.id = :id")
     Optional<Skill> lockById(@Param("id") Long id);
+
+    @Query("select distinct s from Skill s left join fetch s.criteria order by s.id")
+    List<Skill> listAllWithCriteria();
 }

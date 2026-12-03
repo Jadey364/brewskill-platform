@@ -62,8 +62,9 @@ V9 adds `certificates` table for UC-07 with `barista_id`, `issued_by_id`,
 `issue_date`, and `comments`. Restrictive FKs to `users` table; indexed on
 `barista_id` for efficient listing.
 Also creates a placeholder `analytics` table (`user_id` PK, `competency_score`)
-for UC-07 eligibility checks. UC-05/UC-06 will populate or replace this table
-with actual assessment calculations.
+for UC-07 eligibility checks. V9 initially creates placeholder data; the incoming
+UC-05 implementation writes assessment-derived averages into this table. Training
+scope/reference integration must be independently verified.
 
 ## V10 training foundation (2026-12-01)
 
@@ -76,6 +77,16 @@ seed business records or lifecycle transitions. V1-V9 are unchanged. Verificatio
 uses disposable PostgreSQL; existing live V1-V8 is deliberately not upgraded by S1.
 See the UC-03 API/plan/S1 verification for exact migration and concurrency evidence.
 
+
+## V11 practice and assessments (2026-12-02)
+V11 adds practice_evidence, assessments, and criterion_scores tables for
+UC-04/UC-05.
+practice_evidence: Barista practice evidence with skill, file URL, notes, status.
+assessments: Trainer assessments with total score, feedback, linked to evidence.
+criterion_scores: Individual criterion scores within assessments.
+Restrictive FKs to users, competency_skills, competency_criteria, and
+practice_evidence.
+Indexed on barista_id, status, and assessment_id for efficient queries.
 
 ### S3 coordination recheck (2026-12-03)
 
@@ -148,3 +159,15 @@ Any environment already atV11 needs its real applied-history plan reviewed befor
 UC03 rollout; no automatic out-of-order/repair/reset or applied SQL rename is allowed.
 Owner accepted UC03 S1-S4 and authorized S5 manual-publication preparation. Actual
 consumer integration, hosted CI, Cuong review/security disposition and merge remain.
+
+
+### Current authorized feature-branch merge
+
+Owner authorizes continuing the existing UC03/main merge, preserving both V10 and
+V11 exactly. Source order is V1-V9 -> V10 training -> V11 practice/assessments.
+Earlier no-integration observations above are historical. Canonical database history
+must be inspected, backed up and restore-verified before any V11 upgrade. Validate
+fresh V1-V11 and V10->V11 on retained data; V11-first environments require a reviewed
+plan and must fail closed without out-of-order/repair/reset/applied SQL edits.
+Resolving documentation conflicts does not establish consumer authorization or
+transaction/reference integration; actual checks are recorded in the merge report.

@@ -64,7 +64,7 @@ do not implement UC-08 administration as part of UC-01 bootstrap.
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
 | UC02-P | UC-02 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | IN_REVIEW | Owner-authorized [implementation plan](plans/uc02-competency-models-plan.md); full external diagrams, numeric BR-03 policy and other-member review remain pending. |
-| UC02-I | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-P, UC01-V | IN_REVIEW | Real frontend/backend/PostgreSQL CRUD, version/role validation, stable criteria and transaction-mandatory future assessment protection. [API](../docs/api/uc02-competency-models.md) and [trace](../docs/traceability/uc02-competency-models.md). No UC-03-08 consumer implementation. |
+| UC02-I | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-P, UC01-V | IN_REVIEW | Real frontend/backend/PostgreSQL CRUD, version/role validation, stable criteria, and transaction-mandatory assessment protection consumed by UC-05. [API](../docs/api/uc02-competency-models.md) and [trace](../docs/traceability/uc02-competency-models.md). No UC-03-08 consumer implementation. |
 | UC02-V | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-I | IN_PROGRESS | [Local verification](reports/uc02-competency-models-verification.md); hosted CI, other-member approval, real future assessment integration and authorized merge remain pending. Whole UC is not DONE. |
 
 ## UC-03 — Manage Training Programs
@@ -106,17 +106,17 @@ commit/push/PR/merge remain unauthorized. Stop for explicit S4 approval.
 
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC04-P | UC-04 | Trần Nguyễn Minh Cường | P1 | FND-06 | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. Prepare UC-04/05 using agreed mocked dependencies only; record assumptions. |
-| UC04-I | UC-04 | Trần Nguyễn Minh Cường | P1 | UC04-P, FND-07, UC01-V, UC02-V, UC03-V | TODO | Complete frontend `practice` + backend `practice` + required versioned data/tests/docs. Approved image/video evidence, drafts and validation within enrollment; secure media lifecycle and denied-access cases. |
-| UC04-V | UC-04 | Trần Nguyễn Minh Cường | P1 | UC04-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
+| UC04-P | UC-04 | Trần Nguyễn Minh Cường | P1 | FND-06 | IN_REVIEW | Owner-authorized [implementation plan](plans/uc04-submit-practice-evidence-plan.md); barebone implementation with URL-based file references. Full file upload (FND-07), enrollment validation (UC-03), and media validation remain pending. |
+| UC04-I | UC-04 | Trần Nguyễn Minh Cường | P1 | UC04-P, FND-07, UC01-V, UC02-V, UC03-V | IN_REVIEW | Barebone frontend/backend/PostgreSQL submission and pending list, role validation, cross-module data loading. [API](../docs/api/uc04-submit-practice-evidence.md) and [trace](../docs/traceability/uc04-submit-practice-evidence.md). File upload/storage, enrollment validation, and media validation not implemented. |
+| UC04-V | UC-04 | Trần Nguyễn Minh Cường | P1 | UC04-I | IN_PROGRESS | [Local verification](reports/uc04-submit-practice-evidence-verification.md); hosted CI, other-member approval, full file upload implementation (FND-07), enrollment validation (UC-03), and authorized merge remain pending. Whole UC is not DONE. |
 
 ## UC-05 — Assess Performance
 
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC05-P | UC-05 | Trần Nguyễn Minh Cường | P1 | FND-06, FND-08 | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. Prepare UC-04/05 using agreed mocked dependencies only; record assumptions. |
-| UC05-I | UC-05 | Trần Nguyễn Minh Cường | P1 | UC05-P, FND-08, UC04-V, UC02-V, UC03-V | TODO | Complete frontend `assessment` + backend `assessment` + required versioned data/tests/docs. Assigned-Trainer assessment, criterion completeness, drafts/feedback and approved weighted results; unavailable-media handling. |
-| UC05-V | UC-05 | Trần Nguyễn Minh Cường | P1 | UC05-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
+| UC05-P | UC-05 | Trần Nguyễn Minh Cường | P1 | FND-06, FND-08 | IN_REVIEW | Owner-authorized [implementation plan](plans/uc05-assess-performance-plan.md); full implementation with criteria scoring, skill protection, and analytics recalculation. BR-02 Trainer scope (UC-03) and BR-03 weighted scoring remain pending. |
+| UC05-I | UC-05 | Trần Nguyễn Minh Cường | P1 | UC05-P, FND-08, UC04-V, UC02-V, UC03-V | IN_REVIEW | Real frontend/backend/PostgreSQL assessment submission, skill protection via CompetencyAssessmentCatalog, criterion validation, evidence status update, analytics recalculation (completes UC-07). [API](../docs/api/uc05-assess-performance.md) and [trace](../docs/traceability/uc05-assess-performance.md). BR-02 and BR-03 not implemented. |
+| UC05-V | UC-05 | Trần Nguyễn Minh Cường | P1 | UC05-I | IN_PROGRESS | [Local verification](reports/uc05-assess-performance-verification.md); hosted CI, other-member approval, BR-02 Trainer scope (UC-03), BR-03 weighted scoring, notification mechanism, and authorized merge remain pending. Whole UC is not DONE. |
 
 ## UC-06 — View Competency Analytics
 
@@ -131,8 +131,8 @@ commit/push/PR/merge remain unauthorized. Stop for explicit S4 approval.
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
 | UC07-P | UC-07 | Trần Nguyễn Minh Cường | P2 | FND-08, UC06-P | IN_REVIEW | Owner-authorized [implementation plan](plans/uc07-manage-certifications-plan.md); full external diagrams and other-member review remain pending. |
-| UC07-I | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-P, FND-08, UC06-V | IN_REVIEW | Real frontend/backend/PostgreSQL CRUD, eligibility threshold, role validation, two-tab UI. [API](../docs/api/uc07-manage-certifications.md) and [trace](../docs/traceability/uc07-manage-certifications.md). Uses placeholder analytics table; UC-05/UC-06 integration pending. |
-| UC07-V | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-I | IN_PROGRESS | [Local verification](reports/uc07-manage-certifications-verification.md); hosted CI, other-member approval, real UC-05/UC-06 integration and authorized merge remain pending. Whole UC is not DONE. |
+| UC07-I | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-P, FND-08, UC06-V | IN_REVIEW | Real frontend/backend/PostgreSQL CRUD, eligibility threshold, role validation, two-tab UI. [API](../docs/api/uc07-manage-certifications.md) and [trace](../docs/traceability/uc07-manage-certifications.md). Now uses real analytics data from UC-05 (placeholder analytics table populated). |
+| UC07-V | UC-07 | Trần Nguyễn Minh Cường | P2 | UC07-I | IN_PROGRESS | [Local verification](reports/uc07-manage-certifications-verification.md); hosted CI, other-member approval, real UC-06 integration and authorized merge remain pending. Whole UC is not DONE. |
 
 ## UC-08 — Manage Users
 
@@ -259,3 +259,17 @@ Canonical DB/volume/original row hashes and V1-V10 remain unchanged. Full npm au
 still has6 findings (4 moderate/1 high/1 critical); production audit2 (1 moderate/1 high).
 No dependency fix or security clearance is claimed. Combined consumer integration,
 security review, hosted CI, Cuong approval and reviewed merge remain official gates.
+
+## In-progress UC03/main merge verification
+
+Owner authorizes resolving the existing feature-branch merge (HEAD15ba7d1,
+MERGE_HEADe409830), not a second merge or publication. Three conflicts are resolved;
+224 backend/185 frontend tests pass, including fresh V1-V11, retained V10->V11 and
+fail-closed V11-first validation. UC03 passes14 actual acceptance groups on a cloned
+combined app. Consumer positive routes work, but7 real enrollment/scope/reference/
+locking failures prevent integrated security acceptance. See
+[merge verification](reports/uc03-merge-verification.md).
+Canonical8080 remains healthy on unchanged V10, with original data/volume preserved;
+unsafe combined endpoints are not deployed. Cuong-owned consumer wiring must be
+coordinated before secure integration. No commit/push/PR/main merge/new branch or
+UC01 session implementation is performed; owner retains the pending merge commit.

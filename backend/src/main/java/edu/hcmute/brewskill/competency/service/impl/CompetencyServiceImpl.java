@@ -39,6 +39,16 @@ public class CompetencyServiceImpl implements CompetencyService, CompetencyAsses
             throw new CompetencyFailure(403, "FORBIDDEN", "Access is denied.");
     }
 
+    private void requireSkillCatalogAccess() {
+        var roles = identities.requireCurrentIdentity().activeRoles();
+
+        if (!roles.contains(Role.BARISTA)
+                && !roles.contains(Role.TRAINER)
+                && !roles.contains(Role.MANAGER)) {
+            throw new CompetencyFailure(403, "FORBIDDEN", "Access is denied.");
+        }
+    }
+
     @Override
     @Transactional(readOnly = true)
     public List<GroupView> listGroups() {
@@ -78,6 +88,14 @@ public class CompetencyServiceImpl implements CompetencyService, CompetencyAsses
         positiveId(groupId);
         if (!groups.existsById(groupId)) throw missing("Competency group");
         return skills.listWithCriteria(groupId).stream().map(mapper::skill).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<SkillView> listAllSkills() {
+        requireSkillCatalogAccess();
+
+        return skills.listAllWithCriteria().stream().map(mapper::skill).toList();
     }
 
     @Override

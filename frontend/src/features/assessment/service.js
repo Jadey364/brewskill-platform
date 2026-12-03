@@ -1,2 +1,8 @@
-import { createModuleService } from '../shared/moduleService.js'
-export const assessmentService = createModuleService('Assessment management', ['listPending', 'getSubmission', 'saveDraft', 'submitAssessment', 'listHistory'])
+export function createAssessmentService(request) {
+  const json = (method, body) => ({ method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return {
+    listPending: () => request("/practice/pending", { cache: "no-store" }),
+    getPending: (id) => request(`/practice/pending/${id}`, { cache: "no-store" }),
+    submitAssessment: (input) => request("/assessments/submit", json("POST", input)),
+  };
+}

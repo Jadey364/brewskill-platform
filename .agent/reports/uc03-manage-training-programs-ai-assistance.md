@@ -375,3 +375,29 @@ branch change, Cuong module edit, migration rewrite or UC DONE claim.
 The final full-tree review found stale training module README claims about fixtures/
 unimplemented behavior and deferred S5. Corrected those documentation-only publication
 defects; no product/test/dependency source change or broad formatting pass.
+
+## Existing main merge resolution and actual consumer verification
+
+Owner authorizes continuing the pending merge into the existing UC03 feature branch,
+staging reviewed resolutions only, with manual commit/push reserved to the owner.
+AI inspected real HEAD15ba7d1/MERGE_HEADe409830, index stages and prepared candidates;
+resolved actual README/numeric-test/routes regions without copying old full files.
+Reviewed all six overlapping paths, preserved incoming implementation and corrected
+only38 inherited trailing-whitespace lines (Markdown hard breaks retained using
+backslash form; JSX trailing spaces only) to satisfy cached diff check.
+
+Extended the existing TrainingMigrationTest with retained V10->V11 and a V11-first
+fail-closed scenario; preserved all old checks. Full224 backend/185 frontend pass.
+Backup V10 was fully restored/hash-verified; actual combined JAR/frontend ran against
+a restored clone and applied V11 normally. Temporary network/IPv6/required-label
+harness issues were corrected without product logic changes. An automatic-approval
+usage-limit interruption executed no command; work resumed through the same approval
+path after owner continuation. No approval bypass occurred.
+
+Real negative API/DB/locking probes found seven consumer integration failures even
+though positive Practice/Assessment pages write successfully. Did not weaken these
+expectations or mark compilation as secure integration; recorded BLOCKED and kept
+canonical8080 on its healthy unchanged V10 build. Did not modify Cuong's business
+logic, SQL/history, dependencies or authentication session. Source/data/index and
+manual publication details are in the merge report. Cuong review/fixes and fresh
+combined security verification are required before rollout; no commit/push performed.

@@ -272,13 +272,21 @@ class AuthenticationIntegrationTest {
                                 .servletPath("/users")
                                 .header("Authorization", "Bearer " + admin))
                 .andExpect(status().isOk());
-        for (String path : List.of("/practice", "/assessment", "/auth/refresh", "/auth/logout")) {
+        for (String path : List.of("/practice/pending", "/auth/refresh", "/auth/logout")) {
             mvc.perform(
                             get("/api" + path)
                                     .contextPath("/api")
                                     .header("Authorization", "Bearer " + admin))
                     .andExpect(status().isForbidden());
         }
+        // Explicitly test the assessment POST endpoint
+        mvc.perform(
+                        post("/api/assessments/submit")
+                                .contextPath("/api")
+                                .header("Authorization", "Bearer " + admin)
+                                .contentType("application/json")
+                                .content("{}"))
+                .andExpect(status().isForbidden());
     }
 
     @Test
@@ -316,16 +324,19 @@ class AuthenticationIntegrationTest {
                                             .decode(access.split("\\.")[1]));
             assertThat(claims.path("roles").size()).isEqualTo(1);
             assertThat(claims.path("roles").get(0).asText()).isEqualTo(role.name());
-            for (String path : List.of("/practice", "/assessment", "/users"))
+            for (String path : List.of("/practice/pending", "/users")) {
+                int expected;
+                if (path.equals("/users")) {
+                    expected = role == Role.ADMIN ? 200 : 403;
+                } else {
+                    expected = (role == Role.TRAINER || role == Role.MANAGER) ? 200 : 403;
+                }
                 mvc.perform(
                                 get("/api" + path)
                                         .contextPath("/api")
                                         .header("Authorization", "Bearer " + access))
-                        .andExpect(
-                                status().is(
-                                                path.equals("/users") && role == Role.ADMIN
-                                                        ? 200
-                                                        : 403));
+                        .andExpect(status().is(expected));
+            }
             if (role != Role.ADMIN)
                 mvc.perform(
                                 get("/api/auth/manager-requests")

@@ -933,3 +933,35 @@ only if relevant heads/working files changed; never treat candidates as integrat
 Audit every modified/deleted/untracked publication path and provide exact allowlist
 and exclusions. Use actual PR template; reviewer Cuong/hosted CI/merge stay pending.
 Final verdict reflects security and integration gates, not just passing test counts.
+
+## Authorized in-progress merge resolution and integration review
+
+Owner now reports UC03 committed/pushed/PR submitted and authorizes resolving the
+already-running main merge on feature/uc03-manage-training-programs. Actual HEAD
+15ba7d179a29d65ab949a64b1705b41809739b98, MERGE_HEAD e40983063b6c8e1ab12b32174a08e2a139f1628b.
+Preserve that merge/index and all incoming member changes; no second merge, branch,
+commit/push/force-push/PR or merge into main. Snapshot current files, index and three
+conflict stages under ignored work/uc03-merge before edits.
+
+Resolve only actual conflict regions in migration README (both V10/V11 documentation
+and safe ordering), CompetencyIntegrationTest (numeric version comparison without
+lost assertions) and routes.jsx (Training plus Practice/Assessment and role guards).
+Revalidate copied S4/S5 candidates against actual stage2/3 blobs, never blindly apply.
+Review auto-merged SecurityConfig, SkillRepository, TASKS and every overlapping file.
+Add only justified integration-test version/boundary corrections, never weaken a
+security assertion or rewrite either member's business implementation. Any missing
+consumer scope/reference integration requires actual owner/member coordination.
+
+Run Java17 Spotless/verify, npm ci/check (two local workers), Compose, both unstaged
+and cached diff checks; preserve baseline222/185 and report combined actual counts.
+Back up current canonical DB and restore/hash-verify before any V11 application.
+Verify fresh V1-V11, restored V10->V11 and fail-closed V11-first compatibility using
+disposable PostgreSQL/isolated combined app. Probe actual provider/consumer auth,
+references/IDs/locking and UI, not compilation alone. Canonical8080 rebuild/deploy
+only after migration and applicable integration/security gates pass; preserve its
+data/volume if a genuine blocker remains. No auth session/dependency upgrade.
+
+Record exact resolutions, auto-merge review, tests/data/migration/runtime evidence,
+remaining blockers and manual owner commit/push commands in a new merge report/AI
+entry. Stage only reviewed resolutions and necessary verification material explicitly;
+retain incoming staged changes. Keep MERGE_HEAD for the owner's manual merge commit.

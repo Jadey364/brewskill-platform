@@ -4,13 +4,31 @@ Current UC-02 implementation: the owner request dated 2026-11-26 authorizes the
 vertical slice on feature/uc02-competency-models, starting from fetched main408ba08.
 Competency models now have real protected CRUD, PostgreSQL V8, ordered criteria and
 the approved two-column UI. See [evidence](reports/uc02-competency-models-verification.md).
-Local implementation does not establish human review, hosted CI, merge or future
-UC-05 integration. Historical foundation/UC-02 TODO statements below are superseded
+Local implementation includes the UC-05 consumer integration for assessment
+protection. It does not establish human review, hosted CI or merge.
+Historical foundation/UC-02 TODO statements below are superseded
 for this implemented scope; unrelated UCs remain unchanged.
 
-UC-07 certification management is implemented locally with a placeholder
-`analytics` table; real integration with UC-05/UC-06 assessment results is
-pending. See [UC-07 evidence](reports/uc07-manage-certifications-verification.md).
+Current UC-04 barebone implementation: the owner request dated 2026-12-02 authorizes
+the minimal practice evidence foundation on feature/uc04-practice-evidence.
+Practice evidence now has real submission and pending list, PostgreSQL V11, URL-based
+file references (not file upload), and role-based access. File upload/storage (FND-07),
+enrollment validation (UC-03), and media validation are not implemented.
+See [evidence](reports/uc04-submit-practice-evidence-verification.md).
+
+Current UC-05 implementation: the owner request dated 2026-12-02 authorizes the
+vertical slice on feature/uc05-assess-performance.
+Assessments now have real criteria scoring, skill protection via CompetencyAssessmentCatalog,
+PostgreSQL V11, analytics recalculation (completes UC-07), and Trainer-only access.
+BR-02 Trainer scope validation and BR-03 weighted scoring remain pending.
+See [evidence](reports/uc05-assess-performance-verification.md).
+
+Current UC-07 implementation: the owner request dated 2026-11-28 authorizes the
+vertical slice on feature/uc07-certifications.
+Certifications now have real eligibility checks based on UC-05 assessment data,
+PostgreSQL V9, and Trainer/Manager access. The analytics table is now populated
+by UC-05, completing the assessment-to-certification workflow.
+See [evidence](reports/uc07-manage-certifications-verification.md).
 
 Web-Based Barista Training & Competency Assessment Platform. Current owner-approved
 identity roles: BARISTA, TRAINER, MANAGER, ADMIN. Historical report actors remain

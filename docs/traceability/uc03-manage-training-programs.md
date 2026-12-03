@@ -234,3 +234,15 @@ concurrent editing. S5 adds verification/publication preparation, no product cod
 14 actual8080 acceptance groups, exact data/source preservation and publication scope.
 Latest-main V11 merge preview is preparation only. CI, security disposition, Cuong
 approval, actual downstream integration and reviewed merge remain official gates.
+
+## Actual pending-merge consumer probe
+
+The owner subsequently authorized resolving the existing UC03/main merge. Provider
+and UC03 standalone checks remain valid (224 backend/185 frontend;14 actual UC03
+groups on the combined clone), but actual consumers do not join the approved C03-C05
+and A-D scope/reference/lock protocol. Unenrolled submission, out-of-scope Trainer
+read/assessment, absent stable association references, post-submission reassignment/
+retirement and program-lock bypass are reproduced with real HTTP/PostgreSQL.
+[Merge evidence](../../.agent/reports/uc03-merge-verification.md) distinguishes these
+blocked requirements from working positive consumer routes. No secure integrated
+BR01/02 acceptance, canonical V11 deployment or UC DONE status is claimed.
