@@ -218,3 +218,91 @@ No hosted enforcement or identity verification is claimed here.
 
 No approved product, architecture, design-system, runtime-port or database decision
 is overwritten. Backend/frontend code, dependencies and deployment architecture are unchanged.
+
+
+## UC-03 V10 reservation - 2026-12-01
+
+Team coordination confirmed by the project owner on 2026-12-01.
+Authority: owner attachment 96700883-712e-4ce3-b5a1-cc1ada3c4413, final coordination
+and S1 implementation instruction. Reserved version: V10; file
+`V10__training_programs.sql`; author: Vo Nguyen Ngoc Bich; reviewer: Tran Nguyen
+Minh Cuong. Scope: training_programs, training_program_skills,
+training_program_enrollments, training_assignment_notices.
+
+Reservation recorded before SQL creation after successful fresh fetch of origin/main
+cd6722984701ec0e9d19811122d54d8dff85a517 and inventory of every available local and
+fetched remote branch: highest version V9; no competing V10 file/reservation found.
+Live history is successful V1-V8; V9 remains unapplied live. GitHub CLI is unavailable;
+unauthenticated API access previously returned404, so open PR contents are not
+verified and are not assumed absent. Recheck authenticated open PRs and coordinated
+reservations before merge; any collision requires coordination, never changing an
+applied migration. This reservation does not claim a direct Cuong message/signature,
+GitHub review, live application or final PR approval. Tests use disposable databases.
+
+
+V10 S1 verification: disposable PostgreSQL 17.11 fresh, V9->V10 and V8->V9->V10
+upgrades pass with existing data and checksums preserved. V10 checksum -1714113546.
+Final verification on 2026-12-02: all 149 backend tests pass, including 30 S1 tests. Existing live BrewSkill remains
+V1-V8; no shared/live application, final consumer acceptance or PR review is claimed.
+
+
+## UC-03 S3 migration coordination recheck - 2026-12-03
+
+Fresh origin/main remains cd6722984701ec0e9d19811122d54d8dff85a517 (V1-V9 source).
+Reserved UC03 V10__training_programs.sql remains unchanged and is applied only in
+the authorized isolated S2/S3 runtime (checksum -1714113546); primary live remainsV8.
+Actual fetched origin/feature/uc05-assess-performance at bf8d327 contains a separate
+V10__practice_and_assessments.sql. This is a real duplicate-version integration
+conflict, plus shared security/router/competency contract overlaps. Neither branch
+is automatically integrated or changed by UC03 S3. No migration is renumbered or
+rewritten. Before any merge/deployment, the owner and both members must coordinate
+version allocation and verify every relevant applied history/open PR, preserving
+all applied migrations/data. Authenticated open-PR contents remain unavailable;
+HTTP404 never proves no competing PRs. S3 adds read behavior only, no migration.
+
+
+Final S3 fetch recheck: origin/feature/uc05-assess-performance now da4630e
+(2026-12-03), main remains cd67229. The competing V10 SQL is unchanged; the new
+commit changes an exception handler, upstream tests and frontend moduleRegistry.
+No integration performed. The migration/shared-contract pre-merge gate above remains.
+
+
+## Foundation refactoring and owner direction - 2026-12-03
+
+The project owner manually tested S3 and confirmed satisfactory functionality.
+The owner identified excessive foundation duplication and authorized refactoring
+without S4/S5 or Git publication. See the [refactoring verification](../.agent/reports/uc03-refactoring-verification.md) for the
+source audit, actual changes, regression results and complete-tree measurements.
+
+UC03 retains the exact V10__training_programs.sql (checksum -1714113546). This owner
+decision supersedes earlier proposals to move UC03 to V11. Cuong is responsible
+for moving UC05 to V11__practice_and_assessments.sql. Fetched UC05 2e060be still
+contains V10__practice_and_assessments.sql and is not merged into main cd67229.
+The collision remains an integration blocker; no migration is edited or renumbered.
+Authenticated open-PR inspection and mandatory other-member review remain pending.
+
+
+### Standard runtime observation - 2026-12-03
+
+Owner attachment888a6297 authorizes canonical localhost:8080 deployment. Verified
+backup/restore precedes normal Flyway V8->V9->UC03V10; V10 SQL/checksum-1714113546
+unchanged, original data/volume preserved. Actual remote UC05 b27c229 now contains
+V11__practice_and_assessments.sql (unchanged SQL rename), not V10; not merged into
+main cd67229. Source numbering collision is resolved. Cuong applied-history safety,
+actual consumer contracts/integrated verification and mandatory review remain open.
+No UC05 code integrated. Current local runtime is8080; isolated apps stopped, DB and
+backup preserved. This supersedes earlier dated runtime/collision observations only.
+
+
+### S5 latest remote observation - 2026-12-03
+
+Fresh origin/main e40983063b6c8e1ab12b32174a08e2a139f1628b merges UC05
+b27c229c66d9b77f2b6494a44bac4f3dd80b4643 via PR5. Actual UC05 migration is
+V11__practice_and_assessments.sql, and main still lacks UC03 V10. Local UC03
+HEAD/main cd67229 and canonical DB V1-V10 are unchanged; no UC05 integration is
+performed here. Preserve exact UC03 V10 checksum-1714113546 and V1-V10 source bytes.
+Future combined order is V10 -> V11 -> separately coordinated auth migration.
+Any environment already atV11 needs its real applied-history plan reviewed before
+UC03 rollout; no automatic out-of-order/repair/reset or applied SQL rename is allowed.
+Owner accepted UC03 S1-S4 and authorized S5 manual-publication preparation. Actual
+consumer integration, hosted CI, Cuong review/security disposition and merge remain.

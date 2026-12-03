@@ -1,11 +1,28 @@
-# Training boundary
+# Training module
 
-Training programs, competency links and assigned Baristas. Requirement mapping: UC-03.
+Owner: Vo Nguyen Ngoc Bich (UC-03); required other-member PR reviewer:
+Tran Nguyen Minh Cuong. S1 implements PostgreSQL V10 foundation, aggregate/association
+invariants, safe provider contracts, internal transactional scope/reference guards
+and real database/provider tests. Owner-authorized S2 adds POST create, two narrow
+assignment-option GET endpoints, a real one-page Create form, atomic initial
+assignment notices and real isolated V10 acceptance. Owner-authorized S3 adds scoped management List/Details,
+self-only Barista programs/Details and recipient notice reads, with read-only
+REPEATABLE_READ snapshots and bounded public display-reference batches. Reads never
+invoke submission/assessment write guards. Owner9e54a2ee authorizes S4 Edit: narrow
+versioned PUT, differential stable-ID associations, protected history and atomic
+activation notices. Edit reuses the existing fresh identity/program/Skill lock order.
+S4 needs no migration. DELETE/status remain deferred. Owner b081280a accepted S1-S4
+and authorized S5 standalone verification/manual PR preparation; see the S5 report.
 
-Status: planned; no use case implemented. Review approved requirements and related
-Class/Sequence Diagrams before defining classes, persistence or API contracts.
+Team coordination confirmed by the project owner on 2026-12-01.
+Training consumes only Identity/Competency public facades and immutable DTOs; no
+cross-module persistence imports. Stable enrollment/Skill links and per-activation
+notices preserve history. Actual UC-04/05 consumer integration remains pending.
+See docs/api/uc03-manage-training-programs.md and the existing plan/trace/S1/S2/S3 evidence.
 
-Add `controller`, `service`, `service/impl`, `dto`, `entity`, `dao`, `mapper`, and
-`domain` packages only when needed by an approved implementation slice.
-Controllers call a service interface/facade; implementations orchestrate domain and
-DAO collaborators. Other modules use the public facade, never internal persistence.
+Foundation refactoring (2026-12-03): selectors reuse TrainingPage<AssignmentOption>;
+AssignmentOptions was redundant and removed. Identity/competency provider mappings
+are consolidated inside their owning modules; no DAO crosses the Training boundary.
+The project owner manually tested S3 and confirmed satisfactory functionality.
+UC03 keeps unchanged V10; UC05 reallocation to V11 remains Cuong's responsibility.
+See the refactoring verification report for current checks and remaining gates.

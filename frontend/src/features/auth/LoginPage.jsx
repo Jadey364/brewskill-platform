@@ -5,6 +5,7 @@ import PublicLayout from '../../app/layouts/PublicLayout.jsx'
 import { loginFeature } from './feature.js'
 import { useAuth } from './useAuth.js'
 import { authService } from './service.js'
+import { trainingReturnPath } from '../training/trainingNavigation.js'
 import { authenticationPath } from './authNavigation.js'
 
 export default function LoginPage() {
@@ -19,7 +20,7 @@ export default function LoginPage() {
   const [googleEnabled, setGoogleEnabled] = useState(false)
   useEffect(() => { let active = true; authService.googleConfig?.().then(config => { if (active) setGoogleEnabled(config.enabled) }).catch(() => {}); return () => { active = false } }, [])
   if (onboarding) return <Navigate to="/onboarding" replace />
-  if (user) return <Navigate to={authenticationPath(user)} replace />
+  if (user) return <Navigate to={trainingReturnPath(location.state?.trainingReturnTo, user.activeRoles[0]) ?? authenticationPath(user)} replace />
 
   async function submit(event) {
     event.preventDefault()
@@ -36,7 +37,7 @@ export default function LoginPage() {
     try {
       const identity = await signIn(identifier.trim(), password)
       setPassword('')
-      navigate(authenticationPath(identity), { replace: true })
+      navigate(trainingReturnPath(location.state?.trainingReturnTo, identity.activeRoles?.[0]) ?? authenticationPath(identity), { replace: true })
     } catch (error) {
       setMessage(error.message || 'Sign-in failed. Please try again.')
       setPassword('')
