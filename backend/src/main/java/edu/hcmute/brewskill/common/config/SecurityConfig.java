@@ -109,8 +109,10 @@ public class SecurityConfig {
                                         .hasAnyRole("TRAINER", "MANAGER")
                                         .requestMatchers("/certificates/**")
                                         .authenticated()
-                                        .requestMatchers("/practice/**")
-                                        .authenticated() // Barista submits, Trainer views
+                                        .requestMatchers(HttpMethod.POST, "/practice/submit")
+                                        .hasRole("BARISTA") // Barista submits evidence
+                                        .requestMatchers(HttpMethod.GET, "/practice/pending", "/practice/pending/*")
+                                        .hasAnyRole("TRAINER", "MANAGER") // Trainer/Manager review pending evidence
                                         .requestMatchers("/assessments/**")
                                         .hasRole("TRAINER") // Only Trainer assesses
                                         .anyRequest()

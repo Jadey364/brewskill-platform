@@ -73,12 +73,13 @@ it('denies obsolete Manager user management access', async () => {
   expect(screen.queryByRole('link', { name: 'User Management' })).toBeNull()
 })
 
-it('keeps practice file selection local and sends no upload', async () => {
-  await authenticatedRoute('BARISTA', '/workspace/barista/practice/submissions/new')
+it('shows the barista practice evidence submission form', async () => {
+  await authenticatedRoute('BARISTA', '/workspace/barista/practice/submit')
+  expect(screen.getByRole('heading', { level: 1, name: 'Submit Practice Evidence' })).toBeTruthy()
+  expect(screen.getByLabelText('Competency Skill')).toBeTruthy()
   expect(screen.getByLabelText('File URL')).toBeTruthy()
-  expect(screen.getByLabelText('Image or video evidence').getAttribute('accept')).toBe('image/jpeg,video/mp4')
-  fireEvent.click(screen.getByRole('button', { name: 'Check submission fields' }))
-  expect(screen.getByRole('status').textContent).toContain('No evidence was uploaded or saved')
+  expect(screen.getByLabelText('Notes')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Submit Evidence' })).toBeTruthy()
 })
 
 it('shows unconfigured Google, defers Remember Me and preserves not-found behavior', () => {
