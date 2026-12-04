@@ -93,7 +93,9 @@ it('shows the barista practice evidence upload form with drafts', async () => {
     expect(file.getAttribute('accept')).toBe('image/jpeg,video/mp4')
     expect(screen.getByLabelText(/^Notes/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Save Draft' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Submit Evidence' }))
+    const submitButton = screen.getByRole('button', { name: 'Submit Evidence' })
+    expect(submitButton.disabled).toBe(false)
+    fireEvent.submit(submitButton.closest('form'))
     expect((await screen.findByRole('alert')).textContent)
       .toContain('Please select a competency skill.')
   } finally {
