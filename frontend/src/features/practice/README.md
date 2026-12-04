@@ -1,40 +1,51 @@
-# Practice Module
+# Practice module
 
-- **Owner:** Trần Nguyễn Minh Cường (UC-04)
+**Owner:** Trần Nguyễn Minh Cường (UC-04 full) · **Reviewer:** Võ Nguyễn Ngọc Bích (pending)
+**Route:** `/workspace/:role/practice/submit` — BARISTA only (registered before this slice;
+`routes.jsx`, `navigation.js` and `moduleRegistry.js` were **not** changed here).
 
-## Implemented Scope (Barebone)
+## Files
 
-- `PracticePage.jsx` — Submission form with skill dropdown, file URL input, and notes textarea.
-- `service.js` — API service for submitting practice evidence.
-- `feature.js` — Feature registration with `BARISTA` role restriction.
+| File | Responsibility |
+|---|---|
+| `PracticePage.jsx` | Three tabs (New Submission / Drafts / History), edit-draft mode, delete confirmation, media dialog |
+| `service.js` | FormData transport for every write; JSON-free reads |
+| `EvidenceMedia.jsx` | Authenticated blob fetch + object-URL lifecycle; shared with the assessment feature |
 
-## UI Behavior
+## Behaviour
 
-### Submission Form
+- **New Submission:** skill `Select` from `GET /competency/skills`; file `Input`
+  (`accept="image/jpeg,video/mp4"`, `required`); notes `Textarea`; Submit / Save Draft.
+- **Client validation:** skill required, file required on create, type allowlist and
+  50 MB cap checked before any request, using the report's exact messages. The backend
+  and gateway remain authoritative.
+- **Drafts:** Submit / Edit / Delete per row. Edit locks the skill and makes the file
+  optional; choosing a file replaces it, omitting it keeps it. Delete opens a confirmation
+  dialog with **Cancel focused first**.
+- **History:** own `PENDING`/`ASSESSED` rows with a status `Badge` and a **View** dialog.
+- **State shape:** `drafts` and `history` are `{ loading, data, error }`. Table bodies must
+  map `drafts.data` / `history.data`, never the wrapper.
+- `refreshKey` re-fetches the active tab after every mutation.
 
-The submission form includes:
+## Media transport
 
-- Skill dropdown, fetched from `/competency/skills`
-- File URL input
-- Notes textarea
-- Submit button
+`EvidenceMedia` calls `request(mediaUrl, { responseType: 'blob' })`, creates an object URL,
+renders `<video controls>` for `video/mp4` or `<img>` otherwise, and revokes the URL on
+unmount/change. Legacy rows with `fileUrl` render an external link; rows with neither show
+"No media attached." Failures show the report's media-unavailable message.
 
-### UI States and Responsiveness
+**CSP requirement:** `frontend/nginx.conf` must include `media-src 'self' blob:` for video
+and `blob:` in `img-src` for images. Blob URLs are only creatable by scripts already allowed
+under `script-src 'self'`, so no external media origin is opened.
 
-- Handles loading, empty, error, and success states using shared UI primitives.
-- Provides a responsive layout following the approved UI Design System.
+## Design system
 
-## Integration
-
-- Uses the `useAuth` hook for authenticated API requests.
-- Route registered at `/workspace/:role/practice/submit` with `BARISTA` access.
-- Backend API endpoints:
-  - `POST /api/practice/submit`
-  - `GET /api/competency/skills`
+Uses only `components/ui` primitives (`Alert`, `Badge`, `Button`, `Card`, `Dialog`,
+`EmptyState`, `Input`, `LoadingSpinner`, `PageHeader`, `Select`, `Tabs`, `Textarea`) and
+existing tokens/utility classes. `ref` passes through on React 19. No new primitive,
+global style or token was added.
 
 ## Pending
 
-- **File upload and storage:** Requires FND-07.
-- **Enrollment validation:** Requires UC-03.
-- **Media validation:** JPG/MP4 format and 50 MB size limits.
-- **Draft functionality.**
+Automated `npm run check` observation, mobile 390/320 and keyboard evidence, screenshots.
+BR-01 enrollment / program navigation await UC-03. No Range streaming.

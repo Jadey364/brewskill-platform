@@ -58,19 +58,25 @@ See docs/api/uc02-competency-models.md and the UC-02 verification report for
 the transaction-mandatory future assessment integration and its current limits.
 
 ## V9 certifications (2026-11-28)
-V9 adds `certificates` table for UC-07 with `barista_id`, `issued_by_id`,
-`issue_date`, and `comments`. Restrictive FKs to `users` table; indexed on
-`barista_id` for efficient listing.
-Also creates a placeholder `analytics` table (`user_id` PK, `competency_score`)
-for UC-07 eligibility checks. UC-05 populates this table with real assessment
-data.
+V9 adds `certificates` (`barista_id`, `issued_by_id`, `issue_date`, `comments`) with
+restrictive FKs to `users` and an index on `barista_id`, plus the `analytics` table
+(`user_id` PK, `competency_score`). UC-05 populates `analytics` with real assessment
+averages; UC-07 reads it for eligibility.
 
-## V11 practice and assessments (2026-12-02)
-V11 adds practice_evidence, assessments, and criterion_scores tables for
-UC-04/UC-05.
-practice_evidence: Barista practice evidence with skill, file URL, notes, status.
-assessments: Trainer assessments with total score, feedback, linked to evidence.
-criterion_scores: Individual criterion scores within assessments.
-Restrictive FKs to users, competency_skills, competency_criteria, and
-practice_evidence.
-Indexed on barista_id, status, and assessment_id for efficient queries.
+## V10 training programs (2026-12-04, UC-03 / Bích)
+Teammate migration adding `training_programs`, `training_program_skills`,
+`training_program_enrollments` and `training_assignment_notices`, with restrictive FKs to
+`users` and `competency_skills`. Applied **before** V11/V12. Neither migration references
+the other's tables, so there is no ordering hazard beyond the version sequence.
+
+## V11 practice and assessments (2026-12-02, UC-04/UC-05 / Cường)
+Creates `practice_evidence`, `assessments` and `criterion_scores` with restrictive FKs to
+`users`, `competency_skills`, `competency_criteria` and `practice_evidence`, and indexes on
+`barista_id`, `status`, `assessment_id`. Renumbered from an earlier unshared draft V10 with
+both members' agreement; **applied and immutable**.
+
+## V12 practice evidence media (2026-12-04, UC-04 full / Cường)
+Forward extension of V11: `file_url` and `submission_date` become nullable; adds
+`media_key VARCHAR(48)`, `media_type VARCHAR(20)`, `media_size BIGINT`,
+`original_filename VARCHAR(255)`, `updated_date TIMESTAMPTZ` (backfilled from
+`submission_date`); adds `practice_evidence_barista_status_idx (barista_id, status)`.

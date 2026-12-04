@@ -1,61 +1,70 @@
-# Practice Boundary
+# Practice boundary
 
-Practice evidence submission and pending list.
+Practice evidence upload, drafts, history and authorized media access.
+**Requirement mapping:** UC-04 (full) · **Owner:** Trần Nguyễn Minh Cường
+**Status:** implemented and manually verified locally; automated suites, other-member
+review, hosted CI and merge pending.
 
-- **Requirement mapping:** UC-04 (barebone)
-- **Status:** Implemented locally (barebone); PR review and merge pending.
+## Layers
 
-## Implemented Scope (UC-04 Barebone)
+```text
+PracticeController (multipart HTTP, DTOs, binary media)
+        ↓
+PracticeService (public facade)
+        ↓
+PracticeServiceImpl (authorization, transactions, file lifecycle)
+        ↓
+PracticeEvidenceRepository / PracticeMediaStorage
+        ↓
+PostgreSQL 17 + private media volume
+```
 
-### Controllers
+- `controller/PracticeController` — evidence/draft create, draft list/update/submit/delete,
+  history, binary media, pending list/detail.
+- `controller/PracticeExceptionHandler` — global `@Order(-1)` advice: `PracticeFailure`,
+  413 for multipart limits, 400 for malformed requests. Ordering matters: without it a
+  413 surfaced as the catch-all 500.
+- `service/PracticeService` — public facade. **`listPendingEvidence`,
+  `getPendingEvidenceWithCriteria`, `markAsAssessed` keep their signatures for UC-05.**
+- `service/impl/PracticeServiceImpl` — Barista/reviewer/owner checks, skill existence,
+  notes bounds, transaction synchronization for file cleanup.
+- `service/PracticeFailure` — localized status/code/message failure.
+- `config/PracticeMediaProperties` + `PracticeMediaConfiguration` — validated storage
+  directory and its registration (module-local; the shared application class is untouched).
+- `media/PracticeMediaStorage` — streamed write with a 50 MB cap, magic-byte validation,
+  UUID keys, atomic move, symlink-refusing reads, best-effort removal.
+- `dto/` — `PracticeEvidenceView`, `PendingEvidenceView` (public);
+  `MediaUpload`, `EvidenceMedia` (internal). `PracticeEvidenceInput` was **removed** when
+  JSON URL submission was replaced by authenticated upload.
+- `entity/PracticeEvidence` — media metadata, `DRAFT`/`PENDING`/`ASSESSED` transitions,
+  `updatedDate`.
+- `dao/PracticeEvidenceRepository` — pending list, own drafts, own history.
 
-- `controller/PracticeController.java` — HTTP endpoints for evidence submission and pending list.
-- `controller/PracticeExceptionHandler.java` — Scoped exception translation for `PracticeFailure`.
+## Cross-module contracts
 
-### Services
-
-- `service/PracticeService.java` — Public facade interface.
-- `service/impl/PracticeServiceImpl.java` — Transactional orchestration with Barista, Trainer, and Manager authorization, including cross-module data loading via `EntityManager` native queries.
-- `service/PracticeFailure.java` — Localized runtime failure for practice business rules.
-
-### DTOs
-
-- `dto/PracticeEvidenceView.java` — Safe read DTO for practice evidence.
-- `dto/PendingEvidenceView.java` — Safe read DTO for pending evidence.
-- `dto/PracticeEvidenceInput.java` — Evidence submission input DTO.
-
-### Entities
-
-- `entity/PracticeEvidence.java` — Aggregate root containing:
-  - Barista
-  - Skill
-  - File URL
-  - Notes
-  - Status
-  - Date
-
-### Repositories
-
-- `dao/PracticeEvidenceRepository.java` — JPA repository for practice evidence.
-
-## Cross-Module Contracts
-
-- Uses `CurrentIdentityFacade` from `identity` for authoritative role checks.
-- Uses `EntityManager` native queries for read-only cross-module access to the following tables:
-  - `users`
-  - `competency_skills`
-  - `competency_criteria`
-- Respects the no-direct-cross-module-DAO rule.
+- `CurrentIdentityFacade` (identity) for authoritative identity and singleton role.
+- Read-only `EntityManager` native queries on `users`, `competency_skills`,
+  `competency_criteria`. **No cross-module DAO/entity/ServiceImpl access.**
+- Consumed by UC-05 assessment through the facade; UC-05 required no change.
 
 ## Database
 
-`V11__practice_and_assessments.sql` adds the `practice_evidence` table.
+`V11__practice_and_assessments.sql` (immutable) created the table.
+`V12__practice_evidence_media.sql` adds media columns, `updated_date`, DRAFT support,
+checks and `(barista_id, status)` index. Teammate `V10__training_programs.sql` (UC-03)
+is applied first; there is no dependency in either direction. Legacy URL rows stay readable.
 
-Flyway migrations V1-V9 remain unchanged and immutable.
+## Verification
 
-## Pending Integration
+`backend/src/test/.../practice/PracticeIntegrationTest` — 7 real-PostgreSQL tests with
+`@AfterEach` child-first cleanup so referencing rows never break other test classes.
+**Not yet observed green**; see the verification report.
 
-- **File upload and storage:** Requires FND-07.
-- **Enrollment validation:** Requires UC-03.
-- **Media validation:** JPG/MP4 format and 50 MB size limits.
-- **Draft functionality.**
+## Documented gaps
+
+BR-01 enrollment and BR-02 Trainer scope (UC-03); no Range/progressive streaming;
+magic-byte validation only (no transcode/thumbnail/antivirus); orphan-file window with no
+cleanup job; single-node local volume; draft skill immutable; drafts unpaginated.
+
+Contracts: `docs/api/uc04-submit-practice-evidence.md`.
+Operations: `docs/development/PRACTICE_MEDIA_STORAGE.md`.

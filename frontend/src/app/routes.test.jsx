@@ -73,13 +73,17 @@ it('denies obsolete Manager user management access', async () => {
   expect(screen.queryByRole('link', { name: 'User Management' })).toBeNull()
 })
 
-it('shows the barista practice evidence submission form', async () => {
+it('shows the barista practice evidence upload form with drafts', async () => {
   await authenticatedRoute('BARISTA', '/workspace/barista/practice/submit')
   expect(screen.getByRole('heading', { level: 1, name: 'Submit Practice Evidence' })).toBeTruthy()
   expect(screen.getByLabelText(/^Competency Skill/)).toBeTruthy()
-  expect(screen.getByLabelText(/^File URL/)).toBeTruthy()
+  const file = screen.getByLabelText(/^Image or video evidence/)
+  expect(file.getAttribute('accept')).toBe('image/jpeg,video/mp4')
   expect(screen.getByLabelText(/^Notes/)).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Submit Evidence' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Save Draft' })).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Submit Evidence' }))
+  expect((await screen.findByRole('alert')).textContent)
+    .toContain('Please select a competency skill.')
 })
 
 it('shows unconfigured Google, defers Remember Me and preserves not-found behavior', () => {

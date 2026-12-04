@@ -9,11 +9,16 @@ protection. It does not establish human review, hosted CI or merge.
 Historical foundation/UC-02 TODO statements below are superseded
 for this implemented scope; unrelated UCs remain unchanged.
 
-Current UC-04 barebone implementation: the owner request dated 2026-12-02 authorizes
-the minimal practice evidence foundation on feature/uc04-practice-evidence.
-Practice evidence now has real submission and pending list, PostgreSQL V11, URL-based
-file references (not file upload), and role-based access. File upload/storage (FND-07),
-enrollment validation (UC-03), and media validation are not implemented.
+Current UC-04 full implementation: the owner request dated 2026-12-04 authorizes the complete
+practice-evidence slice with skill-based submission, a V12 forward migration and avatar-pattern
+private storage. Practice evidence now has real JPG/MP4 upload up to 50 MB, drafts
+(save/edit/replace/submit/delete), submission history and authenticated media for the owning
+Barista and Trainer/Manager, on PostgreSQL V11+V12 with a persistent media volume. Trainer
+review renders the media inline inside the UC-05 assessment dialog, completing the
+upload → assess → analytics → certification chain. BR-01 enrollment and BR-02 Trainer scope
+remain UC-03 gaps; Range streaming, transcoding and orphan cleanup are out of scope.
+Live manual verification passed; automated suites, notes-length check, API/mobile evidence,
+screenshots and a V12 constraint reconciliation are pending.
 See [evidence](reports/uc04-submit-practice-evidence-verification.md).
 
 Current UC-05 implementation: the owner request dated 2026-12-02 authorizes the

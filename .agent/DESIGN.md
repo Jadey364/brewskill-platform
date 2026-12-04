@@ -45,16 +45,39 @@ See [plan](plans/uc02-competency-models-plan.md) and
 [API](../docs/api/uc02-competency-models.md). BR-03 numeric policy and full academic
 sequence alignment remain pending. No other business module is changed.
 
-## UC-04 practice evidence (2026-12-02)
+## UC-04 practice evidence (full, 2026-12-04)
+The owner authorizes the full UC-04 vertical slice with three recorded decisions:
+skill-based submission (BR-01 deferred to UC-03), a **V12** forward migration over the
+immutable V11, and the existing **avatar-pattern** private storage.
 
-The owner authorizes UC-04 barebone on feature/uc04-practice-evidence.
-V11 adds practice_evidence table; public DTOs, service facade and role checks
-protect atomic submission. Existing UC-01 identity and UI primitives remain authoritative.
-File upload/storage (FND-07), enrollment validation (UC-03), and media validation
-are not implemented; current implementation uses URL references only.
-See [plan](plans/uc04-submit-practice-evidence-plan.md) and
-[API](../docs/api/uc04-submit-practice-evidence.md).
-BR-01 enrollment validation remains pending. No other business module is changed.
+`PracticeController` accepts multipart uploads and draft operations; `PracticeServiceImpl`
+enforces Barista/reviewer/owner scope, validates the skill and notes, and coordinates the
+file lifecycle through `TransactionSynchronization`. `PracticeMediaStorage` streams bytes
+to a temporary file, caps at 50 MB, validates JPEG/MP4 magic bytes, moves to a random UUID
+key atomically, refuses symlink reads and removes files best-effort. Media is served only
+through the authenticated `GET /practice/evidence/{id}/media` with `no-store`; client
+filenames are never trusted or stored.
+
+Drafts are owner-scoped and return 404 for foreign IDs. Replacing a draft's file removes the
+old file after commit; a notes-only edit registers no cleanup. Rollback removes the new file.
+History exposes own PENDING/ASSESSED rows. `PracticeService` keeps the three methods UC-05
+consumes, so the assessment and certification chain required no change.
+
+V12 adds media columns, `updated_date`, DRAFT support, checks and a composite index; legacy
+URL rows remain reviewable. Teammate V10 (training) is applied first. Security uses
+per-method matchers plus service checks; the practice exception advice is global with
+`@Order(-1)` so 413/400 are not swallowed by the catch-all.
+
+Frontend adds an upload form with New Submission / Drafts / History tabs and a shared
+`EvidenceMedia` blob component reused by the assessment dialog; CSP allows
+`media-src 'self' blob:`. Limits are aligned across UI, gateway (52 m on `/api/practice/`),
+Tomcat, Spring, storage and the database.
+
+See [plan](plans/uc04-submit-practice-evidence-plan.md),
+[API](../docs/api/uc04-submit-practice-evidence.md) and
+[storage operations](../docs/development/PRACTICE_MEDIA_STORAGE.md).
+BR-01/BR-02 (UC-03), Range streaming, transcoding and orphan cleanup remain out of scope.
+No other business module is changed.
 
 ## UC-05 assess performance (2026-12-02)
 
