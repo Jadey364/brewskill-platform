@@ -4,24 +4,23 @@ import { useAuth } from "../auth/useAuth.js";
 
 export default function EvidenceMedia({ evidence }) {
   const { request } = useAuth();
-  const [state, setState] = useState({ loading: true, url: null, error: "" });
+  const [state, setState] = useState({ forUrl: null, url: null, error: "" });
   const mediaUrl = evidence?.mediaUrl;
 
   useEffect(() => {
     if (!mediaUrl) return undefined;
     let active = true;
     let objectUrl;
-    setState({ loading: true, url: null, error: "" });
     request(mediaUrl, { responseType: "blob" })
       .then((blob) => {
         if (!active) return;
         objectUrl = URL.createObjectURL(blob);
-        setState({ loading: false, url: objectUrl, error: "" });
+        setState({ forUrl: mediaUrl, url: objectUrl, error: "" });
       })
       .catch((err) => {
         if (active)
           setState({
-            loading: false,
+            forUrl: mediaUrl,
             url: null,
             error:
               err.message ||
@@ -43,7 +42,8 @@ export default function EvidenceMedia({ evidence }) {
       <p className="text-muted">No media attached.</p>
     );
   }
-  if (state.loading) return <LoadingSpinner label="Loading evidence media" />;
+
+  if (state.forUrl !== mediaUrl) return <LoadingSpinner label="Loading evidence media" />;
   if (state.error) return <Alert tone="error">{state.error}</Alert>;
   return evidence.mediaType === "video/mp4" ? (
     <video src={state.url} controls style={{ maxWidth: "100%" }} />

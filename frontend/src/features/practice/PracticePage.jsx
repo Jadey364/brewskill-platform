@@ -35,12 +35,10 @@ export default function PracticePage() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [drafts, setDrafts] = useState({ loading: false, data: [], error: "" });
-  const [history, setHistory] = useState({
-    loading: false,
-    data: [],
-    error: "",
-  });
+  const [draftsState, setDraftsState] = useState({ key: null, data: [], error: "" });
+  const [historyState, setHistoryState] = useState({ key: null, data: [], error: "" });
+  const draftsKey = tab === "drafts" ? `d-${refreshKey}` : null;
+  const historyKey = tab === "history" ? `h-${refreshKey}` : null;
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [viewTarget, setViewTarget] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -67,39 +65,39 @@ export default function PracticePage() {
   }, [request]);
 
   useEffect(() => {
-    if (tab !== "drafts") return undefined;
+    if (!draftsKey) return undefined;
     let active = true;
-    setDrafts((current) => ({ ...current, loading: true, error: "" }));
     service
       .listDrafts()
       .then((data) => {
-        if (active) setDrafts({ loading: false, data, error: "" });
+        if (active) setDraftsState({ key: draftsKey, data, error: "" });
       })
       .catch((err) => {
-        if (active) setDrafts({ loading: false, data: [], error: err.message });
+        if (active) setDraftsState({ key: draftsKey, data: [], error: err.message });
       });
     return () => {
       active = false;
     };
-  }, [tab, service, refreshKey]);
+  }, [draftsKey, service]);
 
   useEffect(() => {
-    if (tab !== "history") return undefined;
+    if (!historyKey) return undefined;
     let active = true;
-    setHistory((current) => ({ ...current, loading: true, error: "" }));
     service
       .listHistory()
       .then((data) => {
-        if (active) setHistory({ loading: false, data, error: "" });
+        if (active) setHistoryState({ key: historyKey, data, error: "" });
       })
       .catch((err) => {
-        if (active)
-          setHistory({ loading: false, data: [], error: err.message });
+        if (active) setHistoryState({ key: historyKey, data: [], error: err.message });
       });
     return () => {
       active = false;
     };
-  }, [tab, service, refreshKey]);
+  }, [historyKey, service]);
+
+  const draftsLoading = draftsKey !== null && draftsState.key !== draftsKey;
+  const historyLoading = historyKey !== null && historyState.key !== historyKey;
 
   const skillOptions = [
     { value: "", label: "Select a skill..." },
@@ -275,15 +273,15 @@ export default function PracticePage() {
 
   const draftsTab = (
     <Card title="Saved Drafts" headingLevel={2}>
-      {drafts.loading && <LoadingSpinner label="Loading drafts" />}
-      {drafts.error && <Alert tone="error">{drafts.error}</Alert>}
-      {!drafts.loading && !drafts.error && drafts.data.length === 0 && (
+      {draftsLoading && <LoadingSpinner label="Loading drafts" />}
+      {draftsState.error && <Alert tone="error">{draftsState.error}</Alert>}
+      {!draftsLoading && !draftsState.error && draftsState.data.length === 0 && (
         <EmptyState
           title="No drafts"
           description="Save a submission as a draft to continue later."
         />
       )}
-      {drafts.data.length > 0 && (
+      {draftsState.data.length > 0 && (
         <table className="table">
           <thead>
             <tr>
@@ -294,7 +292,7 @@ export default function PracticePage() {
             </tr>
           </thead>
           <tbody>
-            {drafts.data.map((draft) => (
+            {draftsState.data.map((draft) => (
               <tr key={draft.id}>
                 <td>{draft.skillName}</td>
                 <td>
@@ -335,15 +333,15 @@ export default function PracticePage() {
 
   const historyTab = (
     <Card title="Submission History" headingLevel={2}>
-      {history.loading && <LoadingSpinner label="Loading submission history" />}
-      {history.error && <Alert tone="error">{history.error}</Alert>}
-      {!history.loading && !history.error && history.data.length === 0 && (
+      {historyLoading && <LoadingSpinner label="Loading submission history" />}
+      {historyState.error && <Alert tone="error">{historyState.error}</Alert>}
+      {!historyLoading && !historyState.error && historyState.data.length === 0 && (
         <EmptyState
           title="No submissions yet"
           description="Submitted evidence appears here."
         />
       )}
-      {history.data.length > 0 && (
+      {historyState.data.length > 0 && (
         <table className="table">
           <thead>
             <tr>
@@ -355,7 +353,7 @@ export default function PracticePage() {
             </tr>
           </thead>
           <tbody>
-            {history.data.map((item) => (
+            {historyState.data.map((item) => (
               <tr key={item.id}>
                 <td>{item.skillName}</td>
                 <td>

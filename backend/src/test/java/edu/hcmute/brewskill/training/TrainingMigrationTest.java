@@ -67,7 +67,7 @@ class TrainingMigrationTest {
                                         + schema
                                         + ".flyway_schema_history WHERE version IS NOT NULL",
                                 Integer.class))
-                .isEqualTo(11);
+                .isEqualTo(12);
         if (previous > 0)
             assertThat(
                             jdbc.queryForObject(
@@ -117,7 +117,7 @@ class TrainingMigrationTest {
                         "SELECT version,checksum,success FROM "
                                 + schema
                                 + ".flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank");
-        assertThat(history).hasSize(10);
+        assertThat(history).hasSize(11);
         assertThat(history.stream().map(row -> row.get("version")))
                 .contains("11")
                 .doesNotContain("10");
