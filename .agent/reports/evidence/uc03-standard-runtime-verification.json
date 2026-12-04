@@ -1,0 +1,720 @@
+{
+  "date": "2026-12-03",
+  "authority": "Owner attachment 888a6297-8b35-4c77-8a27-ffd1373269d1 authorizes standard local Compose deployment and V8->V9->UC03V10 upgrade.",
+  "verdict": "STANDARD RUNTIME VERIFIED — READY FOR OWNER TEST",
+  "branch": "feature/uc03-manage-training-programs",
+  "head": "cd6722984701ec0e9d19811122d54d8dff85a517",
+  "main": "cd6722984701ec0e9d19811122d54d8dff85a517",
+  "remoteUC05": {
+    "commit": "b27c229c66d9b77f2b6494a44bac4f3dd80b4643",
+    "migration": "V11__practice_and_assessments.sql",
+    "renamedWithoutSQLChanges": true,
+    "mergedIntoMain": false,
+    "integratedVerification": false
+  },
+  "url": "http://localhost:8080",
+  "api": "http://localhost:8080/api",
+  "health": "http://localhost:8080/api/health",
+  "before": {
+    "timestamp": "2026-12-03T05:53:08.027402+00:00",
+    "services": [
+      "backend",
+      "frontend",
+      "gateway",
+      "postgres"
+    ],
+    "database": "brewskill",
+    "databaseUser": "brewskill",
+    "publicUrl": "http://localhost:8080",
+    "frontendApiBase": "/api",
+    "backendEnvironmentKeys": [
+      "APP_PUBLIC_URL",
+      "AUTH_ACCESS_TTL",
+      "AUTH_BOOTSTRAP_EMAIL",
+      "AUTH_BOOTSTRAP_ENABLED",
+      "AUTH_BOOTSTRAP_FULL_NAME",
+      "AUTH_BOOTSTRAP_PASSWORD",
+      "AUTH_BOOTSTRAP_USERNAME",
+      "AUTH_COOKIE_SECURE",
+      "AUTH_JWT_AUDIENCE",
+      "AUTH_JWT_ISSUER",
+      "AUTH_JWT_PRIVATE_KEY",
+      "AUTH_JWT_PUBLIC_KEY",
+      "AVATAR_STORAGE_DIRECTORY",
+      "DB_HOST",
+      "DB_NAME",
+      "DB_PASSWORD",
+      "DB_PORT",
+      "DB_USERNAME",
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "GOOGLE_OAUTH_ENABLED",
+      "REGISTRATION_LIMIT_PER_MINUTE",
+      "SPRING_PROFILES_ACTIVE"
+    ],
+    "containers": {
+      "brewskill-gateway-1": {
+        "id": "c1ab4df46da68d86d5d9d7cb333b4474366e876871f90d44cd5b92d90f95b513",
+        "image": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+        "created": "2026-11-25T16:17:49.222224444Z",
+        "startedAt": "2026-12-03T01:12:40.434144614Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "bind",
+            "name": null,
+            "destination": "/etc/nginx/conf.d/default.conf"
+          }
+        ],
+        "networks": [
+          "brewskill_network"
+        ],
+        "tmpfs": null
+      },
+      "brewskill-frontend-1": {
+        "id": "25f5955e490dd8e0cf867e0f919b32502cf8f9197200c84f745af8f9a898313d",
+        "image": "sha256:a1015a8b5b3f7b4d8ce07c2db92f36e0c9ac03e80af457a8b15323aae743faec",
+        "created": "2026-11-27T00:40:42.057584766Z",
+        "startedAt": "2026-12-03T01:12:40.425024733Z",
+        "health": "healthy",
+        "mounts": [],
+        "networks": [
+          "brewskill_network"
+        ],
+        "tmpfs": null
+      },
+      "brewskill-backend-1": {
+        "id": "fb76ea7ec6f22250c7f2620d0259c281b599bb91e5fa20cce2e1bb1684035f84",
+        "image": "sha256:2d4943021949b8c99fe72d272f2eb1e424aca3e1b7974fd1ccd0b48876aaae73",
+        "created": "2026-11-27T00:40:42.361652499Z",
+        "startedAt": "2026-12-03T01:12:40.436399963Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "bind",
+            "name": null,
+            "destination": "/run/secrets/brewskill"
+          },
+          {
+            "type": "volume",
+            "name": "brewskill_brewskill_avatar_data",
+            "destination": "/var/lib/brewskill/avatars"
+          }
+        ],
+        "networks": [
+          "brewskill_network"
+        ],
+        "tmpfs": null
+      },
+      "brewskill-postgres-1": {
+        "id": "7d2f23240981d209837b9fdb82639bfdc440fd01065fb7eb19826f10d61e0114",
+        "image": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+        "created": "2026-11-25T16:24:42.645815342Z",
+        "startedAt": "2026-12-03T01:12:40.423689216Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "brewskill_brewskill_postgres_data",
+            "destination": "/var/lib/postgresql/data"
+          }
+        ],
+        "networks": [
+          "brewskill_network"
+        ],
+        "tmpfs": null
+      },
+      "brewskill-uc03-s2-postgres": {
+        "id": "add96d0e6d38a0b442ff86eb5e2a014a57519a815c8e02a7e1a2e4240ec7b342",
+        "image": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+        "created": "2026-12-03T01:43:10.639830544Z",
+        "startedAt": "2026-12-03T01:43:10.756727636Z",
+        "health": null,
+        "mounts": [],
+        "networks": [
+          "bridge"
+        ],
+        "tmpfs": {
+          "/var/lib/postgresql/data": "rw,noexec,nosuid,size=256m"
+        }
+      }
+    }
+  },
+  "backups": [
+    {
+      "label": "standard",
+      "path": "D:\\HocTap\\POSE\\brewskill-platform\\work\\uc03-standard-runtime\\standard-before.dump",
+      "bytes": 36519,
+      "timestamp": "2026-12-03T05:53:11.808808+00:00",
+      "sha256": "9346522b448e5a93522a7d7bb7d8c73bda514bde9a0ec0de658b66f8b1977185",
+      "readable": true,
+      "sourceVersion": "8"
+    },
+    {
+      "label": "isolated",
+      "path": "D:\\HocTap\\POSE\\brewskill-platform\\work\\uc03-standard-runtime\\isolated-before.dump",
+      "bytes": 58453,
+      "timestamp": "2026-12-03T05:53:15.957472+00:00",
+      "sha256": "a89123eebd00a6fb37dff6d91af7cf0c33ddfcdff490a24d105f8b88ec7160c0",
+      "readable": true,
+      "sourceVersion": "10"
+    }
+  ],
+  "restoreVerification": [
+    {
+      "label": "standard",
+      "restored": true,
+      "tables": 12,
+      "rows": 81,
+      "everyRowHashMatches": true,
+      "timestamp": "2026-12-03T12:04:37.209804+00:00"
+    },
+    {
+      "label": "isolated",
+      "restored": true,
+      "tables": 18,
+      "rows": 219,
+      "everyRowHashMatches": true,
+      "timestamp": "2026-12-03T12:04:43.053842+00:00"
+    }
+  ],
+  "final": {
+    "timestamp": "2026-12-03T12:24:56.074097+00:00",
+    "flyway": [
+      {
+        "installed_rank": 1,
+        "version": "1",
+        "description": "create identity",
+        "type": "SQL",
+        "script": "V1__create_identity.sql",
+        "checksum": -1798850963,
+        "success": true
+      },
+      {
+        "installed_rank": 2,
+        "version": "2",
+        "description": "secure identity access",
+        "type": "SQL",
+        "script": "V2__secure_identity_access.sql",
+        "checksum": -869936802,
+        "success": true
+      },
+      {
+        "installed_rank": 3,
+        "version": "3",
+        "description": "email verification",
+        "type": "SQL",
+        "script": "V3__email_verification.sql",
+        "checksum": -1307840543,
+        "success": true
+      },
+      {
+        "installed_rank": 4,
+        "version": "4",
+        "description": "role onboarding",
+        "type": "SQL",
+        "script": "V4__role_onboarding.sql",
+        "checksum": 517140516,
+        "success": true
+      },
+      {
+        "installed_rank": 5,
+        "version": "5",
+        "description": "optional email and role remediation",
+        "type": "SQL",
+        "script": "V5__optional_email_and_role_remediation.sql",
+        "checksum": 2056508622,
+        "success": true
+      },
+      {
+        "installed_rank": 6,
+        "version": "6",
+        "description": "single role policy",
+        "type": "SQL",
+        "script": "V6__single_role_policy.sql",
+        "checksum": 1136320066,
+        "success": true
+      },
+      {
+        "installed_rank": 7,
+        "version": "7",
+        "description": "self service profile",
+        "type": "SQL",
+        "script": "V7__self_service_profile.sql",
+        "checksum": -338196088,
+        "success": true
+      },
+      {
+        "installed_rank": 8,
+        "version": "8",
+        "description": "competency models",
+        "type": "SQL",
+        "script": "V8__competency_models.sql",
+        "checksum": -664484837,
+        "success": true
+      },
+      {
+        "installed_rank": 9,
+        "version": "9",
+        "description": "certifications",
+        "type": "SQL",
+        "script": "V9__certifications.sql",
+        "checksum": 455339451,
+        "success": true
+      },
+      {
+        "installed_rank": 10,
+        "version": "10",
+        "description": "training programs",
+        "type": "SQL",
+        "script": "V10__training_programs.sql",
+        "checksum": -1714113546,
+        "success": true
+      }
+    ],
+    "existingRows": [
+      {
+        "table": "auth_grants",
+        "originalCount": 0,
+        "currentCount": 0,
+        "preserved": false,
+        "operational": true
+      },
+      {
+        "table": "auth_request_limits",
+        "originalCount": 1,
+        "currentCount": 1,
+        "preserved": false,
+        "operational": true
+      },
+      {
+        "table": "competency_criteria",
+        "originalCount": 8,
+        "currentCount": 8,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "competency_groups",
+        "originalCount": 2,
+        "currentCount": 2,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "competency_skills",
+        "originalCount": 4,
+        "currentCount": 4,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "flyway_schema_history",
+        "originalCount": 8,
+        "currentCount": 10,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "identity_contexts",
+        "originalCount": 5,
+        "currentCount": 5,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "manager_role_requests",
+        "originalCount": 5,
+        "currentCount": 5,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "role_policy_remediations",
+        "originalCount": 0,
+        "currentCount": 0,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "user_default_roles",
+        "originalCount": 16,
+        "currentCount": 17,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "user_roles",
+        "originalCount": 16,
+        "currentCount": 17,
+        "preserved": true,
+        "operational": false
+      },
+      {
+        "table": "users",
+        "originalCount": 16,
+        "currentCount": 17,
+        "preserved": true,
+        "operational": false
+      }
+    ],
+    "containers": {
+      "brewskill-gateway-1": {
+        "id": "c1ab4df46da68d86d5d9d7cb333b4474366e876871f90d44cd5b92d90f95b513",
+        "image": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+        "created": "2026-11-25T16:17:49.222224444Z",
+        "startedAt": "2026-12-03T12:09:56.371878462Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "bind",
+            "name": null,
+            "destination": "/etc/nginx/conf.d/default.conf"
+          }
+        ],
+        "networks": [
+          "brewskill_network"
+        ]
+      },
+      "brewskill-frontend-1": {
+        "id": "8e2b46b3a09f74885b0e8ba72578135106fe4998fdb29d78790606a606961ce4",
+        "image": "sha256:ab3d66fe6f9682030347e5986892cfd619e2389bd5b0247d2fd01197802d2694",
+        "created": "2026-12-03T12:08:21.688387788Z",
+        "startedAt": "2026-12-03T12:08:23.799446282Z",
+        "health": "healthy",
+        "mounts": [],
+        "networks": [
+          "brewskill_network"
+        ]
+      },
+      "brewskill-backend-1": {
+        "id": "515c0b02409a822406135bd64707e10c847c754627c02fd564d58e1a9e4bd909",
+        "image": "sha256:ebe7b7f344062d07e029e4b6ef4a5560075247c9dcbad1053e5a77b7bd3d862f",
+        "created": "2026-12-03T12:08:21.958645928Z",
+        "startedAt": "2026-12-03T12:08:23.837424388Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "brewskill_brewskill_avatar_data",
+            "destination": "/var/lib/brewskill/avatars"
+          },
+          {
+            "type": "bind",
+            "name": null,
+            "destination": "/run/secrets/brewskill"
+          }
+        ],
+        "networks": [
+          "brewskill_network"
+        ]
+      },
+      "brewskill-postgres-1": {
+        "id": "7d2f23240981d209837b9fdb82639bfdc440fd01065fb7eb19826f10d61e0114",
+        "image": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+        "created": "2026-11-25T16:24:42.645815342Z",
+        "startedAt": "2026-12-03T01:12:40.423689216Z",
+        "health": "healthy",
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "brewskill_brewskill_postgres_data",
+            "destination": "/var/lib/postgresql/data"
+          }
+        ],
+        "networks": [
+          "brewskill_network"
+        ]
+      },
+      "brewskill-uc03-s2-postgres": {
+        "id": "add96d0e6d38a0b442ff86eb5e2a014a57519a815c8e02a7e1a2e4240ec7b342",
+        "image": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+        "created": "2026-12-03T01:43:10.639830544Z",
+        "startedAt": "2026-12-03T01:43:10.756727636Z",
+        "health": null,
+        "mounts": [],
+        "networks": [
+          "bridge"
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "comparedEntries": 173,
+    "identicalEntries": 172,
+    "allTrainingAndProviderEntriesMatch": true,
+    "allApplicationAndMigrationResourcesMatch": true,
+    "existingAvatarCompilerDifference": {
+      "className": "BOOT-INF/classes/edu/hcmute/brewskill/identity/avatar/LocalAvatarStorage.class",
+      "observed": "Same UUID filename concatenation; Docker javac emits explicit String.valueOf(Object) before invokedynamic, host javac passes UUID directly. No source edit.",
+      "bytecodeInspection": "work/uc03-standard-runtime/{host,docker}-avatar-javap.txt"
+    },
+    "deployedJarSha256": "421e798eb325c14424a01c5e22119bd3d769b0a9503a048ae38c34a16aea908f"
+  },
+  "frontendProvenance": [
+    {
+      "path": "/assets/index-DMy1q9Ft.js",
+      "sha256": "6d3dc1761e2a2e3b35837742e8fda3b073f27f9add1cf2ad6f1e5f8264e37310",
+      "matchesCurrentProductionBuild": true
+    },
+    {
+      "path": "/assets/index-BS8NANyq.css",
+      "sha256": "1430fdb52b4d9bdb365e9d540edbbe32aa4e11601ed86fe1570aec763bbddb7a",
+      "matchesCurrentProductionBuild": true
+    }
+  ],
+  "quality": {
+    "backend": {
+      "command": "Java17 ./mvnw.cmd --batch-mode verify",
+      "tests": 174,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "spotless": "PASS",
+      "archunit": "PASS",
+      "jacoco": "PASS"
+    },
+    "frontend": {
+      "command": "VITEST_MAX_WORKERS=2 npm run check",
+      "tests": 143,
+      "files": 13,
+      "lint": "PASS",
+      "build": "PASS"
+    },
+    "compose": "PASS",
+    "gitDiffCheck": "PASS",
+    "auditDebt": {
+      "moderate": 4,
+      "high": 1,
+      "critical": 1,
+      "dependenciesUnchanged": true
+    }
+  },
+  "commands": [
+    "docker compose build backend frontend",
+    "docker compose up -d --no-deps --wait --wait-timeout 180 backend frontend",
+    "docker compose restart gateway"
+  ],
+  "acceptance": [
+    {
+      "name": "Existing standard accounts reused; one necessary new Trainer covers real registration/onboarding and cross-Trainer denial",
+      "existingAccounts": [
+        {
+          "id": 3,
+          "role": "ADMIN"
+        },
+        {
+          "id": 10,
+          "role": "BARISTA"
+        },
+        {
+          "id": 11,
+          "role": "TRAINER"
+        },
+        {
+          "id": 12,
+          "role": "MANAGER"
+        },
+        {
+          "id": 15,
+          "role": "BARISTA"
+        },
+        {
+          "id": 16,
+          "role": "MANAGER"
+        }
+      ],
+      "newTrainerId": 17
+    },
+    {
+      "name": "UC01 profile identity, UC08 Admin directory, UC02 real Groups/Skills/Criteria and UC07 reads/role denials work through gateway",
+      "directoryCount": 17,
+      "groups": 2,
+      "eligibleCertificates": 0,
+      "certificates": 0
+    },
+    {
+      "name": "Exact validation and invalid assignment are atomic; narrow selector/management/Admin/anonymous authorization preserved"
+    },
+    {
+      "name": "Manager real UI selectors/Create201/Details tabs and direct URL refresh preserve data and same-origin routing",
+      "programId": 2
+    },
+    {
+      "name": "Existing workspace navigation, UC02 Criteria screen, UC07 eligible/issued tabs and shared Profile render on8080"
+    },
+    {
+      "name": "Trainer UI self-create and assigned-only list; both cross-Trainer directions have indistinguishable404",
+      "programId": 3
+    },
+    {
+      "name": "Barista legacy route, recipient notices and self-only Details show no peer information; unassigned program404",
+      "notices": 2
+    },
+    {
+      "name": "UC08 Admin Users and existing Admin shared Profile remain available with preserved avatar volume"
+    },
+    {
+      "name": "Actual persistence has three programs and exactly four matching notices; search/paging, GET digest, unfinished denials and browser network all pass",
+      "noticeCount": 4,
+      "readDigest": "a26b01a4aa40c2f683fb5699a925424b",
+      "sameOriginApiRequests": 57,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "networkFailures": []
+    }
+  ],
+  "isolatedApplications": [
+    {
+      "port": 19080,
+      "processId": 3428,
+      "name": "node.exe",
+      "stopped": true
+    },
+    {
+      "port": 19085,
+      "processId": 1848,
+      "name": "java.exe",
+      "stopped": true
+    }
+  ],
+  "isolatedDatabase": [
+    {
+      "table": "analytics",
+      "originalCount": 0,
+      "currentCount": 0,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "auth_grants",
+      "originalCount": 0,
+      "currentCount": 0,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "auth_request_limits",
+      "originalCount": 1,
+      "currentCount": 1,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "certificates",
+      "originalCount": 0,
+      "currentCount": 0,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "competency_criteria",
+      "originalCount": 2,
+      "currentCount": 2,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "competency_groups",
+      "originalCount": 1,
+      "currentCount": 1,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "competency_skills",
+      "originalCount": 2,
+      "currentCount": 2,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "flyway_schema_history",
+      "originalCount": 10,
+      "currentCount": 10,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "identity_contexts",
+      "originalCount": 1,
+      "currentCount": 1,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "manager_role_requests",
+      "originalCount": 1,
+      "currentCount": 1,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "role_policy_remediations",
+      "originalCount": 0,
+      "currentCount": 0,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "training_assignment_notices",
+      "originalCount": 44,
+      "currentCount": 44,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "training_program_enrollments",
+      "originalCount": 44,
+      "currentCount": 44,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "training_program_skills",
+      "originalCount": 58,
+      "currentCount": 58,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "training_programs",
+      "originalCount": 31,
+      "currentCount": 31,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "user_default_roles",
+      "originalCount": 8,
+      "currentCount": 8,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "user_roles",
+      "originalCount": 8,
+      "currentCount": 8,
+      "allOriginalRowsPreserved": true
+    },
+    {
+      "table": "users",
+      "originalCount": 8,
+      "currentCount": 8,
+      "allOriginalRowsPreserved": true
+    }
+  ],
+  "limitations": [
+    "No UC04/05 code integrated; Cuong applied-history safety, coordinated contract integration and mandatory review/hosted CI remain unverified.",
+    "UC07 regression covers actual eligible/certificate reads, role denial and UI tabs, not real UC05/06 scoring or new certificate issuance.",
+    "Three programs and one Trainer are clearly synthetic standard-runtime verification fixtures; no isolated data imported.",
+    "Two harness locator corrections for existing same-name users and duplicate program/notice headings; fixtures reused, application unchanged.",
+    "A restricted local HTTP provenance check needed elevation; no runtime change resulted.",
+    "One existing avatar class differs in javac string-concatenation code generation between host/Docker JDKs; inspected, no source edit; existing profile/avatar reads verified."
+  ],
+  "workingTree": {
+    "totalPaths": 132,
+    "trackedModified": 15,
+    "trackedDeleted": 1,
+    "untracked": 116,
+    "indexEmpty": true,
+    "newProductionOrConfigChanges": false,
+    "entryPathsPreserved": true,
+    "changedExistingDocumentation": [
+      ".agent/TASKS.md",
+      "docs/TEAM_ASSIGNMENTS.md",
+      "backend/src/main/resources/db/migration/README.md",
+      ".agent/reports/uc03-refactoring-verification.md",
+      ".agent/reports/uc03-manage-training-programs-ai-assistance.md"
+    ],
+    "newEvidence": [
+      ".agent/reports/evidence/uc03-standard-runtime-verification.json",
+      ".agent/reports/evidence/uc03-standard-manager-details.png",
+      ".agent/reports/evidence/uc03-standard-barista-details.png"
+    ]
+  }
+}

@@ -75,6 +75,30 @@ public class SecurityConfig {
                                 auth.requestMatchers(HttpMethod.GET, "/health")
                                         .permitAll()
                                         .requestMatchers(
+                                                HttpMethod.PUT, "/training-programs/{id:[0-9]+}")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(HttpMethod.POST, "/training-programs")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/training-programs",
+                                                "/training-programs/{id:[0-9]+}")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/training/my-programs",
+                                                "/training/my-programs/{id:[0-9]+}",
+                                                "/training/assignment-notices")
+                                        .hasRole("BARISTA")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/training-programs/assignment-options/baristas")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/training-programs/assignment-options/trainers")
+                                        .hasRole("MANAGER")
+                                        .requestMatchers(
                                                 HttpMethod.GET,
                                                 "/users",
                                                 "/users/statistics",

@@ -1,8 +1,8 @@
 # UC-05 - Assess Performance implementation and local verification
 
-**Date:** 2026-12-02 (Asia/Saigon)  
-**Owner:** Trần Nguyễn Minh Cường  
-**Other-member PR reviewer:** Võ Nguyễn Ngọc Bích, pending  
+**Date:** 2026-12-02 (Asia/Saigon)\
+**Owner:** Trần Nguyễn Minh Cường\
+**Other-member PR reviewer:** Võ Nguyễn Ngọc Bích, pending\
 **Branch:** `feature/uc05-assess-performance` (proposed)
 
 Delivery is an uncommitted working tree. No commit, push, PR or merge was performed.

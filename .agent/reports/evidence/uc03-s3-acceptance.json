@@ -1,0 +1,203 @@
+[
+  {
+    "name": "Reused isolated S2 DB and actual UC01/02/08 providers; scoped synthetic S3 fixtures",
+    "trainerId": 6,
+    "alphaId": 7,
+    "betaId": 8,
+    "assignedId": 17,
+    "exclusiveId": 18,
+    "originalRowsPreserved": [
+      {
+        "table": "training_programs",
+        "count": 11,
+        "digest": "e6927b29703dfbbb8d4c8b7f05928484"
+      },
+      {
+        "table": "training_program_skills",
+        "count": 20,
+        "digest": "6eb7b5fba41a26146d3aa7bd5da85004"
+      },
+      {
+        "table": "training_program_enrollments",
+        "count": 19,
+        "digest": "82ffd13cfeafac0a7181e10824328db5"
+      },
+      {
+        "table": "training_assignment_notices",
+        "count": 19,
+        "digest": "f847f9ac75d32b4b68cf673e3af92915"
+      }
+    ]
+  },
+  {
+    "name": "Real management list/Details scope, counts, ordering, escaped search and indistinguishable cross-Trainer404",
+    "managerTotal": 27,
+    "responsibleTotal": 16,
+    "version": 0
+  },
+  {
+    "name": "Real self-only API and recipient notices expose no peers/management data; repeated reads preserve all training rows",
+    "ownCount": 3,
+    "noticeCount": 3,
+    "readonlyDigest": "033c203d4d5fd83bb71eeb087e5a50be"
+  },
+  {
+    "name": "Exact S3/S2 role matchers, anonymous/Admin denials, unchanged selectors and unfinished write denials"
+  },
+  {
+    "name": "Manager real scoped search/pagination and responsive table",
+    "screenshots": [
+      {
+        "width": 1440,
+        "client": 1440,
+        "scroll": 1440,
+        "screenshot": "uc03-s3-management-list-1440.png"
+      },
+      {
+        "width": 768,
+        "client": 768,
+        "scroll": 768,
+        "screenshot": "uc03-s3-management-list-768.png"
+      },
+      {
+        "width": 390,
+        "client": 390,
+        "scroll": 390,
+        "screenshot": "uc03-s3-management-list-390.png"
+      },
+      {
+        "width": 320,
+        "client": 320,
+        "scroll": 320,
+        "screenshot": "uc03-s3-management-list-320.png"
+      }
+    ]
+  },
+  {
+    "name": "Real empty-search state",
+    "screenshot": "uc03-s3-management-search-empty-320.png"
+  },
+  {
+    "name": "Preserved actual S2 form and real selectors with another responsible Trainer",
+    "screenshot": "uc03-s3-manager-create-1440.png"
+  },
+  {
+    "name": "Confirmed201 navigates to Details; a test-intercepted GET failure never replays POST",
+    "programId": 33,
+    "screenshot": "uc03-s3-created-details-get-error-1440.png"
+  },
+  {
+    "name": "Real Details retry and refresh/reauthentication re-fetch same persisted program without repeated success flash",
+    "programId": 33,
+    "screenshot": "uc03-s3-management-details-overview-1440.png"
+  },
+  {
+    "name": "Accessible Details tabs show actual provider groups and Skills",
+    "screenshot": "uc03-s3-management-details-competencies-1440.png"
+  },
+  {
+    "name": "Real management Details table scrolls inside its region at all four widths",
+    "screenshots": [
+      {
+        "width": 1440,
+        "client": 1440,
+        "scroll": 1440,
+        "table": {
+          "client": 1068,
+          "scroll": 1068
+        },
+        "screenshot": "uc03-s3-management-details-baristas-1440.png"
+      },
+      {
+        "width": 768,
+        "client": 768,
+        "scroll": 768,
+        "table": {
+          "client": 668,
+          "scroll": 668
+        },
+        "screenshot": "uc03-s3-management-details-baristas-768.png"
+      },
+      {
+        "width": 390,
+        "client": 390,
+        "scroll": 390,
+        "table": {
+          "client": 306,
+          "scroll": 600
+        },
+        "screenshot": "uc03-s3-management-details-baristas-390.png"
+      },
+      {
+        "width": 320,
+        "client": 320,
+        "scroll": 320,
+        "table": {
+          "client": 236,
+          "scroll": 600
+        },
+        "screenshot": "uc03-s3-management-details-baristas-320.png"
+      }
+    ],
+    "keyboardHorizontalScroll": true
+  },
+  {
+    "name": "Responsible Trainer sees Manager-created assigned program",
+    "screenshot": "uc03-s3-responsible-trainer-list-1440.png"
+  },
+  {
+    "name": "Other Trainer direct manipulated URL returns safe404 UI",
+    "screenshot": "uc03-s3-cross-trainer-404-1440.png"
+  },
+  {
+    "name": "Legacy Barista list redirects safely and notice failure preserves real assigned programs",
+    "screenshot": "uc03-s3-barista-independent-notice-error-1440.png"
+  },
+  {
+    "name": "Barista sees the committed assignment notice and own programs without peer data",
+    "screenshot": "uc03-s3-barista-programs-notices-390.png"
+  },
+  {
+    "name": "Active notice opens actual self-only Details, not management or evidence UI",
+    "programId": 33,
+    "screenshot": "uc03-s3-barista-details-390.png"
+  },
+  {
+    "name": "Legacy Barista direct Details preserves ID and denies peer-exclusive program",
+    "screenshot": "uc03-s3-barista-peer-404-1440.png"
+  },
+  {
+    "name": "Reserved Edit and legacy task URLs are honest deferred screens with no fixture tasks",
+    "screenshot": "uc03-s3-deferred-tasks-320.png"
+  },
+  {
+    "name": "Repeated final API reads produce no training writes/version/protection changes; browser has no page errors",
+    "readDigest": "2e97ba8ac2671e8dfeb88ca17ae90b4c"
+  },
+  {
+    "name": "All original S2 and owner rows remain byte-equivalent after S3 verification",
+    "preserved": [
+      {
+        "table": "training_programs",
+        "count": 11,
+        "digest": "e6927b29703dfbbb8d4c8b7f05928484"
+      },
+      {
+        "table": "training_program_skills",
+        "count": 20,
+        "digest": "6eb7b5fba41a26146d3aa7bd5da85004"
+      },
+      {
+        "table": "training_program_enrollments",
+        "count": 19,
+        "digest": "82ffd13cfeafac0a7181e10824328db5"
+      },
+      {
+        "table": "training_assignment_notices",
+        "count": 19,
+        "digest": "f847f9ac75d32b4b68cf673e3af92915"
+      }
+    ],
+    "counts": "28,54,40,40"
+  }
+]

@@ -15,13 +15,14 @@ export function pageRoles(feature, page) {
   if (feature.id === 'competency') return ['TRAINER', 'MANAGER']
   if (feature.id === 'analytics') return page.key === 'analytics-overview' ? ['BARISTA'] : ['TRAINER', 'MANAGER']
   if (feature.id === 'certification') return ['TRAINER', 'MANAGER']
+  if (feature.id === 'training' && ['training-assigned-programs', 'training-assigned-detail'].includes(page.key)) return ['BARISTA']
   if (feature.id === 'training') return ['training-program-new', 'training-program-edit', 'training-assignments'].includes(page.key) ? ['TRAINER', 'MANAGER'] : ['BARISTA', 'TRAINER', 'MANAGER']
   if (feature.id === 'recommendation') return ['BARISTA', 'TRAINER']
   return []
 }
 
 const navigationByRole = {
-  BARISTA: [['training', 'training-programs'], ['practice', 'assigned-tasks'], ['analytics', 'analytics-overview'], ['recommendation', 'recommendations']],
+  BARISTA: [['training', 'training-assigned-programs'], ['practice', 'assigned-tasks'], ['analytics', 'analytics-overview'], ['recommendation', 'recommendations']],
   TRAINER: [['competency', 'competency-groups'], ['training', 'training-programs'], ['assessment', 'pending-assessments'], ['analytics', 'analytics-people'], ['recommendation', 'recommendations'], ['certification', 'certifications']],
   MANAGER: [['competency', 'competency-groups'], ['training', 'training-programs'], ['analytics', 'analytics-people'], ['certification', 'certifications']],
   ADMIN: [['users', 'users-list']],
