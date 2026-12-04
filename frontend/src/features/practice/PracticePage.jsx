@@ -37,11 +37,11 @@ export default function PracticePage() {
   const [busy, setBusy] = useState(false);
   const [draftsState, setDraftsState] = useState({ key: null, data: [], error: "" });
   const [historyState, setHistoryState] = useState({ key: null, data: [], error: "" });
-  const draftsKey = tab === "drafts" ? `d-${refreshKey}` : null;
-  const historyKey = tab === "history" ? `h-${refreshKey}` : null;
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [viewTarget, setViewTarget] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const draftsKey = tab === "drafts" ? `d-${refreshKey}` : null;
+  const historyKey = tab === "history" ? `h-${refreshKey}` : null;
 
   useEffect(() => {
     let cancelled = false;
