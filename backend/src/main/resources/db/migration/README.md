@@ -1,5 +1,14 @@
 # Database migrations
 
+## V13 competency workspace - owner allocation 2026-12-05
+
+Owner explicitly reserves V13 and authorizes limited read-only usage readers in
+Training/Practice/Assessment. Bich owns migration; Cuong review pending. V1-V12 stay
+immutable. V13 adds Group/Skill Active/Archived and nullable unknown legacy dates,
+and Criterion optional JSONB guides. Existing descriptions/order/IDs/FKs are reused.
+[Plan](../../../../../../.agent/plans/uc02-enhancement-plan.md),
+[design](../../../../../../docs/design/uc02-competency-workspace.md).
+
 ## V12 account security — owner allocation 2026-12-04
 
 Owner explicitly allocated V12 and approved shared contracts in the current chat.

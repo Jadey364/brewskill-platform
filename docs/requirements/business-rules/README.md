@@ -1,5 +1,10 @@
 # Business rules and constraints
 
+Current owner-approved [UC02 competency integrity extension](uc02-competency-workspace.md)
+records lifecycle/rubric/copy rules and locked scoring decisions. Earlier weighted-
+configuration/pending-threshold prose below is historical where it conflicts with
+the explicit2026-12-05 owner decisions. No downstream calculation is changed here.
+
 Current [UC01 account-security policies](uc01-account-security.md) extend identity,
 sessions and optional recovery only; they do not modify the business rules below.
 

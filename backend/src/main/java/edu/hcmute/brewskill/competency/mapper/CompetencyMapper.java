@@ -8,7 +8,14 @@ import org.springframework.stereotype.Component;
 public class CompetencyMapper {
     public GroupView group(CompetencyGroup group, long count) {
         return new GroupView(
-                group.getId(), group.getName(), group.getDescription(), group.getVersion(), count);
+                group.getId(),
+                group.getName(),
+                group.getDescription(),
+                group.getVersion(),
+                count,
+                group.getStatus(),
+                group.getCreatedAt(),
+                group.getUpdatedAt());
     }
 
     public SkillView skill(Skill skill) {
@@ -20,7 +27,18 @@ public class CompetencyMapper {
                 skill.getVersion(),
                 skill.isAssessmentProtected(),
                 skill.getCriteria().stream()
-                        .map(c -> new CriterionView(c.getId(), c.getName(), c.getDescription()))
-                        .toList());
+                        .map(
+                                c ->
+                                        new CriterionView(
+                                                c.getId(),
+                                                c.getName(),
+                                                c.getDescription(),
+                                                c.getScoringGuide(),
+                                                c.getPosition()))
+                        .toList(),
+                skill.getStatus(),
+                skill.isEffectivelyActive(),
+                skill.getCreatedAt(),
+                skill.getUpdatedAt());
     }
 }

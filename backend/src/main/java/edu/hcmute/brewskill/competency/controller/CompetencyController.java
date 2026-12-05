@@ -16,6 +16,43 @@ public class CompetencyController {
         this.competency = competency;
     }
 
+    @GetMapping("/workspace")
+    public ApiResponse<CompetencyWorkspace> workspace() {
+        return ApiResponse.success(competency.workspace());
+    }
+
+    @DeleteMapping("/groups/{id}")
+    public ApiResponse<Void> deleteGroup(@PathVariable long id, @RequestParam long version) {
+        competency.deleteGroup(id, version);
+        return ApiResponse.success(null);
+    }
+
+    @PutMapping("/groups/{id}/status")
+    public ApiResponse<GroupView> groupStatus(
+            @PathVariable long id, @RequestBody LifecycleInput input) {
+        return ApiResponse.success(competency.changeGroupStatus(id, input));
+    }
+
+    @PutMapping("/skills/{id}/status")
+    public ApiResponse<SkillView> skillStatus(
+            @PathVariable long id, @RequestBody LifecycleInput input) {
+        return ApiResponse.success(competency.changeSkillStatus(id, input));
+    }
+
+    @PostMapping("/groups/{id}/duplicate")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<GroupView> duplicateGroup(
+            @PathVariable long id, @RequestBody DefinitionAction input) {
+        return ApiResponse.success(competency.duplicateGroup(id, input));
+    }
+
+    @PostMapping("/skills/{id}/duplicate")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<SkillView> duplicateSkill(
+            @PathVariable long id, @RequestBody DefinitionAction input) {
+        return ApiResponse.success(competency.duplicateSkill(id, input));
+    }
+
     @GetMapping("/groups")
     public ApiResponse<List<GroupView>> groups() {
         return ApiResponse.success(competency.listGroups());

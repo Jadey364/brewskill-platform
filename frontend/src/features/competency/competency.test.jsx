@@ -11,6 +11,7 @@ beforeEach(() => {
   skills = [{ id: 10, groupId: 1, name: 'Dosing', scoringScale: 'ONE_TO_FIVE', version: 0, assessmentProtected: false, criteria: [{ id: 100, name: 'Dose Accuracy', description: 'Consistent dose' }] }]
   request = vi.fn(async (path, options = {}) => {
     const method = options.method ?? 'GET'
+    if (path === '/competency/workspace' && method === 'GET') return structuredClone({ groups, skills, usage: skills.map(s => ({ skillId: s.id, trainingPrograms: 0, activeTrainingPrograms: 0, assessments: 0, evidenceCount: 0, pendingEvidence: 0, archiveBlockers: [], deleteBlockers: [] })) })
     if (path === '/competency/groups' && method === 'GET') return structuredClone(groups)
     if (path.match(/^\/competency\/groups\/\d+\/skills$/) && method === 'GET') return structuredClone(skills.filter(s => s.groupId === Number(path.split('/')[3])))
     if (path === '/competency/groups' && method === 'POST') {
@@ -30,8 +31,13 @@ beforeEach(() => {
 function show(role = 'TRAINER') {
   return render(<MemoryRouter><AuthContext.Provider value={{ user: { activeRoles: [role] }, request }}><ModuleAccess roles={['TRAINER', 'MANAGER']}><CompetencyModelsPage /></ModuleAccess></AuthContext.Provider></MemoryRouter>)
 }
-const button = name => screen.getByRole('button', { name })
-async function ready() { await screen.findByRole('heading', { name: 'Dosing' }) }
+function button(name) {
+  if (!screen.queryByRole('button', { name })) {
+    for (const summary of screen.queryAllByText(/^(Group|Skill) Actions$/)) if (!summary.closest('details').open) fireEvent.click(summary)
+  }
+  return screen.getByRole('button', { name })
+}
+async function ready() { await screen.findByRole('heading', { name: 'Dosing' }, { timeout: 5000 }) }
 function fill(label, value) { fireEvent.change(screen.getByLabelText(label), { target: { value } }) }
 
 it.each(['TRAINER', 'MANAGER'])('allows %s to view persisted models and select groups in place', async role => {
@@ -123,18 +129,43 @@ it('shows load errors, supports retry and reloads persisted service data after r
   expect((await screen.findByRole('alert')).textContent).toContain('Service unavailable.')
   fireEvent.click(button('Retry loading models')); await ready()
   view.unmount(); show(); await ready()
-  expect(request.mock.calls.filter(([path, options]) => path === '/competency/groups' && options?.cache === 'no-store').length).toBe(3)
+  expect(request.mock.calls.filter(([path, options]) => path === '/competency/workspace' && options?.cache === 'no-store').length).toBe(3)
 })
-it('shows empty state and ignores stale responses when changing groups quickly', async () => {
+it('shows an empty group without refetching and ignores obsolete workspace responses', async () => {
   let resolveFirst
-  request.mockImplementationOnce(async () => structuredClone(groups)).mockImplementationOnce(() => new Promise(resolve => { resolveFirst = resolve }))
-  show()
-  await screen.findByRole('button', { name: 'Espresso Preparation 1 skill' })
+  request.mockImplementationOnce(() => new Promise(resolve => { resolveFirst = resolve }))
+  const view = show()
+  await waitFor(() => expect(request).toHaveBeenCalledTimes(1))
+  view.unmount(); show(); await ready()
   fireEvent.click(button('Milk & Latte Art 0 skills'))
   await screen.findByText('No skills yet')
-  await act(async () => resolveFirst(structuredClone(skills)))
+  await act(async () => resolveFirst({ groups: [], skills: [], usage: [] }))
   expect(screen.queryByRole('heading', { name: 'Dosing' })).toBeNull()
   const panel = screen.getByRole('region', { name: 'Skills in selected competency group' })
   expect(within(panel).getByRole('heading', { name: 'Milk & Latte Art' })).toBeTruthy()
+  expect(request.mock.calls.filter(([path]) => path === '/competency/workspace')).toHaveLength(2)
 })
 
+it('preserves the visible fallback selection when resetting filters without refetching', async () => {
+  show(); await ready()
+  fireEvent.click(button('Milk & Latte Art 0 skills'))
+  fill('Search Groups or Skills', '  DOSING  ')
+  expect(button('Espresso Preparation 1 skill').getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(button('Reset Filters'))
+  expect(button('Espresso Preparation 1 skill').getAttribute('aria-pressed')).toBe('true')
+  expect(button('Milk & Latte Art 0 skills').getAttribute('aria-pressed')).toBe('false')
+  expect(request.mock.calls.filter(([path]) => path === '/competency/workspace')).toHaveLength(1)
+})
+
+it('combines scale and search filters, provides no-results and keeps global totals', async () => {
+  show(); await ready()
+  const totals = screen.getByLabelText('Entire library totals').textContent
+  fill('Filter by Scoring Scale', 'ZERO_TO_HUNDRED')
+  expect(screen.getByText('No matching groups or skills')).toBeTruthy()
+  expect(screen.getByLabelText('Entire library totals').textContent).toBe(totals)
+  fireEvent.click(button('Reset Filters'))
+  fill('Search Groups or Skills', 'unmatched query')
+  expect(screen.getByText('No matching groups or skills')).toBeTruthy()
+  fireEvent.click(button('Reset Filters'))
+  expect(screen.getByRole('heading', { name: 'Dosing' })).toBeTruthy()
+})

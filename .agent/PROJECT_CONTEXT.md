@@ -1,5 +1,18 @@
 # BrewSkill project context
 
+## UC02 competency enhancement - 2026-12-05
+
+Owner approves E01-E11, reserves V13 and explicitly authorizes narrow batch read-only
+Training/Practice/Assessment dependency providers. Existing UC02 branch fast-forwarded
+to fetched main eb34ff7; clean entry, no new branch/worktree/publication. Scope,
+module-owned file list, scoring discrepancy and review gates are in the
+[plan](plans/uc02-enhancement-plan.md) and [design](../docs/design/uc02-competency-workspace.md).
+Original descriptions/order/protection reused. Existing scoring/consumer workflows
+are unchanged. Local verification passes261 backend,224 frontend (15s runner timeout)
+and114 actual gateway API/contract checks, plus actual Trainer responsive/browser-history
+checks. See [verification](reports/uc02-enhancement-verification.md). Implementation
+is IN_REVIEW; Cuong review/CI/authorized publication/merge remain. No whole UC DONE.
+
 ## UC01 owner acceptance and Remember Me refinement — 2026-12-05
 
 Owner reports40 PASS/1 NOT VERIFIED/0 FAIL across41 manual cases, including responsive,

@@ -1,5 +1,12 @@
 # Design boundary
 
+UC02 owner-approved2026-12-05 E01-E11 extends existing competency aggregate with
+effective parent/child lifecycle, batch safe usage, atomic definition duplication,
+optional Criterion JSONB guides and stable ordering. Owner reserves V13 and authorizes
+only read-only dependency readers in Training/Practice/Assessment. No consumer writer,
+scoring or identity redesign. See [extension design](../docs/design/uc02-competency-workspace.md)
+and [file plan](plans/uc02-enhancement-plan.md); Cuong review/academic alignment pending.
+
 2026-12-04 owner-approved UC01 enhancement extends the existing identity architecture:
 JWT adds session binding and authoritative family checks; hash-only rotation commits
 replay revocation before failure. One keyed, purpose/account/recipient/version-bound

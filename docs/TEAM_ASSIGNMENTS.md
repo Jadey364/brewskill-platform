@@ -1,5 +1,16 @@
 # BrewSkill — Official Team Assignments
 
+## UC02 enhancement allocation - 2026-12-05
+
+The owner explicitly reserves V13__competency_workspace.sql before SQL creation
+and authorizes batch read-only dependency facades in training, practice and
+assessment for UC02 E02/E03/E04. Exact file scope and compatibility/privacy limits:
+[enhancement plan](../.agent/plans/uc02-enhancement-plan.md). Bich owns UC02;
+Cuong retains practice/assessment ownership and required other-member review.
+Fresh fetched main eb34ff7 contains V1-V12; all available fetched remote refs have
+no V13+ migration. Authenticated open PRs remain unverified (gh unavailable).
+Owner authorization is not Cuong approval; applied V1-V12 remain immutable.
+
 ## UC01 migration allocation and shared authorization — 2026-12-04
 
 The owner approved the concrete UC01 account-enhancement shared-file/contracts plan

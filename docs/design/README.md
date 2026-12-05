@@ -1,5 +1,9 @@
 # Design sources and pending alignment
 
+Current owner-approved UC02 extension: [competency workspace design](uc02-competency-workspace.md).
+It records the actual implementation sequence, provider/read-only consumer contracts,
+V13 and current scoring discrepancies without rewriting original academic sources.
+
 The [report PDF](../requirements/sources/POSE%20Report_Group%2006.pdf) was read in
 full and its embedded page-18 Class Diagram visually inspected. No final physical
 schema or sequence messages have been inferred from unavailable sources.
