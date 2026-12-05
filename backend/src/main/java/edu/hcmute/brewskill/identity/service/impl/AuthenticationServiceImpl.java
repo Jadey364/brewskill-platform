@@ -39,7 +39,10 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         String hash =
                 user == null || user.getPasswordHash() == null ? dummyHash : user.getPasswordHash();
         boolean matches = passwords.matches(request.password(), hash);
-        if (user == null || user.getPasswordHash() == null || !matches) {
+        if (user == null
+                || user.getPasswordHash() == null
+                || !matches
+                || (request.identifier().contains("@") && !user.canSignInWithEmail())) {
             throw new AuthenticationFailure(
                     401,
                     "INVALID_CREDENTIALS",
@@ -51,6 +54,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
                     "ACCOUNT_UNAVAILABLE",
                     "Your account is locked or inactive. Please contact the administrator.");
         }
-        return completion.complete(user.getId(), user.getAuthorizationVersion());
+        return completion.complete(
+                user.getId(), user.getAuthorizationVersion(), request.rememberMe());
     }
 }

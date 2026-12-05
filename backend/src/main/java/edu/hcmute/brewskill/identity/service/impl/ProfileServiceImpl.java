@@ -60,7 +60,13 @@ public class ProfileServiceImpl implements ProfileService {
                                 && users.findIdByEmail(input.email())
                                         .filter(id -> !id.equals(user.getId()))
                                         .isPresent()) throw duplicate();
-                        user.updateProfile(input.fullName(), input.email());
+                        if (input.email() != null
+                                && !Objects.equals(input.email(), user.getEmail()))
+                            throw new AuthenticationFailure(
+                                    409,
+                                    "EMAIL_VERIFICATION_REQUIRED",
+                                    "Verify your email in Account Security before changing it.");
+                        user.updateProfile(input.fullName(), user.getEmail());
                         users.saveAndFlush(user);
                         return session(user);
                     });

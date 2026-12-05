@@ -44,6 +44,26 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       AVATAR_STORAGE_DIRECTORY: /var/lib/brewskill/avatars
       REGISTRATION_LIMIT_PER_MINUTE: ${REGISTRATION_LIMIT_PER_MINUTE:-30}
+      AUTH_SESSION_TTL: ${AUTH_SESSION_TTL:-24h}
+      AUTH_REMEMBERED_TTL: ${AUTH_REMEMBERED_TTL:-30d}
+      AUTH_OTP_TTL: ${AUTH_OTP_TTL:-5m}
+      AUTH_OTP_COOLDOWN: ${AUTH_OTP_COOLDOWN:-60s}
+      AUTH_RESET_TTL: ${AUTH_RESET_TTL:-5m}
+      AUTH_OTP_ATTEMPTS: ${AUTH_OTP_ATTEMPTS:-5}
+      AUTH_LOGIN_PEER_LIMIT: ${AUTH_LOGIN_PEER_LIMIT:-60}
+      AUTH_LOGIN_IDENTIFIER_LIMIT: ${AUTH_LOGIN_IDENTIFIER_LIMIT:-15}
+      AUTH_EMAIL_PEER_LIMIT: ${AUTH_EMAIL_PEER_LIMIT:-20}
+      AUTH_EMAIL_RECIPIENT_LIMIT: ${AUTH_EMAIL_RECIPIENT_LIMIT:-5}
+      AUTH_VERIFY_PEER_LIMIT: ${AUTH_VERIFY_PEER_LIMIT:-30}
+      AUTH_EMAIL_ENABLED: ${AUTH_EMAIL_ENABLED:-false}
+      AUTH_OTP_KEY: ${AUTH_OTP_KEY:-}
+      AUTH_MAIL_FROM: ${AUTH_MAIL_FROM:-}
+      AUTH_SMTP_HOST: ${AUTH_SMTP_HOST:-}
+      AUTH_SMTP_PORT: ${AUTH_SMTP_PORT:-587}
+      AUTH_SMTP_USERNAME: ${AUTH_SMTP_USERNAME:-}
+      AUTH_SMTP_PASSWORD: ${AUTH_SMTP_PASSWORD:-}
+      AUTH_SMTP_AUTH: ${AUTH_SMTP_AUTH:-true}
+      AUTH_SMTP_STARTTLS: ${AUTH_SMTP_STARTTLS:-true}
     volumes:
       - ./private-assets/auth:/run/secrets/brewskill:ro
       - brewskill_avatar_data:/var/lib/brewskill/avatars
@@ -59,6 +79,19 @@ services:
       timeout: 5s
       start_period: 60s
       retries: 12
+  # Explicit local-only opt-in. SMTP is reachable only inside this Docker network.
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    profiles: [dev-mail]
+    ports:
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_MAX_MESSAGES: 500
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
   frontend:
     build:
       context: ./frontend

@@ -1,5 +1,12 @@
 # UC-01 Google OpenID Connect
 
+2026-12-04 extension: normal Google login/registration remains the same subject-based
+Spring mechanism; remember preference is retained through handoff/onboarding.
+Optional email management adds fresh same-subject Google reauthentication with
+max_age/auth_time and a restricted HttpOnly proof, without linking/unlinking or
+creating local passwords. See [current account-security contract](uc01-account-security.md).
+Live provider consent/reauthentication is separate from signed-provider test evidence.
+
 Use Boot-managed Spring OAuth2 Client, not a custom OAuth protocol. Google flow
 shares the same AuthenticationCompletion/OnboardingService and persisted role rules
 as password Sign In. Production provider endpoints are fixed Google HTTPS endpoints.

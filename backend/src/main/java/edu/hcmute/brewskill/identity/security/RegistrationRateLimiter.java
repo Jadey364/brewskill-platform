@@ -15,16 +15,38 @@ public class RegistrationRateLimiter {
     private final JdbcTemplate jdbc;
     private final RegistrationProperties properties;
     private final Clock clock;
+    private final edu.hcmute.brewskill.identity.config.AccountSecurityProperties security;
 
     public RegistrationRateLimiter(
-            JdbcTemplate jdbc, RegistrationProperties properties, Clock clock) {
+            JdbcTemplate jdbc,
+            RegistrationProperties properties,
+            Clock clock,
+            edu.hcmute.brewskill.identity.config.AccountSecurityProperties security) {
         this.jdbc = jdbc;
         this.properties = properties;
         this.clock = clock;
+        this.security = security;
     }
 
     public void registration(String peer) {
         consume("register:" + peer, properties.registerLimitPerMinute(), Duration.ofMinutes(1));
+    }
+
+    public void login(String peer, String identifier) {
+        consume("login-peer:" + peer, security.loginPeerLimit(), Duration.ofMinutes(1));
+        consume(
+                "login-identifier:" + identifier.strip().toLowerCase(java.util.Locale.ROOT),
+                security.loginIdentifierLimit(),
+                Duration.ofMinutes(5));
+    }
+
+    public void email(String peer, String email) {
+        consume("email-peer:" + peer, security.emailPeerLimit(), Duration.ofMinutes(1));
+        consume("email-recipient:" + email, security.emailRecipientLimit(), Duration.ofHours(1));
+    }
+
+    public void verification(String peer) {
+        consume("verify-peer:" + peer, security.verifyPeerLimit(), Duration.ofMinutes(1));
     }
 
     private void consume(String scope, int limit, Duration window) {

@@ -36,19 +36,36 @@ public class GoogleLoginHandlers
             if (!(authentication.getPrincipal() instanceof OidcUser identity))
                 throw new AuthenticationFailure(
                         401, "GOOGLE_IDENTITY_INVALID", "Google identity is required.");
-            String raw = identities.handoff(identity);
+            boolean reauth =
+                    request.getSession(false) != null
+                            && Boolean.TRUE.equals(
+                                    request.getSession(false)
+                                            .getAttribute("BREWSKILL_REAUTH_REQUEST"));
+            boolean remember =
+                    request.getSession(false) != null
+                            && Boolean.TRUE.equals(
+                                    request.getSession(false)
+                                            .getAttribute("BREWSKILL_REMEMBER_REQUEST"));
+            String raw =
+                    reauth
+                            ? identities.reauthenticate(identity)
+                            : identities.handoff(identity, remember);
             clear(request);
             response.addHeader(
                     HttpHeaders.SET_COOKIE,
-                    ResponseCookie.from("BREWSKILL_HANDOFF", raw)
-                            .path("/api/auth/google")
+                    ResponseCookie.from(reauth ? "BREWSKILL_REAUTH" : "BREWSKILL_HANDOFF", raw)
+                            .path(reauth ? "/api/auth/me/email" : "/api/auth/google")
                             .httpOnly(true)
                             .secure(auth.cookieSecure())
                             .sameSite("Lax")
-                            .maxAge(60)
+                            .maxAge(reauth ? 300 : 60)
                             .build()
                             .toString());
-            response.sendRedirect(properties.origin() + "/auth/google/complete");
+            response.sendRedirect(
+                    properties.origin()
+                            + (reauth
+                                    ? "/profile?identityConfirmed=true"
+                                    : "/auth/google/complete"));
         } catch (AuthenticationFailure failure) {
             fail(
                     request,

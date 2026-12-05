@@ -20,9 +20,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class IdentityJwtAuthenticationConverter
         implements Converter<Jwt, AbstractAuthenticationToken> {
     private final UserRepository users;
+    private final RefreshSessions sessions;
 
-    public IdentityJwtAuthenticationConverter(UserRepository users) {
+    public IdentityJwtAuthenticationConverter(UserRepository users, RefreshSessions sessions) {
         this.users = users;
+        this.sessions = sessions;
     }
 
     @Override
@@ -31,6 +33,8 @@ public class IdentityJwtAuthenticationConverter
         try {
             User user = users.findById(Long.parseLong(jwt.getSubject())).orElseThrow(this::invalid);
             Number version = jwt.getClaim("ver");
+            java.util.UUID session = java.util.UUID.fromString(jwt.getClaimAsString("sid"));
+            sessions.requireValid(session, user);
             Set<Role> active =
                     jwt.getClaimAsStringList("roles").stream()
                             .map(Role::valueOf)
@@ -43,13 +47,16 @@ public class IdentityJwtAuthenticationConverter
             RolePolicy.requireActive(user.getRoles(), active);
             RolePolicy.requireActive(user.getRoles(), user.getDefaultActiveRoles());
             CurrentIdentity identity =
-                    edu.hcmute.brewskill.identity.mapper.IdentityMapper.current(user, active);
+                    edu.hcmute.brewskill.identity.mapper.IdentityMapper.current(user, active)
+                            .withSession(session);
             Set<GrantedAuthority> authorities =
                     active.stream()
                             .map(role -> new SimpleGrantedAuthority("ROLE_" + role.name()))
                             .collect(Collectors.toSet());
             return new UsernamePasswordAuthenticationToken(identity, null, authorities);
-        } catch (IllegalArgumentException | NullPointerException exception) {
+        } catch (IllegalArgumentException
+                | NullPointerException
+                | edu.hcmute.brewskill.identity.service.AuthenticationFailure exception) {
             throw invalid();
         }
     }

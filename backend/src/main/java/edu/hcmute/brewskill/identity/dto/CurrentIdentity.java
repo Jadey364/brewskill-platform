@@ -17,7 +17,9 @@ public record CurrentIdentity(
         java.time.Instant createdAt,
         Set<String> signInMethods,
         String avatarUrl,
-        @com.fasterxml.jackson.annotation.JsonIgnore long authenticatedVersion) {
+        @com.fasterxml.jackson.annotation.JsonIgnore long authenticatedVersion,
+        java.time.Instant emailVerifiedAt,
+        @com.fasterxml.jackson.annotation.JsonIgnore java.util.UUID sessionId) {
     public CurrentIdentity(
             Long id,
             String username,
@@ -38,7 +40,28 @@ public record CurrentIdentity(
                 null,
                 Set.of(),
                 null,
-                0);
+                0,
+                null,
+                null);
+    }
+
+    public CurrentIdentity withSession(java.util.UUID session) {
+        return new CurrentIdentity(
+                userId,
+                username,
+                fullName,
+                assignedRoles,
+                activeRoles,
+                status,
+                defaultActiveRoles,
+                onboardingStatus,
+                email,
+                createdAt,
+                signInMethods,
+                avatarUrl,
+                authenticatedVersion,
+                emailVerifiedAt,
+                session);
     }
 
     public CurrentIdentity {

@@ -13,9 +13,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/auth/me")
 public class ProfileController {
     private final ProfileService profiles;
+    private final edu.hcmute.brewskill.identity.config.AuthenticationProperties auth;
 
-    public ProfileController(ProfileService profiles) {
+    public ProfileController(
+            ProfileService profiles,
+            edu.hcmute.brewskill.identity.config.AuthenticationProperties auth) {
         this.profiles = profiles;
+        this.auth = auth;
     }
 
     @PatchMapping
@@ -24,8 +28,13 @@ public class ProfileController {
     }
 
     @PostMapping("/password")
-    public ApiResponse<Notice> password(@Valid @RequestBody PasswordChange input) {
+    public ApiResponse<Notice> password(
+            @Valid @RequestBody PasswordChange input,
+            jakarta.servlet.http.HttpServletResponse response) {
         profiles.changePassword(input);
+        response.addHeader(
+                HttpHeaders.SET_COOKIE,
+                SessionCookies.cookie(auth.cookieSecure(), "").maxAge(0).build().toString());
         return ApiResponse.success(new Notice("Password changed. Please sign in again."));
     }
 

@@ -25,6 +25,8 @@ public final class IdentityMapper {
                 u.getCreatedAt(),
                 methods,
                 u.getAvatarKey() == null ? u.getGooglePictureUrl() : "/api/auth/me/avatar",
-                u.getAuthorizationVersion());
+                u.getAuthorizationVersion(),
+                u.getEmailVerifiedAt(),
+                null);
     }
 }

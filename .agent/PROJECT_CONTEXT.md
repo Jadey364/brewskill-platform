@@ -1,5 +1,35 @@
 # BrewSkill project context
 
+## UC01 owner acceptance and Remember Me refinement — 2026-12-05
+
+Owner reports40 PASS/1 NOT VERIFIED/0 FAIL across41 manual cases, including responsive,
+keyboard, avatar, recovery UI and real Google/Google reauthentication. This is owner-
+reported evidence, not independent Codex execution; it supersedes the corresponding
+old browser-pending status. Complete browser restart remains unverified. The owner
+authorizes only a frontend remembered successful username/email preference controlled
+by the existing Remember Me checkbox; no credentials in localStorage. See the
+[scoped plan](plans/uc01-remembered-login-plan.md) and
+[current evidence](reports/uc01-account-enhancement-verification.md). No backend/V12/
+Mailpit/other-UC changes. External SMTP, Cuong review, hosted CI and DoD remain open.
+
+## UC01 account-security enhancement — 2026-12-04
+
+Current owner attachment and explicit shared-scope/V12/Mailpit replies supersede
+older session deferrals and pre-coding gates for this task. Existing branch
+feature/uc01-authentication is fast-forwarded to latest main921c55f; no new
+branch/worktree/publication. [Plan](plans/uc01-account-enhancement-plan.md),
+[contract](../docs/api/uc01-account-security.md), [evidence](reports/uc01-account-enhancement-verification.md).
+Session-bound JWT/rotating HttpOnly refresh, Remember Me/internal revocation/server
+logout, optional verified email and restricted OTP recovery are implemented while
+preserving Single Role/Google/Manager/Profile. Full248 backend and195 frontend tests
+pass; final refinements/runtime checks are recorded separately. V12 preserves old
+email access without inventing recovery verification. Local Mailpit is owner-approved
+only inside existing brewskill, inbox loopback8025/internal SMTP; canonical stays8080.
+No other-member business module/test is changed and full UC DONE is not claimed.
+Cuong review/hosted CI/merge/external SMTP/live Google remain separate acceptance gates.
+
+## Earlier project context (historical checkpoints)
+
 Current UC-02 implementation: the owner request dated 2026-11-26 authorizes the
 vertical slice on feature/uc02-competency-models, starting from fetched main408ba08.
 Competency models now have real protected CRUD, PostgreSQL V8, ordered criteria and
