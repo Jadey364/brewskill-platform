@@ -82,10 +82,10 @@ it('shows the barista practice evidence submission form', async () => {
   expect(screen.getByRole('button', { name: 'Submit Evidence' })).toBeTruthy()
 })
 
-it('shows unconfigured Google, defers Remember Me and preserves not-found behavior', () => {
+it('shows unconfigured Google, offers Remember Me and preserves not-found behavior', () => {
   const { unmount } = renderRoute('/login')
   expect(screen.getByRole('button', { name: 'Continue with Google' }).disabled).toBe(true)
-  expect(screen.queryByRole('checkbox', { name: /remember/i })).toBeNull()
+  expect(screen.getByRole('checkbox', { name: /remember/i }).checked).toBe(false)
   unmount()
 
   renderRoute('/ui')

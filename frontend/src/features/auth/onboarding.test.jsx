@@ -44,7 +44,7 @@ it('saves one role and shows a passive username role label without switching lin
 it('rejects an invalid server identity containing multiple roles before opening a workspace', async () => {
  authService.signIn.mockResolvedValue(access);authService.currentUser.mockResolvedValue(identity(['BARISTA', 'TRAINER']))
  renderRoute();fireEvent.change(screen.getByLabelText(/^Username or email/), { target: { value: 'example.user' } });fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: 'abcdefgh' } });fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
- expect((await screen.findByRole('alert')).textContent).toContain('invalid sign-in response');expect(screen.queryByRole('heading', { name: 'Barista dashboard' })).toBeNull()
+ expect((await screen.findByRole('alert')).textContent).toContain('Sign-in could not be completed. Please try again.');expect(screen.queryByRole('heading', { name: 'Barista dashboard' })).toBeNull()
 })
 it('shows pending Manager status without creating business authentication', async () => {
  authService.selectRoles.mockResolvedValue({ ...restricted, onboardingToken: 'B'.repeat(43), onboardingStatus: 'PENDING_APPROVAL', approval: { id: 1, status: 'PENDING' } })

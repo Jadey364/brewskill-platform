@@ -67,7 +67,7 @@ class TrainingMigrationTest {
                                         + schema
                                         + ".flyway_schema_history WHERE version IS NOT NULL",
                                 Integer.class))
-                .isEqualTo(11);
+                .isEqualTo(12);
         if (previous > 0)
             assertThat(
                             jdbc.queryForObject(
@@ -98,7 +98,8 @@ class TrainingMigrationTest {
                 new PathMatchingResourcePatternResolver()
                         .getResources("classpath:db/migration/V*.sql")) {
             String name = Objects.requireNonNull(resource.getFilename());
-            if (!name.startsWith("V10__")) {
+            if (!name.startsWith("V10__")
+                    && Integer.parseInt(name.substring(1, name.indexOf("__"))) <= 11) {
                 try (var input = resource.getInputStream()) {
                     Files.copy(input, directory.resolve(name));
                 }

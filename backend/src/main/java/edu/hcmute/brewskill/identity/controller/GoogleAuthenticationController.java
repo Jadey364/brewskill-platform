@@ -14,14 +14,17 @@ public class GoogleAuthenticationController {
     private final GoogleProperties properties;
     private final AuthenticationProperties auth;
     private final AuthenticationCompletion completion;
+    private final SessionCookies cookies;
 
     public GoogleAuthenticationController(
             GoogleProperties properties,
             AuthenticationProperties auth,
-            AuthenticationCompletion completion) {
+            AuthenticationCompletion completion,
+            SessionCookies cookies) {
         this.properties = properties;
         this.auth = auth;
         this.completion = completion;
+        this.cookies = cookies;
     }
 
     @GetMapping("/config")
@@ -32,7 +35,8 @@ public class GoogleAuthenticationController {
     @PostMapping("/exchange")
     public ApiResponse<LoginResult> exchange(
             @CookieValue(name = "BREWSKILL_HANDOFF", required = false) String token,
-            HttpServletResponse response) {
+            HttpServletResponse response,
+            jakarta.servlet.http.HttpServletRequest request) {
         response.addHeader(
                 HttpHeaders.SET_COOKIE,
                 ResponseCookie.from("BREWSKILL_HANDOFF", "")
@@ -43,7 +47,8 @@ public class GoogleAuthenticationController {
                         .maxAge(0)
                         .build()
                         .toString());
-        return ApiResponse.success(completion.exchangeGoogle(token));
+        return ApiResponse.success(
+                cookies.write(completion.exchangeGoogle(token), request, response));
     }
 
     public record Availability(boolean enabled) {}

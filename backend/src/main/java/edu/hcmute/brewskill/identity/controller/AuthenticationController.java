@@ -13,11 +13,18 @@ import org.springframework.web.bind.annotation.*;
 public class AuthenticationController {
     private final AuthenticationService authentication;
     private final CurrentIdentityFacade identities;
+    private final edu.hcmute.brewskill.identity.security.RegistrationRateLimiter limits;
+    private final SessionCookies cookies;
 
     public AuthenticationController(
-            AuthenticationService authentication, CurrentIdentityFacade identities) {
+            AuthenticationService authentication,
+            CurrentIdentityFacade identities,
+            edu.hcmute.brewskill.identity.security.RegistrationRateLimiter limits,
+            SessionCookies cookies) {
         this.authentication = authentication;
         this.identities = identities;
+        this.limits = limits;
+        this.cookies = cookies;
     }
 
     @GetMapping("/csrf")
@@ -26,8 +33,12 @@ public class AuthenticationController {
     }
 
     @PostMapping("/login")
-    public ApiResponse<LoginResult> login(@Valid @RequestBody LoginRequest request) {
-        return ApiResponse.success(authentication.login(request));
+    public ApiResponse<LoginResult> login(
+            @Valid @RequestBody LoginRequest request,
+            jakarta.servlet.http.HttpServletRequest http,
+            jakarta.servlet.http.HttpServletResponse response) {
+        limits.login(http.getRemoteAddr(), request.identifier());
+        return ApiResponse.success(cookies.write(authentication.login(request), http, response));
     }
 
     @GetMapping("/me")

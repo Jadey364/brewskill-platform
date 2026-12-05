@@ -1,5 +1,8 @@
 # Business rules and constraints
 
+Current [UC01 account-security policies](uc01-account-security.md) extend identity,
+sessions and optional recovery only; they do not modify the business rules below.
+
 Source: report PDF page 6, section 1.2.2. These are requirements, not implemented behavior.
 
 | ID | Approved constraint | Planned boundary |

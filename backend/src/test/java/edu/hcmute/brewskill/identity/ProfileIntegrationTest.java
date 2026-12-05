@@ -136,7 +136,7 @@ class ProfileIntegrationTest {
     }
 
     @Test
-    void profileUpdatePersistsUnicodeAndOptionalEmailAndReturnsUsableReplacementIdentity()
+    void profileUpdatePersistsUnicodePreservesEmailAndReturnsUsableReplacementIdentity()
             throws Exception {
         String old = access;
         User other =
@@ -146,15 +146,16 @@ class ProfileIntegrationTest {
                 call(
                         "PATCH",
                         "/auth/me",
-                        Map.of("fullName", "Võ Nguyễn Ngọc Bích", "email", " NEW@example.test "),
+                        Map.of("fullName", "Võ Nguyễn Ngọc Bích", "email", user.getEmail()),
                         access));
         var current = call("GET", "/auth/me", null, access);
         assertThat(data(current).path("fullName").asText()).isEqualTo("Võ Nguyễn Ngọc Bích");
-        assertThat(data(current).path("email").asText()).isEqualTo("new@example.test");
+        assertThat(data(current).path("email").asText()).isEqualTo(user.getEmail());
         assertThat(call("GET", "/auth/me", null, old).getResponse().getStatus()).isEqualTo(401);
         assertThat(users.findById(other.getId()).orElseThrow().getFullName()).isEqualTo("Other");
         accept(call("PATCH", "/auth/me", Map.of("fullName", "Unicode 名字", "email", ""), access));
-        assertThat(users.findById(user.getId()).orElseThrow().getEmail()).isNull();
+        assertThat(users.findById(user.getId()).orElseThrow().getEmail())
+                .isEqualTo(user.getEmail());
     }
 
     @Test
@@ -448,12 +449,7 @@ class ProfileIntegrationTest {
         assertThat(login.onboardingToken()).isNull();
         assertThat(login.user().assignedRoles()).containsExactly(Role.ADMIN);
         access = login.accessToken();
-        accept(
-                call(
-                        "PATCH",
-                        "/auth/me",
-                        Map.of("fullName", "Edited Admin", "email", "edited.admin@example.test"),
-                        access));
+        accept(call("PATCH", "/auth/me", Map.of("fullName", "Edited Admin"), access));
         assertThat(
                         call(
                                         "POST",
@@ -471,7 +467,7 @@ class ProfileIntegrationTest {
                 .executeWithoutResult(state -> bootstrap.run(null));
         var again = authentication.login(new LoginRequest("admin123", "Changed-bootstrap-pass"));
         assertThat(again.user().fullName()).isEqualTo("Edited Admin");
-        assertThat(again.user().email()).isEqualTo("edited.admin@example.test");
+        assertThat(again.user().email()).isNull();
         assertThat(users.findByUsername("admin123")).isPresent();
     }
 

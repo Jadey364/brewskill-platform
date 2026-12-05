@@ -1,5 +1,15 @@
 # UC-01 identity/authentication
 
+Current 2026-12-04 account-security enhancement adds session-bound access JWTs,
+rotating hashed refresh families, own-only verified email and one HMAC-protected OTP
+mechanism for linking/change/recovery. Existing facade/BIGINT/single-role/Google/
+Manager contracts remain. The owner allocated forward V12 and approved minimal
+local Mailpit integration. No protected other-member business module is changed.
+See [current API](../../../../../../../../docs/api/uc01-account-security.md) and
+[verification](../../../../../../../../.agent/reports/uc01-account-enhancement-verification.md).
+
+## Earlier foundation notes (historical)
+
 Current owner workflow revision: public role-free registration, one-time restricted
 role onboarding, saved default roles, ADMIN-only Manager approval and Spring Google
 OIDC. No custom email verification runtime. Historical V1-V3 and prior evidence kept;

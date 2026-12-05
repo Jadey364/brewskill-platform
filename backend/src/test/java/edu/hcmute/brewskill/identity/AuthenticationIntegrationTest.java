@@ -45,6 +45,7 @@ class AuthenticationIntegrationTest {
 
     @BeforeEach
     void provisionSingleRoleAccount() {
+        jdbc.update("DELETE FROM auth_request_limits");
         users.deleteAll();
         if (passwordHash == null) passwordHash = passwords.encode(PASSWORD);
         user =
@@ -348,6 +349,12 @@ class AuthenticationIntegrationTest {
     }
 
     private String signedToken(Consumer<JwtClaimsSet.Builder> mutation) {
+        UUID session = UUID.randomUUID();
+        jdbc.update(
+                "INSERT INTO identity_refresh_sessions(id,user_id,authorization_version,remember_me,authentication_method,created_at,expires_at) VALUES (?,?,?,false,'PASSWORD',now(),now()+interval '1 day')",
+                session,
+                user.getId(),
+                user.getAuthorizationVersion());
         Instant now = Instant.now();
         JwtClaimsSet.Builder claims =
                 JwtClaimsSet.builder()
@@ -359,6 +366,7 @@ class AuthenticationIntegrationTest {
                         .expiresAt(now.plusSeconds(300))
                         .claim("token_use", "access")
                         .claim("ver", 0L)
+                        .claim("sid", session.toString())
                         .claim("roles", List.of("BARISTA"));
         mutation.accept(claims);
         return encoder.encode(

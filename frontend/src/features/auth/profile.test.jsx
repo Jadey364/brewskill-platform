@@ -14,7 +14,7 @@ beforeEach(() => {
  fetchMock = vi.fn(async (url, options) => {
   if (url === '/api/auth/me' && (!options.method || options.method === 'GET')) { if (failLoad) throw new Error('offline');return response(current) }
   if (url === '/api/auth/me' && options.method === 'PATCH') {
-   if (failSave) return response('The email address is already in use.', 409)
+   if (failSave) return response('Your profile could not be saved. Please try again.', 503)
    current = { ...current, ...JSON.parse(options.body) };return response({ ...result, accessToken: 'updated-token', user: current })
   }
   if (url === '/api/auth/me/password') return response({ message: 'Password changed. Please sign in again.' })
@@ -39,16 +39,16 @@ it.each(['BARISTA', 'TRAINER', 'MANAGER', 'ADMIN'])('opens one real shared Profi
 })
 it('rejects anonymous profile access', () => { renderRoute('/profile');expect(screen.getByRole('heading', { name: 'Sign in to BrewSkill' })).toBeTruthy() })
 it('updates only permitted fields and synchronizes the header without a reload', async () => {
- await openProfile();fireEvent.click(screen.getByRole('button', { name: 'Edit Profile' }));fireEvent.change(screen.getByLabelText(/^Full Name/), { target: { value: 'Võ Nguyễn Ngọc Bích' } });fireEvent.change(screen.getByLabelText(/^Email/), { target: { value: '' } });fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }))
- expect(await screen.findByText('Your profile has been updated.')).toBeTruthy();expect(screen.getByLabelText('Account menu').textContent).toContain('Võ Nguyễn Ngọc Bích');expect(screen.getByText('Not provided')).toBeTruthy()
- const request = fetchMock.mock.calls.find(([, options]) => options.method === 'PATCH');expect(JSON.parse(request[1].body)).toEqual({ fullName: 'Võ Nguyễn Ngọc Bích', email: null })
+ await openProfile();fireEvent.click(screen.getByRole('button', { name: 'Edit Profile' }));fireEvent.change(screen.getByLabelText(/^Full Name/), { target: { value: 'Võ Nguyễn Ngọc Bích' } });fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }))
+ expect(await screen.findByText('Your profile has been updated.')).toBeTruthy();expect(screen.getByLabelText('Account menu').textContent).toContain('Võ Nguyễn Ngọc Bích');expect(screen.getAllByText('profile@example.test').length).toBeGreaterThan(0)
+ const request = fetchMock.mock.calls.find(([, options]) => options.method === 'PATCH');expect(JSON.parse(request[1].body)).toEqual({ fullName: 'Võ Nguyễn Ngọc Bích' })
 })
 it('Cancel discards drafts without sending an update', async () => {
  await openProfile();fireEvent.click(screen.getByRole('button', { name: 'Edit Profile' }));fireEvent.change(screen.getByLabelText(/^Full Name/), { target: { value: 'Unsaved' } });fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));expect(fetchMock.mock.calls.some(([, options]) => options.method === 'PATCH')).toBe(false);fireEvent.click(screen.getByRole('button', { name: 'Edit Profile' }));expect(screen.getByLabelText(/^Full Name/).value).toBe('Original Name')
 })
-it('keeps unsaved input after duplicate email and validates required name', async () => {
+it('keeps unsaved input after a save failure and validates required name', async () => {
  await openProfile();fireEvent.click(screen.getByRole('button', { name: 'Edit Profile' }));fireEvent.change(screen.getByLabelText(/^Full Name/), { target: { value: '' } });fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));expect(screen.getByText('Enter your full name (up to 200 characters).')).toBeTruthy()
- fireEvent.change(screen.getByLabelText(/^Full Name/), { target: { value: 'Retained Draft' } });failSave = true;fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));expect(await screen.findByText('The email address is already in use.')).toBeTruthy();expect(screen.getByLabelText(/^Full Name/).value).toBe('Retained Draft');expect(screen.queryByText('Your profile has been updated.')).toBeNull()
+ fireEvent.change(screen.getByLabelText(/^Full Name/), { target: { value: 'Retained Draft' } });failSave = true;fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));expect(await screen.findByText('Your profile could not be saved. Please try again.')).toBeTruthy();expect(screen.getByLabelText(/^Full Name/).value).toBe('Retained Draft');expect(screen.queryByText('Your profile has been updated.')).toBeNull()
 })
 it('shows a recoverable profile-loading error and does not claim success', async () => {
  failLoad = true;await openProfile();expect((await screen.findByRole('alert')).textContent).toContain('not reachable');expect(screen.queryByText('Your profile has been updated.')).toBeNull()

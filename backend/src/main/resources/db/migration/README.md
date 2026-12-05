@@ -1,5 +1,24 @@
 # Database migrations
 
+## V12 account security — owner allocation 2026-12-04
+
+Owner explicitly allocated V12 and approved shared contracts in the current chat.
+Latest main921c55f contains V1-V11; canonical pre-upgrade history is V1-V10.
+V12 adds refresh families/hash history, uniform HMAC OTP challenges, hashed restricted
+reset grants and nullable verified-email provenance; legacy emails retain existing
+login access but are not automatically trusted for recovery. Contexts retain remember
+preference and restricted Google reauthentication proof. No V1-V11 SQL is changed.
+Fresh/retained upgrades and original-data/checksum evidence are in the
+[current verification](../../../../../../.agent/reports/uc01-account-enhancement-verification.md).
+After shared application, V12 is immutable; do not rename/repair/out-of-order/reset
+to resolve future collisions. Older candidate-only V12 statements below are historical.
+Canonical brewskill is now V12 with checksum -862319301; V11 checksum1160746351.
+Original156 rows/18 tables, old Flyway history and PostgreSQL container/mounts match
+the restore-verified pre-upgrade backup. V12 SHA256:
+CC5CEC06B827F51072CA1B1F871DDCB2A603BD67889CC2E8DA4D51D0102DC614.
+
+## Historical migration notes
+
 V1 was recovered byte-for-byte from the existing deployed backend JAR on 2026-11-24.
 Its Flyway checksum (-1798850963) matches the live database history. It creates users,
 user_roles and legacy auth_grants. Never edit it after recovery.

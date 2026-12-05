@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/auth/onboarding")
 public class OnboardingController {
     private final OnboardingService onboarding;
+    private final SessionCookies cookies;
 
-    public OnboardingController(OnboardingService onboarding) {
+    public OnboardingController(OnboardingService onboarding, SessionCookies cookies) {
         this.onboarding = onboarding;
+        this.cookies = cookies;
     }
 
     @GetMapping
@@ -24,7 +26,10 @@ public class OnboardingController {
     @PostMapping("/roles")
     public ApiResponse<LoginResult> select(
             @RequestHeader(value = "X-Onboarding-Token", required = false) String token,
-            @Valid @RequestBody RoleSelection selection) {
-        return ApiResponse.success(onboarding.select(token, selection));
+            @Valid @RequestBody RoleSelection selection,
+            jakarta.servlet.http.HttpServletRequest request,
+            jakarta.servlet.http.HttpServletResponse response) {
+        return ApiResponse.success(
+                cookies.write(onboarding.select(token, selection), request, response));
     }
 }

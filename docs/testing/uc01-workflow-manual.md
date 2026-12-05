@@ -1,5 +1,12 @@
 # UC-01 revised workflow - local manual verification
 
+The workflow below is historical. For the current approved enhancement use the
+[canonical8080/Mailpit acceptance checklist](../development/UC01_ACCOUNT_SECURITY.md#manual-acceptance)
+and [observed results](../../.agent/reports/uc01-account-enhancement-verification.md).
+Do not start the old isolated18080 stack for current acceptance.
+
+## Historical workflow
+
 Use the current isolated review build at http://127.0.0.1:18080. Old8080 stack is
 preserved and does not represent this build. Existing private ADMIN credentials are
 unchanged; do not publish them. Email is optional and stored NULL when omitted. No email inbox or Mailpit is needed.

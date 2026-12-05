@@ -10,9 +10,14 @@ async function csrfPost(path, body, headers = {}) {
 }
 
 export const authService = {
-  async signIn(identifier, password) {
-    return csrfPost('/auth/login', { identifier, password })
+  async signIn(identifier, password, rememberMe = false) {
+    return csrfPost('/auth/login', { identifier, password, ...(rememberMe ? { rememberMe } : {}) })
   },
+  refresh() { return csrfPost('/auth/refresh', {}) },
+  logout() { return csrfPost('/auth/logout', {}) },
+  recoveryRequest(email) { return csrfPost('/auth/recovery/request', { email }) },
+  recoveryVerify(challengeId, otp) { return csrfPost('/auth/recovery/verify', { challengeId, otp }) },
+  recoveryReset(authorization, password, confirmPassword) { return csrfPost('/auth/recovery/reset', { authorization, password, confirmPassword }) },
   register(input) { return csrfPost('/auth/register', input) },
   onboarding(token) { return apiRequest('/auth/onboarding', { headers: { 'X-Onboarding-Token': token }, cache: 'no-store' }) },
   selectRoles(token, roles) { return csrfPost('/auth/onboarding/roles', { roles }, { 'X-Onboarding-Token': token }) },

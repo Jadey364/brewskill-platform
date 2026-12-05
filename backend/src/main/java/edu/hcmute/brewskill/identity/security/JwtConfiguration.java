@@ -27,6 +27,7 @@ import org.springframework.security.oauth2.jwt.*;
     AuthenticationProperties.class,
     RegistrationProperties.class,
     GoogleProperties.class,
+    edu.hcmute.brewskill.identity.config.AccountSecurityProperties.class,
     edu.hcmute.brewskill.identity.config.AvatarProperties.class
 })
 public class JwtConfiguration {

@@ -53,6 +53,50 @@ public class GoogleOAuthConfiguration {
                 new DefaultOAuth2AuthorizationRequestResolver(clients, "/oauth2/authorization");
         resolver.setAuthorizationRequestCustomizer(
                 OAuth2AuthorizationRequestCustomizers.withPkce());
+        OAuth2AuthorizationRequestResolver requests =
+                new OAuth2AuthorizationRequestResolver() {
+                    private org.springframework.security.oauth2.core.endpoint
+                                    .OAuth2AuthorizationRequest
+                            prepare(
+                                    HttpServletRequest request,
+                                    org.springframework.security.oauth2.core.endpoint
+                                                    .OAuth2AuthorizationRequest
+                                            original) {
+                        if (original == null) return null;
+                        boolean reauth = "true".equals(request.getParameter("reauth"));
+                        request.getSession().setAttribute("BREWSKILL_REAUTH_REQUEST", reauth);
+                        request.getSession()
+                                .setAttribute(
+                                        "BREWSKILL_REMEMBER_REQUEST",
+                                        "true".equals(request.getParameter("remember")));
+                        if (!reauth) return original;
+                        return org.springframework.security.oauth2.core.endpoint
+                                .OAuth2AuthorizationRequest.from(original)
+                                .additionalParameters(
+                                        values -> {
+                                            values.put("max_age", 0);
+                                            values.put("prompt", "select_account");
+                                            values.put(
+                                                    "claims",
+                                                    "{\"id_token\":{\"auth_time\":{\"essential\":true}}}");
+                                        })
+                                .build();
+                    }
+
+                    @Override
+                    public org.springframework.security.oauth2.core.endpoint
+                                    .OAuth2AuthorizationRequest
+                            resolve(HttpServletRequest request) {
+                        return prepare(request, resolver.resolve(request));
+                    }
+
+                    @Override
+                    public org.springframework.security.oauth2.core.endpoint
+                                    .OAuth2AuthorizationRequest
+                            resolve(HttpServletRequest request, String registration) {
+                        return prepare(request, resolver.resolve(request, registration));
+                    }
+                };
         var authorizedClients = new HttpSessionOAuth2AuthorizedClientRepository();
         var oidcUsers =
                 new org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService();
@@ -98,7 +142,7 @@ public class GoogleOAuthConfiguration {
                                         .authorizationEndpoint(
                                                 endpoint ->
                                                         endpoint.authorizationRequestResolver(
-                                                                resolver))
+                                                                requests))
                                         .successHandler(handlers)
                                         .failureHandler(handlers))
                 .build();

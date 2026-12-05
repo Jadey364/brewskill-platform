@@ -12,6 +12,19 @@ server:
     include-message: never
     include-stacktrace: never
 spring:
+  mail:
+    host: ${AUTH_SMTP_HOST:}
+    port: ${AUTH_SMTP_PORT:587}
+    username: ${AUTH_SMTP_USERNAME:}
+    password: ${AUTH_SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${AUTH_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${AUTH_SMTP_STARTTLS:true}
+      mail.smtp.starttls.required: ${AUTH_SMTP_STARTTLS:true}
+      mail.smtp.ssl.checkserveridentity: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
   application:
     name: brewskill-platform
   jackson:
@@ -45,6 +58,21 @@ logging:
     edu.hcmute.brewskill: INFO
 
 brewskill:
+  account-security:
+    session-ttl: ${AUTH_SESSION_TTL:24h}
+    remembered-ttl: ${AUTH_REMEMBERED_TTL:30d}
+    otp-ttl: ${AUTH_OTP_TTL:5m}
+    resend-cooldown: ${AUTH_OTP_COOLDOWN:60s}
+    reset-ttl: ${AUTH_RESET_TTL:5m}
+    otp-attempts: ${AUTH_OTP_ATTEMPTS:5}
+    login-peer-limit: ${AUTH_LOGIN_PEER_LIMIT:60}
+    login-identifier-limit: ${AUTH_LOGIN_IDENTIFIER_LIMIT:15}
+    email-peer-limit: ${AUTH_EMAIL_PEER_LIMIT:20}
+    email-recipient-limit: ${AUTH_EMAIL_RECIPIENT_LIMIT:5}
+    verify-peer-limit: ${AUTH_VERIFY_PEER_LIMIT:30}
+    email-enabled: ${AUTH_EMAIL_ENABLED:false}
+    otp-key: ${AUTH_OTP_KEY:}
+    mail-from: ${AUTH_MAIL_FROM:}
   avatar:
     directory: ${AVATAR_STORAGE_DIRECTORY:../private-assets/avatars}
   google:

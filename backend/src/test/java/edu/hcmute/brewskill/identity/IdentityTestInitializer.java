@@ -49,6 +49,13 @@ public class IdentityTestInitializer
                                 + KEY_DIRECTORY.resolve("private.pem").toUri(),
                         "brewskill.auth.public-key=" + KEY_DIRECTORY.resolve("public.pem").toUri(),
                         "brewskill.auth.cookie-secure=false")
+                .and("brewskill.account-security.otp-key=" + testOtpKey())
                 .applyTo(context);
+    }
+
+    private static String testOtpKey() {
+        byte[] bytes = new byte[32];
+        new java.security.SecureRandom().nextBytes(bytes);
+        return Base64.getEncoder().encodeToString(bytes);
     }
 }

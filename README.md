@@ -43,6 +43,15 @@ distinguishes local/provider-simulated tests from unverified live Google.
 
 ## Run locally
 
+UC01 account-security enhancement now adds rotating refresh/Remember Me/backend
+logout and optional OTP-verified email/recovery to the existing identity foundation.
+See the [current contract](docs/api/uc01-account-security.md),
+[verification](.agent/reports/uc01-account-enhancement-verification.md) and
+[Mailpit/Gmail SMTP setup](docs/development/UC01_ACCOUNT_SECURITY.md). This supersedes
+the older access-only deferrals above; whole-UC review/CI/merge remains separate.
+The approved local inbox is localhost:8025 under explicit Compose profile dev-mail;
+the application stays localhost:8080 and SMTP has no published host port.
+
 For Docker, use Docker Desktop with Linux containers, Docker Compose v2.20+ and
 PowerShell 7.2+ for key provisioning. From the repository root:
 

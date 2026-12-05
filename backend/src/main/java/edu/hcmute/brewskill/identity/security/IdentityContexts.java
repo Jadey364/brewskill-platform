@@ -19,19 +19,35 @@ public class IdentityContexts {
 
     /** Caller holds the user row lock in its transaction. */
     public String issue(User user, String purpose, Duration ttl) {
+        return issue(user, purpose, ttl, false);
+    }
+
+    public String issue(User user, String purpose, Duration ttl, boolean remember) {
         jdbc.update(
                 "DELETE FROM identity_contexts WHERE user_id=? AND purpose=?",
                 user.getId(),
                 purpose);
         String raw = OpaqueTokens.generate();
         jdbc.update(
-                "INSERT INTO identity_contexts(token_hash,user_id,authorization_version,purpose,expires_at) VALUES (?,?,?,?,?)",
+                "INSERT INTO identity_contexts(token_hash,user_id,authorization_version,purpose,expires_at,remember_me) VALUES (?,?,?,?,?,?)",
                 OpaqueTokens.hash(raw),
                 user.getId(),
                 user.getAuthorizationVersion(),
                 purpose,
-                Timestamp.from(clock.instant().plus(ttl)));
+                Timestamp.from(clock.instant().plus(ttl)),
+                remember);
         return raw;
+    }
+
+    public boolean remember(String raw) {
+        if (raw == null || !raw.matches("[A-Za-z0-9_-]{43}")) throw invalid();
+        var found =
+                jdbc.queryForList(
+                        "SELECT remember_me FROM identity_contexts WHERE token_hash=?",
+                        Boolean.class,
+                        OpaqueTokens.hash(raw));
+        if (found.size() != 1) throw invalid();
+        return found.get(0);
     }
 
     public Long identify(String raw, String purpose) {

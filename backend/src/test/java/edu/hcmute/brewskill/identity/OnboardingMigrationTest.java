@@ -67,6 +67,7 @@ class OnboardingMigrationTest {
                             .dataSource(jdbc.getDataSource())
                             .schemas(schema)
                             .defaultSchema(schema)
+                            .target("7")
                             .load();
             upgrade.migrate();
             assertThat(upgrade.validateWithResult().validationSuccessful).isTrue();

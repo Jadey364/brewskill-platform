@@ -1,5 +1,14 @@
 # UC-01 shared My Profile and account self-service
 
+Current 2026-12-04 enhancement: [Account security contract](uc01-account-security.md).
+Email changes/removal now require the optional verified-email workflow and sensitive
+reauthentication. PATCH changes fullName; unchanged legacy email input is accepted,
+omitted/null input preserves email, and a different address requires verification.
+Current identity adds nullable emailVerifiedAt. Sessions now refresh and log out on
+the backend. The older extension details below remain historical design/evidence.
+
+## Earlier profile extension (historical)
+
 Owner-approved extension0552e11f, implemented inside identity. One /profile page
 serves BARISTA/TRAINER/MANAGER/ADMIN after ACTIVE/COMPLETED single-role authentication.
 Restricted onboarding/Manager-pending contexts retain their existing restrictions.
