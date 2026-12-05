@@ -22,6 +22,24 @@ public class AssessmentCriterion {
     @Column(nullable = false)
     private int position;
 
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
+    @Column(name = "scoring_guide", nullable = false, columnDefinition = "jsonb")
+    private java.util.List<edu.hcmute.brewskill.competency.dto.RubricBand> scoringGuide =
+            java.util.List.of();
+
+    public java.util.List<edu.hcmute.brewskill.competency.dto.RubricBand> getScoringGuide() {
+        return scoringGuide;
+    }
+
+    public void setScoringGuide(
+            java.util.List<edu.hcmute.brewskill.competency.dto.RubricBand> guide) {
+        scoringGuide = java.util.List.copyOf(guide);
+    }
+
+    public int getPosition() {
+        return position;
+    }
+
     protected AssessmentCriterion() {}
 
     public AssessmentCriterion(Skill skill) {

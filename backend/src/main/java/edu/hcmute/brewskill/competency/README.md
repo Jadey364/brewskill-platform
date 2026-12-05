@@ -1,5 +1,13 @@
 # Competency Boundary
 
+Current E01-E11 extension (2026-12-05): owner-reserved V13 adds lifecycle/date/guide
+metadata; competency service provides atomic duplication, safe Group deletion and
+private-data-free usage through authorized module-owned readers. Dictionary routes
+return effectively Active records; management workspace returns all states. See
+docs/design/uc02-competency-workspace.md and docs/api/uc02-competency-models.md.
+Original dated implementation notes follow; historical no-archive statements are
+superseded by this extension. Scoring implementations remain unchanged.
+
 Competency Group → Skill → Assessment Criteria.
 
 - **Requirement mapping:** UC-02

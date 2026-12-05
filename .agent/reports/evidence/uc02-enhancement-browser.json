@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-05",
+  "gateway": "http://localhost:8080",
+  "mechanism": "CUA in-app browser, actual UI and PostgreSQL-backed authenticated requests",
+  "actor": "Synthetic Trainer created through actual registration, login and role onboarding",
+  "observed": [
+    "Competency Models title, persisted library totals and two-column desktop layout",
+    "Trimmed uppercase Skill search preserves its parent Group context",
+    "Global totals remain constant while filtering",
+    "Persisted Criterion descriptions and 1-5 guide displayed from actual API test records",
+    "Usage expands with real program, evidence, assessment counts and no private content",
+    "Create Group on mobile, Cancel raises dirty confirmation, Keep Editing retains input",
+    "Create Skill with descriptions and a fully configured meaningful 0-100 range guide",
+    "Move Criterion 2 Up, save, full reload restores authenticated route and persisted Criterion order",
+    "Full reload retains Criterion description and all five scoring-guide bands",
+    "Duplicate Skill confirmation defaults to an independent new name; successful copy appears",
+    "Archive Skill confirmation, Archived filter retains active parent Group context",
+    "Restore Skill confirmation and status reset work",
+    "Nonempty Group delete dialog displays blocking dependency and disables destructive confirmation",
+    "Initial dialog focus follows existing primitives; safe Cancel focus observed",
+    "Browser console error list empty at end of observed workflow",
+    "Final deployed correction: search fallback Group remains selected after Reset Filters (aria-pressed=true)",
+    "Final deployed router guard: actual browser Back opens Leave with unsaved changes; Keep Editing retains draft; explicit Discard closes only the draft",
+    "Group Actions opens with Enter keyboard activation; final viewport restored to1280"
+  ],
+  "viewportMeasurements": [
+    {"width":1280,"height":720,"documentScrollWidth":1265,"layout":"two columns"},
+    {"width":390,"height":844,"documentScrollWidth":375,"panelColumns":"343.2px","overflowingMainDescendants":0},
+    {"width":768,"height":1024,"documentScrollWidth":753,"panelColumns":"704.8px"},
+    {"width":320,"height":740,"documentScrollWidth":320,"overflowingMainDescendants":0}
+  ],
+  "screenshots": "Genuine screenshots inspected inline through CUA; no screenshot-file artifact claimed",
+  "correctionsFound": [
+    "Filter reset could replace a visible implicit fallback Group selection; corrected and covered by a page regression test",
+    "Nonempty delete dialog used an empty-group sentence; corrected to neutral wording"
+  ],
+  "limitations": [
+    "Manager actions independently verified through actual API, not a second Manager browser run",
+    "Full keyboard traversal and assistive-technology audit are not claimed",
+    "Final source corrections redeployed and rechecked through actual browser; complete keyboard traversal remains unclaimed"
+  ]
+}

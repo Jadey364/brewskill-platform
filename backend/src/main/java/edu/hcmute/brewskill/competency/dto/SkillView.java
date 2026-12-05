@@ -10,4 +10,8 @@ public record SkillView(
         ScoringScale scoringScale,
         long version,
         boolean assessmentProtected,
-        List<CriterionView> criteria) {}
+        List<CriterionView> criteria,
+        edu.hcmute.brewskill.competency.domain.CompetencyStatus status,
+        boolean effectivelyActive,
+        java.time.Instant createdAt,
+        java.time.Instant updatedAt) {}

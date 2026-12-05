@@ -328,7 +328,15 @@ class CompetencyIntegrationTest {
     void rejectsDuplicateForeignAndNewCriterionIdsAtomically() throws Exception {
         long groupId = group();
         var first = skill(groupId);
-        var second = skill(groupId);
+        // Distinct names retain the foreign-criterion-ID test under E10 uniqueness.
+        var second =
+                data(
+                        call(
+                                "POST",
+                                skills(groupId),
+                                skillInput("Distribution", "ONE_TO_FIVE", criteria(), null),
+                                token),
+                        201);
         long firstId = first.path("criteria").get(0).path("id").asLong();
         long foreignId = second.path("criteria").get(0).path("id").asLong();
         for (var invalid :

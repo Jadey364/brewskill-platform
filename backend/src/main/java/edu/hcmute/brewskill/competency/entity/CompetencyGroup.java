@@ -18,7 +18,39 @@ public class CompetencyGroup {
     @Column(nullable = false)
     private long version;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private edu.hcmute.brewskill.competency.domain.CompetencyStatus status =
+            edu.hcmute.brewskill.competency.domain.CompetencyStatus.ACTIVE;
+
+    private java.time.Instant createdAt;
+    private java.time.Instant updatedAt;
+
     protected CompetencyGroup() {}
+
+    @PrePersist
+    private void created() {
+        createdAt = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
+        updatedAt = createdAt;
+    }
+
+    public void changeStatus(edu.hcmute.brewskill.competency.domain.CompetencyStatus status) {
+        this.status = status;
+        version++;
+        updatedAt = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
+    }
+
+    public edu.hcmute.brewskill.competency.domain.CompetencyStatus getStatus() {
+        return status;
+    }
+
+    public java.time.Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public java.time.Instant getUpdatedAt() {
+        return updatedAt;
+    }
 
     public CompetencyGroup(String name, String description) {
         this.name = name;
@@ -29,6 +61,7 @@ public class CompetencyGroup {
         this.name = name;
         this.description = description;
         version++;
+        updatedAt = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
     }
 
     public Long getId() {

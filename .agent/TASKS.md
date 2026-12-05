@@ -78,6 +78,16 @@ No UC is DONE and no existing other-UC status is changed by this enhancement.
 
 ## UC-02 — Manage Competency Models
 
+### UC02 enhancement - 2026-12-05
+
+| Task | Owner | Status | Evidence / next gate |
+|---|---|---|---|
+| UC02-ENH-P | Bich | IN_REVIEW | [Audit/file plan](plans/uc02-enhancement-plan.md); owner V13/read-only scope approved; Cuong review pending |
+| UC02-ENH-I | Bich | IN_REVIEW | E01-E11 implemented on existing UC02 branch at main eb34ff7; owner-authorized V13/readers; [current verification](reports/uc02-enhancement-verification.md) |
+| UC02-ENH-V | Bich | IN_PROGRESS | Backend261, frontend224 with15s runner timeout,114 actual gateway API/contract checks pass; actual Trainer responsive browser flows pass; Cuong review/hosted CI/authorized PR/merge remain |
+
+No pre-existing UC status is promoted to DONE. Original historical rows follow.
+
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
 | UC02-P | UC-02 | Võ Nguyễn Ngọc Bích | P1 | FND-05, FND-06 | IN_REVIEW | Owner-authorized [implementation plan](plans/uc02-competency-models-plan.md); full external diagrams, numeric BR-03 policy and other-member review remain pending. |
