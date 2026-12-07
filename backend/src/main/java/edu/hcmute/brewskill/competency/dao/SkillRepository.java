@@ -17,7 +17,7 @@ public interface SkillRepository extends JpaRepository<Skill, Long> {
     @Query(
             value =
                     """
-            select s.id,s.group_id,g.name,s.name,s.version from competency_skills s
+            select s.id,s.group_id,g.name,s.name,s.version,(s.status='ACTIVE' and g.status='ACTIVE') from competency_skills s
             join competency_groups g on g.id=s.group_id where s.id in :ids order by s.id
             """,
             nativeQuery = true)

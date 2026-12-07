@@ -47,6 +47,10 @@ public class ProgramSkill {
         downstreamReferenced = true;
     }
 
+    public Long getProgramId() {
+        return program.getId();
+    }
+
     public Long getId() {
         return id;
     }

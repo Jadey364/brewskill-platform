@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "url": "http://localhost:8080",
+  "baseline": "41b2dd967bcbce61e5ce41ca787b843c69114c9e",
+  "currentImageIds": {
+    "backend": "sha256:ad739f89b7ad4358ae78315eb51ed3d4117086b9c053976c26bde4e9e4e35480",
+    "frontend": "sha256:afee5e5a78df01bf0f5296c205c1f72b43be353fbddcfbda08299b3314c9295c",
+    "gateway": "sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+    "postgres": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73"
+  },
+  "healthyContainers": 4,
+  "canonicalData": {
+    "originalTables": 25,
+    "originalRows": 324,
+    "allOriginalColumnsAndFullHistoryIdenticalImmediatelyAfterMigration": true,
+    "businessRowsStillIdenticalAfterAuthenticationAndBrowserSmoke": true,
+    "normalAuthenticationTablesChanged": [
+      "auth_request_limits",
+      "identity_refresh_sessions",
+      "identity_refresh_tokens"
+    ],
+    "reviewFixturesImported": false,
+    "originalRecordCounts": {
+      "analytics": 0,
+      "assessments": 0,
+      "auth_grants": 0,
+      "auth_request_limits": 2,
+      "certificates": 0,
+      "competency_criteria": 14,
+      "competency_groups": 4,
+      "competency_skills": 7,
+      "criterion_scores": 0,
+      "flyway_schema_history": 13,
+      "identity_contexts": 6,
+      "identity_email_challenges": 3,
+      "identity_refresh_sessions": 28,
+      "identity_refresh_tokens": 91,
+      "identity_reset_grants": 2,
+      "manager_role_requests": 6,
+      "practice_evidence": 0,
+      "role_policy_remediations": 0,
+      "training_assignment_notices": 19,
+      "training_program_enrollments": 16,
+      "training_program_skills": 21,
+      "training_programs": 11,
+      "user_default_roles": 27,
+      "user_roles": 27,
+      "users": 27
+    }
+  },
+  "migrationChecksums": {
+    "14": -334316823,
+    "15": 438649592
+  },
+  "postgresContainerAndOriginalVolumePreserved": true,
+  "storage": [
+    {
+      "volume": "brewskill_brewskill_practice_media_data",
+      "path": "/var/lib/brewskill/practice-media",
+      "writableByNonroot": true,
+      "fileCount": 0
+    },
+    {
+      "volume": "brewskill_brewskill_avatar_data",
+      "path": "/var/lib/brewskill/avatars",
+      "writableByNonroot": true,
+      "fileCount": 0
+    },
+    {
+      "volume": "brewskill_brewskill_training_document_data",
+      "path": "/var/lib/brewskill/training-documents",
+      "writableByNonroot": true,
+      "fileCount": 0
+    }
+  ],
+  "reviewPreservation": {
+    "brewskill-uc03-enhancements": {
+      "businessTableRowHashesAndHistoryIdentical": true,
+      "volatileAuthenticationTablesChanged": [],
+      "authenticationTokenRowsBeforeAfter": {},
+      "note": "Existing open review browser session can rotate refresh-token history; no review business write or deployment operation was performed.",
+      "originalContainerImageMountIdentitiesUnchanged": true,
+      "allFourHealthy": true
+    },
+    "brewskill-uc03-upstream": {
+      "businessTableRowHashesAndHistoryIdentical": true,
+      "volatileAuthenticationTablesChanged": [
+        "identity_refresh_tokens"
+      ],
+      "authenticationTokenRowsBeforeAfter": {
+        "identity_refresh_tokens": [
+          131,
+          133
+        ]
+      },
+      "note": "Existing open review browser session can rotate refresh-token history; no review business write or deployment operation was performed.",
+      "originalContainerImageMountIdentitiesUnchanged": true,
+      "allFourHealthy": true
+    }
+  },
+  "sourceFilesUnchanged": 462,
+  "existingEvidenceFilesUnchanged": 188,
+  "environmentAndSigningKeysUnchanged": true,
+  "backup": "D:\\HocTap\\POSE\\brewskill-platform\\work\\uc03-canonical-deploy\\backup-20261207T123222Z",
+  "backupManifestSHA256": "f69c67e8f4148d066bd35edb4b7f93b56e4d1a335546f9f1d1ccc2e672af1288",
+  "backupFilesReverified": 24,
+  "restorationAndPreviousBackendVerified": true,
+  "canonicalRuntimeSmokeChecks": 85,
+  "isolatedSameImageMutatingApiChecks": [
+    311,
+    78
+  ],
+  "browserObservations": 14,
+  "backendErrorLogs": 0,
+  "gatewayConfigValidation": "PASS",
+  "rollbackExecuted": false,
+  "limitations": [
+    "No pre-existing canonical avatar, managed Practice media or Training PDF files; empty storage was retained.",
+    "Canonical business writes intentionally excluded; all mutating acceptance confined to8098.",
+    "Google/SMTP live external provider flows not exercised; existing configuration retained.",
+    "Prior306 backend/241 frontend gates apply to unchanged verified source, not rerun for documentation-only deployment.",
+    "Existing React Router production audit findings remain; no dependency upgrades."
+  ],
+  "imageArchiveVerification": {
+    "status": "PASS",
+    "oldImagesVerified": 4,
+    "contentAddressedBlobsVerified": 54,
+    "actualArchiveLoadSucceeded": true,
+    "canonicalNewImageTagUnchanged": true
+  },
+  "frontendAssets": {
+    "asset": "/assets/index-DakyVau3.js",
+    "javascriptSHA256": "2a649583a07173ad3d31a21159a420ad2ee38653018651a8ca1ef239c155d8aa",
+    "htmlSHA256": "82da799e444ac9e614db45674299318e8d90f777c07425064453b305b251392a"
+  },
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 1,
+    "high": 1,
+    "critical": 0,
+    "total": 2
+  },
+  "finalDocumentChecks": {
+    "linksChecked": 470,
+    "broken": [],
+    "changedFiles": 190,
+    "stagedFiles": 0
+  },
+  "temporary8098Rehearsal": "Stopped after acceptance; containers/volumes retained"
+}

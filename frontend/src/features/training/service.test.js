@@ -38,7 +38,7 @@ it('applies the complete ProgramView contract to successful create responses wit
   const request = vi.fn(async () => valid), service = createTrainingService(request)
   expect((await service.create(input)).id).toBe(10)
   expect((await service.details(10)).id).toBe(10)
-  for (const malformed of [{ ...valid, status: 'DRAFT' }, { ...valid, createdAt: null }, { ...valid, canEdit: 'true' }, { ...valid, skills: [], competencyCount: 0 }, { ...valid, baristas: [], assignedBaristaCount: 0 }]) {
+  for (const malformed of [{ ...valid, status: 'UNKNOWN' }, { ...valid, createdAt: null }, { ...valid, canEdit: 'true' }, { ...valid, skills: [], competencyCount: 0 }, { ...valid, baristas: [], assignedBaristaCount: 0 }]) {
     request.mockResolvedValueOnce(malformed)
     const before = request.mock.calls.length
     await expect(service.create(input)).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
@@ -80,7 +80,7 @@ it('validates counted read pages and never retries malformed responses', async (
 it('keeps immutable notice time and current activation status from recipient API', async () => {
   const n = { id: 1, programId: 10, programName: 'Espresso', targetDate: '2026-12-20', enrollmentActivationVersion: 0, assignedAt: '2026-12-01T00:00:00Z', assignmentActive: false }
   const request = vi.fn(async () => pageOf([n]))
-  expect((await createTrainingService(request).notices({ page: 0, size: 50 })).items[0]).toEqual(n)
+  expect((await createTrainingService(request).notices({ page: 0, size: 50 })).items[0]).toEqual({ ...n, eventType: 'ASSIGNED' })
   expect(request.mock.calls[0][0]).toBe('/training/assignment-notices?page=0&size=50')
   request.mockResolvedValueOnce(pageOf([{ ...n, assignmentActive: 'true' }]))
   await expect(createTrainingService(request).notices({})).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })

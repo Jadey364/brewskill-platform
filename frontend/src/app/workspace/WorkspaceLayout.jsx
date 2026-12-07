@@ -18,6 +18,6 @@ export default function WorkspaceLayout() {
     sidebarLabel={`${role.label} workspace`}
     breadcrumbs={[{ label: role.label, to: `/workspace/${roleSlug}` }, { label: 'BrewSkill' }]}
     userMenu={<SharedUserMenu />}
-    footer={<span>{role.id === 'ADMIN' ? 'Administration access' : pathname.includes('/training/') ? 'Training Programs' : pathname.endsWith('/competencies/groups') ? 'Competency Models' : 'Business pages currently display foundation sample data.'} · Access is checked by the server.</span>}
+    footer={<span>{role.id === 'ADMIN' ? 'Administration access' : pathname.includes('/training/') ? 'Training Programs' : pathname.includes('/practice/') ? 'Practice Evidence' : pathname.endsWith('/competencies/groups') ? 'Competency Models' : 'Business pages currently display foundation sample data.'} · Access is checked by the server.</span>}
   ><Outlet context={{ role: role.id, label: role.label }} /></DashboardLayout>
 }

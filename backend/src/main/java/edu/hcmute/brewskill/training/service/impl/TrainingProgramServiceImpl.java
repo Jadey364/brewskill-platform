@@ -11,6 +11,7 @@ import edu.hcmute.brewskill.training.dao.AssignmentNoticeRepository;
 import edu.hcmute.brewskill.training.dao.ProgramEnrollmentRepository;
 import edu.hcmute.brewskill.training.dao.ProgramSkillRepository;
 import edu.hcmute.brewskill.training.dao.TrainingProgramRepository;
+import edu.hcmute.brewskill.training.domain.DeadlinePolicy;
 import edu.hcmute.brewskill.training.dto.*;
 import edu.hcmute.brewskill.training.entity.*;
 import edu.hcmute.brewskill.training.mapper.TrainingMapper;
@@ -39,6 +40,7 @@ public class TrainingProgramServiceImpl
     private final AssignmentNoticeRepository notices;
     private final ProgramSkillRepository links;
     private final ProgramEnrollmentRepository enrollments;
+    private final edu.hcmute.brewskill.training.dao.TrainingMaterialRepository materials;
 
     public TrainingProgramServiceImpl(
             TrainingProgramRepository programs,
@@ -50,7 +52,8 @@ public class TrainingProgramServiceImpl
             Clock clock,
             AssignmentNoticeRepository notices,
             ProgramSkillRepository links,
-            ProgramEnrollmentRepository enrollments) {
+            ProgramEnrollmentRepository enrollments,
+            edu.hcmute.brewskill.training.dao.TrainingMaterialRepository materials) {
         this.programs = programs;
         this.identities = identities;
         this.accounts = accounts;
@@ -61,6 +64,7 @@ public class TrainingProgramServiceImpl
         this.notices = notices;
         this.links = links;
         this.enrollments = enrollments;
+        this.materials = materials;
     }
 
     private CurrentIdentity actor(Role... roles) {
@@ -112,24 +116,53 @@ public class TrainingProgramServiceImpl
     @Override
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public TrainingPage<ProgramSummary> list(String search, int page, int size) {
+        return list(search, page, size, ProgramFilter.defaults());
+    }
+
+    @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public TrainingPage<ProgramSummary> list(
+            String search, int page, int size, ProgramFilter filter) {
         var actor = readActor(Role.TRAINER, Role.MANAGER);
         var pattern = queryPattern(search, page, size);
-        var ids = programs.managementIds(trainerScope(actor), pattern, PageRequest.of(page, size));
+        filter.validate(actor.activeRoles().contains(Role.MANAGER));
+        var scope = trainerScope(actor);
+        var trainer = scope == null ? filter.trainerId() : scope;
+        var today = DeadlinePolicy.today(clock);
+        var ids =
+                programs.managementIds(
+                        trainer,
+                        pattern,
+                        filter.status(),
+                        filter.skillId(),
+                        filter.deadline(),
+                        today,
+                        today.plusDays(DeadlinePolicy.DUE_SOON_DAYS),
+                        PageRequest.of(page, size, filter.ordering()));
+        var stats = programs.statistics(scope, today);
         if (ids.isEmpty())
             return new TrainingPage<>(
-                    List.of(), page, size, ids.getTotalElements(), ids.getTotalPages());
+                    List.of(), page, size, ids.getTotalElements(), ids.getTotalPages(), stats);
         var rows = programs.summaries(ids.getContent());
         var refs =
                 displayReferences(
                         rows.stream().map(ProgramListRow::assignedTrainerId).distinct().toList());
-        return new TrainingPage<>(
+        var byId =
                 rows.stream()
-                        .map(row -> mapper.summary(row, refs.get(row.assignedTrainerId())))
+                        .collect(java.util.stream.Collectors.toMap(ProgramListRow::id, row -> row));
+        return new TrainingPage<>(
+                ids.stream()
+                        .map(
+                                id ->
+                                        mapper.summary(
+                                                byId.get(id),
+                                                refs.get(byId.get(id).assignedTrainerId())))
                         .toList(),
                 page,
                 size,
                 ids.getTotalElements(),
-                ids.getTotalPages());
+                ids.getTotalPages(),
+                stats);
     }
 
     @Override
@@ -154,16 +187,28 @@ public class TrainingProgramServiceImpl
                 activeEnrollments,
                 refs,
                 skillRefs,
-                true,
-                actor.activeRoles().contains(Role.MANAGER) && !program.isReferenced());
+                editable(program),
+                editable(program)
+                        && actor.activeRoles().contains(Role.MANAGER)
+                        && !program.isReferenced());
     }
 
     @Override
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public TrainingPage<MyProgramSummary> getMyAssignedPrograms(String search, int page, int size) {
+        return getMyAssignedPrograms(search, page, size, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public TrainingPage<MyProgramSummary> getMyAssignedPrograms(
+            String search, int page, int size, String status) {
+        if (status != null
+                && !Set.of("ACTIVE", "COMPLETED", "CANCELLED", "ARCHIVED").contains(status))
+            throw invalid("The assigned program status is invalid.");
         var actor = readActor(Role.BARISTA);
         var pattern = queryPattern(search, page, size);
-        var ids = programs.assignedIds(actor.userId(), pattern, PageRequest.of(page, size));
+        var ids = programs.assignedIds(actor.userId(), pattern, status, PageRequest.of(page, size));
         if (ids.isEmpty())
             return new TrainingPage<>(
                     List.of(), page, size, ids.getTotalElements(), ids.getTotalPages());
@@ -237,7 +282,10 @@ public class TrainingProgramServiceImpl
         var refs = accounts.lockReferences(ids);
         eligible(refs.get(trainer), Role.TRAINER);
         for (long id : input.baristaIds()) eligible(refs.get(id), Role.BARISTA);
-        var skillRefs = skills.resolveAndLock(input.skillIds());
+        var skillRefs =
+                input.skillIds().isEmpty()
+                        ? List.<TrainingSkillRef>of()
+                        : skills.resolveAndLock(input.skillIds());
         return new ValidatedAssignments(actor, trainer, refs, skillRefs);
     }
 
@@ -247,21 +295,32 @@ public class TrainingProgramServiceImpl
         var validated = validateAndLock(input);
         var now = clock.instant();
         var program =
-                new TrainingProgram(
-                        input.name(),
-                        input.description(),
-                        input.targetDate(),
-                        validated.actor().userId(),
-                        validated.trainer(),
-                        now);
+                input.isDraft()
+                        ? TrainingProgram.draft(
+                                input.name(),
+                                input.description(),
+                                validated.actor().userId(),
+                                validated.trainer(),
+                                input.startDate(),
+                                input.targetDate(),
+                                now)
+                        : new TrainingProgram(
+                                input.name(),
+                                input.description(),
+                                input.targetDate(),
+                                validated.actor().userId(),
+                                validated.trainer(),
+                                now);
+        if (!input.isDraft()) program.setStartDate(input.startDate(), now);
         for (long skillId : input.skillIds()) program.linkSkill(skillId, now);
         for (long baristaId : input.baristaIds())
             program.enroll(baristaId, validated.actor().userId(), now);
         program.validateActiveAssociations();
         try {
             programs.saveAndFlush(program);
-            notices.saveAllAndFlush(
-                    program.getEnrollments().stream().map(AssignmentNotice::new).toList());
+            if (!input.isDraft())
+                notices.saveAllAndFlush(
+                        program.getEnrollments().stream().map(AssignmentNotice::new).toList());
         } catch (DataIntegrityViolationException failure) {
             throw new TrainingFailure(
                     500,
@@ -296,6 +355,9 @@ public class TrainingProgramServiceImpl
             throw new TrainingFailure(
                     403, "FORBIDDEN", "A Trainer can assign responsibility only to themselves.");
         if (program.getVersion() != input.version()) throw stale();
+        program.requireEditable();
+        if (input.isDraft() != program.getStatus().equals("DRAFT"))
+            throw invalid("Draft mode must match the current program.");
 
         var activeSkills =
                 program.getSkills().stream()
@@ -320,15 +382,39 @@ public class TrainingProgramServiceImpl
         var refs = new HashMap<>(context.identities());
         if (!refs.containsKey(program.getCreatedById()))
             refs.putAll(accounts.readReferences(List.of(program.getCreatedById())));
-        var skillRefs = skills.resolveAndLock(input.skillIds());
+        var skillRefs =
+                input.skillIds().isEmpty()
+                        ? List.<TrainingSkillRef>of()
+                        : skills.resolveAndLock(input.skillIds());
         try {
             var now = clock.instant();
+            var oldTarget = program.getTargetDate();
+            var oldTrainer = program.getAssignedTrainerId();
             program.updateInformation(
                     input.name(), input.description(), input.targetDate(), trainer, now);
+            if (input.startDate() != null) program.setStartDate(input.startDate(), now);
+            var retainedLinkIds =
+                    program.getSkills().stream()
+                            .filter(link -> input.skillIds().contains(link.getSkillId()))
+                            .map(ProgramSkill::getId)
+                            .collect(java.util.stream.Collectors.toSet());
+            if (materials.findByProgramIdOrderById(programId).stream()
+                    .anyMatch(
+                            material ->
+                                    material.getProgramSkillId() != null
+                                            && !retainedLinkIds.contains(
+                                                    material.getProgramSkillId())))
+                throw invalid(
+                        "Move or remove skill-specific training materials before unlinking their competency.");
             program.synchronizeSkills(input.skillIds(), now);
             var activated = program.synchronizeEnrollments(input.baristaIds(), actor.userId(), now);
             programs.flush();
-            notices.saveAllAndFlush(activated.stream().map(AssignmentNotice::new).toList());
+            if (program.getStatus().equals("ACTIVE")) {
+                notices.saveAllAndFlush(activated.stream().map(AssignmentNotice::new).toList());
+                if (!Objects.equals(oldTarget, program.getTargetDate()))
+                    event(program, "DEADLINE_UPDATED", now);
+                if (!oldTrainer.equals(trainer)) event(program, "TRAINER_REASSIGNED", now);
+            }
         } catch (OptimisticLockingFailureException failure) {
             throw stale();
         } catch (DataIntegrityViolationException failure) {
@@ -345,6 +431,83 @@ public class TrainingProgramServiceImpl
                 actor.activeRoles().contains(Role.MANAGER) && !program.isReferenced());
     }
 
+    private boolean editable(TrainingProgram program) {
+        return Set.of("DRAFT", "ACTIVE").contains(program.getStatus());
+    }
+
+    private void event(TrainingProgram program, String type, java.time.Instant now) {
+        notices.saveAllAndFlush(
+                program.getEnrollments().stream()
+                        .filter(ProgramEnrollment::isActive)
+                        .map(
+                                enrollment ->
+                                        new AssignmentNotice(
+                                                enrollment,
+                                                type,
+                                                program.getVersion(),
+                                                now,
+                                                program.getTargetDate()))
+                        .toList());
+    }
+
+    @Override
+    @Transactional
+    public ProgramView transition(Long id, ProgramCommands.Lifecycle input) {
+        var snapshot = get(id);
+        if (input == null || input.version() == null || input.version() < 0)
+            throw invalid("A current version is required.");
+        var ids = snapshot.baristas().stream().map(ProgramView.AssignedBarista::userId).toList();
+        var context = locked(id, ids);
+        var program = context.program();
+        if (program.getVersion() != input.version()) throw stale();
+        if (!program.getAssignedTrainerId().equals(snapshot.assignedTrainer().id()))
+            throw conflict();
+        if ("PUBLISH".equals(input.action())) {
+            eligible(context.trainer(), Role.TRAINER);
+            if (materials.existsByProgramIdAndCategoryAndDocumentKeyIsNull(id, "PDF_DOCUMENT"))
+                throw invalid("Upload every PDF material before publishing.");
+            for (var enrollment : program.getEnrollments())
+                if (enrollment.isActive())
+                    eligible(context.identities().get(enrollment.getBaristaId()), Role.BARISTA);
+            var activeSkills =
+                    program.getSkills().stream()
+                            .filter(ProgramSkill::isActive)
+                            .map(ProgramSkill::getSkillId)
+                            .toList();
+            if (activeSkills.isEmpty()) throw invalid("Publishing requires competency skills.");
+            skills.resolveAndLock(activeSkills);
+        }
+        var now = clock.instant();
+        program.transition(input.action(), DeadlinePolicy.today(clock), now);
+        programs.flush();
+        if (Set.of("ACTIVE", "COMPLETED", "CANCELLED").contains(program.getStatus()))
+            event(
+                    program,
+                    program.getStatus().equals("ACTIVE") ? "PUBLISHED" : program.getStatus(),
+                    now);
+        return get(id);
+    }
+
+    @Override
+    @Transactional
+    public ProgramView extendDeadline(Long id, ProgramCommands.Deadline input) {
+        requireManagementScope(id, input.version());
+        var program = programs.findById(id).orElseThrow(this::missing);
+        program.requireActive();
+        if (input.targetDate() == null || !input.targetDate().isAfter(program.getTargetDate()))
+            throw invalid("The new deadline must be later than the current deadline.");
+        var now = clock.instant();
+        program.updateInformation(
+                program.getName(),
+                program.getDescription(),
+                input.targetDate(),
+                program.getAssignedTrainerId(),
+                now);
+        programs.flush();
+        event(program, "DEADLINE_UPDATED", now);
+        return get(id);
+    }
+
     private TrainingFailure stale() {
         return new TrainingFailure(
                 409, "STALE_VERSION", "The program has changed. Reload before trying again.");
@@ -354,10 +517,35 @@ public class TrainingProgramServiceImpl
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public TrainingPage<AssignmentOption> assignmentOptions(
             Role role, String search, int page, int size) {
-        if (role == Role.TRAINER) actor(Role.MANAGER);
-        else if (role == Role.BARISTA) actor(Role.TRAINER, Role.MANAGER);
+        CurrentIdentity actor;
+        if (role == Role.TRAINER) actor = actor(Role.MANAGER);
+        else if (role == Role.BARISTA) actor = actor(Role.TRAINER, Role.MANAGER);
         else throw invalid("The assignment query is invalid.");
-        return mapper.options(accounts.eligiblePage(role, search, page, size));
+        var options = mapper.options(accounts.eligiblePage(role, search, page, size));
+        if (role != Role.BARISTA || options.items().isEmpty()) return options;
+        var counts = new HashMap<Long, Long>();
+        programs.activeProgramCounts(
+                        options.items().stream().map(AssignmentOption::id).toList(),
+                        trainerScope(actor))
+                .forEach(
+                        row ->
+                                counts.put(
+                                        ((Number) row[0]).longValue(),
+                                        ((Number) row[1]).longValue()));
+        return new TrainingPage<>(
+                options.items().stream()
+                        .map(
+                                ref ->
+                                        new AssignmentOption(
+                                                ref.id(),
+                                                ref.fullName(),
+                                                ref.email(),
+                                                counts.getOrDefault(ref.id(), 0L)))
+                        .toList(),
+                page,
+                size,
+                options.totalElements(),
+                options.totalPages());
     }
 
     /** Scalar discovery is a hint; no user lock is acquired after the program lock. */
@@ -405,7 +593,60 @@ public class TrainingProgramServiceImpl
     }
 
     @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public TrainingProgressScope requireProgressScope(Long id) {
+        var actor = readActor(Role.MANAGER, Role.TRAINER, Role.BARISTA);
+        positive(id);
+        if (actor.activeRoles().contains(Role.BARISTA)) {
+            programs.assignedDetail(id, actor.userId()).orElseThrow(this::missing);
+            return new TrainingProgressScope(
+                    id,
+                    enrollments.ownAssignments(actor.userId(), List.of(id)).stream()
+                            .map(ProgramEnrollment::getId)
+                            .toList(),
+                    true);
+        }
+        programs.managementDetail(id, trainerScope(actor)).orElseThrow(this::missing);
+        return new TrainingProgressScope(
+                id,
+                enrollments.findByProgram_IdAndRemovedAtIsNullOrderById(id).stream()
+                        .map(ProgramEnrollment::getId)
+                        .toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public List<Long> assessmentProgramIds() {
+        var actor = readActor(Role.TRAINER, Role.MANAGER);
+        return programs.assessmentProgramIds(trainerScope(actor));
+    }
+
+    @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public List<TrainingProgressScope> requireMyProgressScopes(Collection<Long> ids) {
+        var actor = readActor(Role.BARISTA);
+        if (ids == null || ids.size() > 100 || new HashSet<>(ids).size() != ids.size())
+            throw invalid("Select at most 100 unique program IDs.");
+        ids.forEach(edu.hcmute.brewskill.training.domain.TrainingValidation::positive);
+        if (ids.isEmpty()) return List.of();
+        var allowed = programs.ownRequestedIds(actor.userId(), ids);
+        if (allowed.size() != ids.size()) throw missing();
+        return enrollments.ownAssignments(actor.userId(), allowed).stream()
+                .map(e -> new TrainingProgressScope(e.getProgramId(), List.of(e.getId())))
+                .toList();
+    }
+
+    @Override
+    public ParticipationScope resolveDraftScope(Long programId, Long skillId) {
+        return submissionScope(programId, skillId, false);
+    }
+
+    @Override
     public ParticipationScope requireSubmissionScope(Long programId, Long skillId) {
+        return submissionScope(programId, skillId, true);
+    }
+
+    private ParticipationScope submissionScope(Long programId, Long skillId, boolean protect) {
         var actor = actor(Role.BARISTA);
         positive(skillId);
         var context = locked(programId);
@@ -420,10 +661,14 @@ public class TrainingProgramServiceImpl
                         .filter(s -> s.isActive() && s.getSkillId().equals(skillId))
                         .findFirst()
                         .orElseThrow(this::missing);
+        if (program.getStatus().equals("DRAFT")) throw missing();
+        program.requireActive();
         eligible(context.trainer(), Role.TRAINER);
         skills.resolveAndLock(List.of(skillId));
-        program.protect(link, enrollment, clock.instant());
-        programs.flush();
+        if (protect) {
+            program.protect(link, enrollment, clock.instant());
+            programs.flush();
+        }
         return mapper.scope(program, link, enrollment);
     }
 
@@ -453,7 +698,7 @@ public class TrainingProgramServiceImpl
                 || enrollment.getActivationVersion() != activationVersion
                 || !enrollment.isActive()
                 || !link.isActive()) throw conflict();
-        skills.resolveAndLock(List.of(link.getSkillId()));
+        if (skills.readReferences(List.of(link.getSkillId())).isEmpty()) throw conflict();
         return mapper.scope(program, link, enrollment);
     }
 }

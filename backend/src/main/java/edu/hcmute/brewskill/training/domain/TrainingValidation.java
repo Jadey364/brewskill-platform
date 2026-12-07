@@ -60,10 +60,14 @@ public final class TrainingValidation {
         if (input == null) throw invalid("Program information is required.");
         name(input.name());
         description(input.description());
-        if (input.targetDate() == null) throw invalid("Target Date is required.");
+        if (input.targetDate() == null && !input.isDraft())
+            throw invalid("Target Date is required.");
         if (input.assignedTrainerId() != null) positive(input.assignedTrainerId());
-        ids(input.skillIds(), "A training program must have at least one competency linked.");
-        ids(input.baristaIds(), "Please assign at least one Barista.");
+        if (!input.isDraft() || input.skillIds() == null || !input.skillIds().isEmpty())
+            ids(input.skillIds(), "A training program must have at least one competency linked.");
+        if (!input.isDraft() || input.baristaIds() == null || !input.baristaIds().isEmpty())
+            ids(input.baristaIds(), "Please assign at least one Barista.");
+        DeadlinePolicy.dates(input.startDate(), input.targetDate());
         if (editing ? input.version() == null || input.version() < 0 : input.version() != null)
             throw invalid("A current version is required only for an edit.");
     }

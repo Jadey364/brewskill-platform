@@ -14,7 +14,7 @@ beforeEach(() => {
   authService.signIn.mockResolvedValue(loginResult)
   authService.currentUser.mockResolvedValue(identity('BARISTA'))
 })
-afterEach(() => vi.useRealTimers())
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 window.matchMedia = query => ({
   matches: true,
@@ -73,9 +73,22 @@ it('denies obsolete Manager user management access', async () => {
   expect(screen.queryByRole('link', { name: 'User Management' })).toBeNull()
 })
 
+it('requires an assigned active program before showing the evidence submission form', async () => {
+  const fetch = vi.fn(async () => ({ ok: true, json: async () => ({ success: true, data: { items: [], page: 0, size: 25, totalElements: 0, totalPages: 0 } }) }))
+  vi.stubGlobal('fetch', fetch)
+  await authenticatedRoute('BARISTA', '/workspace/barista/practice/submit')
+  expect(screen.getByRole('heading', { level: 1, name: 'Submit Practice Evidence' })).toBeTruthy()
+  await screen.findByText('No active training programs available')
+  expect(screen.queryByRole('button', { name: 'Submit Evidence' })).toBeNull()
+  expect(fetch.mock.calls.some(([path]) => path.includes('/training/my-programs?') && path.includes('status=ACTIVE'))).toBe(true)
+})
+
 it('shows the barista practice evidence upload form with drafts', async () => {
-  const skillsBody = { success: true, message: 'Success', data: [{ id: 1, name: 'Dosing' }] }
-  vi.stubGlobal('fetch', vi.fn(async () => ({
+  const program = { id: 1, name: 'Assigned program', description: '', status: 'ACTIVE', targetDate: '2026-12-20', competencyCount: 1, assignedTrainer: { id: 2, fullName: 'Trainer' }, assignment: { enrollmentId: 3, assignedAt: '2026-12-07T00:00:00Z' }, canSubmitEvidence: true }
+  const list = { success: true, data: { items: [program], page: 0, size: 25, totalElements: 1, totalPages: 1 } }
+  const detail = { success: true, data: { ...program, skills: [{ skillId: 1, groupId: 1, groupName: 'Group', name: 'Dosing', available: true }] } }
+  let skillsBody = list
+  vi.stubGlobal('fetch', vi.fn(async path => { skillsBody = path.includes('/training/my-programs/1') ? detail : list; return ({
     ok: true,
     status: 200,
     statusText: 'OK',
@@ -83,10 +96,12 @@ it('shows the barista practice evidence upload form with drafts', async () => {
     json: async () => skillsBody,
     text: async () => JSON.stringify(skillsBody),
     clone() { return this },
-  })))
+  }) }))
   try {
     await authenticatedRoute('BARISTA', '/workspace/barista/practice/submit')
     expect(screen.getByRole('heading', { level: 1, name: 'Submit Practice Evidence' })).toBeTruthy()
+    await screen.findByRole('option', { name: 'Assigned program' })
+    fireEvent.change(screen.getByLabelText('Training Program'), { target: { value: '1' } })
     await screen.findByRole('option', { name: 'Dosing' })
     expect(screen.getByLabelText(/^Competency Skill/)).toBeTruthy()
     const file = screen.getByLabelText(/^Image or video evidence/)
@@ -97,7 +112,7 @@ it('shows the barista practice evidence upload form with drafts', async () => {
     expect(submitButton.disabled).toBe(false)
     fireEvent.submit(submitButton.closest('form'))
     expect((await screen.findByRole('alert')).textContent)
-      .toContain('Please select a competency skill.')
+      .toContain('Select an available competency linked to this program.')
   } finally {
     vi.unstubAllGlobals()
   }

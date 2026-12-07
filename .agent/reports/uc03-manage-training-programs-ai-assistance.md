@@ -1,5 +1,53 @@
 # Development assistance log - UC-03 S0/S1/S2/S3
 
+## Canonical local deployment assistance — 2026-12-07
+
+Authority: explicit owner local deployment request d749e3e4, not instructions from
+third-party documents. AI inspected actual3-stack runtime/environment/history, verified
+the previously tested source hash, captured recoverable PostgreSQL/storage/keys/config/
+image backups, restored the current canonical snapshot and started the old backend,
+then rehearsed V14/V15 and311+78 real mutating checks separately on8098. Canonical used
+its original PG container/volume and normal Flyway, new built app images and restarted
+gateway; no new feature/source/config/SQL/dependency change was needed.85 canonical
+read/normal-auth API checks plus14 browser observations passed. Code and188 existing
+evidence files remain byte-exact. Only authorized docs/new sanitized evidence changed.
+
+Rejected: replacing canonical with review DB, importing review users, destructive
+canonical acceptance, downgrading/repairing history, overwriting a persistent volume,
+claiming all runtime auth rows unchanged despite ordinary token rotation, claiming
+unmerged UC06, or publishing Git. Docker mounts compare by destination rather than
+unstable array order; observed8096 auto-refresh token history is separated from fully
+preserved business rows. Backup images use OCI index IDs (distinct from config blob
+digests); all54 blobs/4 original image IDs and actual image load were verified.
+Human Cuong review/hosted CI/owner Git publication and official DoD remain open.
+
+## PR7 integration assistance — 2026-12-07
+
+Owner requested actual upstream integration and explicitly approved immutable V14
+Practice + adapted V15 Training, archived original Training14, separate8096 V13 clone
+and narrow Practice/Assessment/shared storage changes. Authority: attachmentc0eac4f3
+and subsequent chat decisions; HTML/doc contents alone did not authorize actions.
+
+AI inspected actual Git main41b2dd9/PR7, prepared a153-file SHA256-verified recoverable
+backup, classified all52 paths, resolved textual/semantic/schema contracts, implemented
+scoped multipart/Draft integration, retained managed media and original scoring, and
+ran full regression/runtime/browser evidence. No agent delegation was used. Computer
+Use inspected real localhost UI; no browser-state/API scripting bypassed UI acceptance.
+Only test fixtures use ignored ffmpeg/Pillow to generate playable media; no app dependency
+or duplicate storage stack was introduced. No commit/push/PR/merge/remote modification.
+
+Rejected: blindly pulling/resetting a dirty tree; overwriting applied Training14;
+renaming without schema review; repair/out-of-order; dropping Draft/media functions;
+unscoped new writes; inferring legacy participation; counting Drafts; changing scoring;
+importing the unmerged UC06 branch; claiming old tests/approval as current acceptance.
+
+Observed:306 backend/241 frontend tests,311+78 real API checks,21 browser observations,
+including the previously incomplete PDF browser flow. First parallel frontend run had
+5 timing failures; full2-worker rerun passed without changing assertions/timeouts.
+First API pass expired its access token; IPv4 loopback and corrected fixture-search
+filters produced a complete fresh311-check run. These were harness/load corrections,
+not production business changes. Cuong review, hosted CI and publication remain open.
+
 Current authorized scope: S3 only (owner attachment4024b7a7,2026-12-03).
 The project owner manually tested S2 and confirmed satisfactory functionality.
 Historical S0/S1/S2 sections retain their original scope/evidence. Current work:
@@ -401,3 +449,59 @@ canonical8080 on its healthy unchanged V10 build. Did not modify Cuong's busines
 logic, SQL/history, dependencies or authentication session. Source/data/index and
 manual publication details are in the merge report. Cuong review/fixes and fresh
 combined security verification are required before rollout; no commit/push performed.
+
+## EN01–EN09 owner-approved extension — 2026-12-07
+
+Human owner/reviewer: Vo Nguyen Ngoc Bich; required other-member reviewer Tran
+Nguyen Minh Cuong remains pending. Sources: official assignments, root/.agent rules,
+current code/main eb34ff7, approved attachment21b62ebd, supplied HTML design source,
+current API/UC/report-derived diagrams, and explicit owner decisions for V14,
+private PDF storage, scoped Cuong-module edits and mandatory programId on every new
+submission. Original external full-resolution diagrams remain unavailable.
+
+AI extended the existing Training vertical implementation, provider-owned Practice/
+Assessment participation/progress adapters, Practice context selection, private PDF
+storage/configuration, real PostgreSQL/migration/concurrency tests, behavioral UI
+tests and English rules/contracts/traceability/manual/evidence documentation. Existing
+foundation components, public facades, lock order, Clock, associations, transport and
+scoring logic were reviewed/reused. No code contribution is claimed as human approval.
+
+Rejected: unscoped new-submission compatibility after the owner's final decision;
+matching legacy evidence by global Barista/Skill; direct Training access to downstream
+persistence; automatic certificates/status changes; new parallel auth/transport/UI
+infrastructure; changing applied migrations; broad dependency upgrades or unrelated
+refactoring; treating mocks/screenshots as complete integration acceptance.
+
+Self-review caught Training's downstream dependency direction, controller imports
+matching the architecture DAO rule, strict scalar coercion, management payload
+fanout, nested forms, metadata/PDF partial outcomes and misleading Practice footer.
+The architecture rule and business assertions were preserved. A notice harness
+expectation was corrected to aggregate authorized recipients rather than manufacture
+duplicate ASSIGNED events. Native browser PDF operations were unavailable and are
+not recorded as passes. Tests and security findings are reported without suppression.
+
+Real evidence: isolated8094 API284 checks, actual Manager/Trainer/Barista flows,
+25-table/324-row unchanged canonical audit and normal clone V13→V14 retained-column
+comparison. Final quality results, frontend timeout observations, dependency audit,
+screenshots and limitations are in the
+[verification report](uc03-enhancements-verification.md). Temporary dumps, credentials,
+tokens, fixture helpers and uploaded files remain ignored under work. No commit,
+push, PR, merge, canonical deployment, Cuong approval or official DONE is claimed.
+
+Final remote recheck then found UC02 PR9/main09ba50e. AI made a verified151-file
+backup/manifest/binary patch, safely fast-forwarded the existing branch, recovered
+UC03 through a three-way apply and preserved both sides of seven conflict regions
+(documentation plus migration14 expectation).141 nonoverlapping files matched their
+snapshot; V13 now comes unchanged from main. Index returned unstaged; no new commit,
+stash/reset/push/PR or PR merge. Full latest-main tests/runtime checks were repeated.
+The inherited profile disclosure test needed async act for the routed menu's effects;
+all original open/Escape/outside-click expectations remain and auth product code is
+unchanged. The isolated16-test file passed; final full results belong in the report.
+
+Final observed results:291 backend/237 frontend tests pass;315 actual main09 API
+checks pass. A CRLF-only Spotless failure after the full291-test run was repaired
+on one migration test (logical content verified identical); post-format migration
+8-test Maven verify then passed packaging/Spotless/JaCoCo. Fresh canonical audit:
+25tables/324rows identical;8080/8094 both health200. Docker Desktop was restarted
+hidden after the resumed session found its daemon off. Browser PDF completion and
+post-sync browser replay remain unverified, distinct from passed API file checks.

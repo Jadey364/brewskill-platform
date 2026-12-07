@@ -1,5 +1,26 @@
 # UC-04 — implementation trace and acceptance matrix
 
+## Current integrated main41b2dd9 evidence — 2026-12-07
+
+The owner-authorized UC03/PR7 integration supersedes the older matrix's missing
+BR01/BR02, global Skill selector, V12 and unrun-test claims. Exact V14 Practice plus
+adapted V15 Training are verified. The7 original Practice PostgreSQL tests pass in
+the full306-test verify; full241 frontend tests and311+78 real API checks pass.
+Programme/Skill/enrollment/activation are backend-derived; only eligible ACTIVE
+assignments can create or submit evidence/Drafts. Final submit rechecks scope under
+the shared locks. Submitted legacy keeps null refs and original authorized assessment;
+scoped prior evidence remains assessable after closure. No scoring change.
+
+Real browser flow covers Programme/Skill deep link→JPEG Draft→edit/replace MP4→submit
+→own History/shared media→Trainer Assessment→50-to100% Training progress. Static PDF
+browser upload/download and notifications/responsive checks passed. See
+[current integration trace](uc03-manage-training-programs.md) and
+[verification](../../.agent/reports/uc03-enhancements-verification.md).
+Other-member review/hosted CI/publication remain open. Older observations below are
+historical PR7-authoring evidence and are preserved, not current missing-feature claims.
+
+## Historical PR7-authoring matrix
+
 **Task IDs:** UC04-P / UC04-I / UC04-V · **Requirement:** FR-04, BR-01, NFR-01/03/04
 **Owner:** Trần Nguyễn Minh Cường · **Other-member reviewer:** Võ Nguyễn Ngọc Bích (pending)
 **Sources:** owner full-implementation request; report pages 12–13; conceptual Class

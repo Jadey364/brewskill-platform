@@ -24,7 +24,29 @@ public class AssignmentNotice {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(name = "event_type", nullable = false, updatable = false)
+    private String eventType = "ASSIGNED";
+
+    @Column(name = "event_version", nullable = false, updatable = false)
+    private long eventVersion;
+
+    @Column(name = "target_date_snapshot", updatable = false)
+    private java.time.LocalDate targetDate;
+
     protected AssignmentNotice() {}
+
+    public AssignmentNotice(
+            ProgramEnrollment enrollment,
+            String type,
+            long version,
+            java.time.Instant now,
+            java.time.LocalDate target) {
+        this(enrollment);
+        eventType = type;
+        eventVersion = version;
+        createdAt = now;
+        targetDate = target;
+    }
 
     public AssignmentNotice(ProgramEnrollment enrollment) {
         positive(enrollment.getId());
@@ -33,13 +55,14 @@ public class AssignmentNotice {
         activationVersion = enrollment.getActivationVersion();
         recipientId = enrollment.getBaristaId();
         createdAt = enrollment.getAssignedAt();
+        targetDate = enrollment.getProgram().getTargetDate();
     }
 
     public boolean isAssignmentActive(TrainingProgram program, ProgramEnrollment enrollment) {
         return enrollmentId.equals(enrollment.getId())
                 && program.getEnrollments().stream().anyMatch(e -> enrollmentId.equals(e.getId()))
                 && recipientId.equals(enrollment.getBaristaId())
-                && "ACTIVE".equals(program.getStatus())
+                && !"DRAFT".equals(program.getStatus())
                 && enrollment.isActive()
                 && activationVersion == enrollment.getActivationVersion();
     }

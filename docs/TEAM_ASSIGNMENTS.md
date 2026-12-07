@@ -1,5 +1,55 @@
 # BrewSkill — Official Team Assignments
 
+## PR7 integration — 2026-12-07 (current)
+
+Owner approves the integration from09ba50e into latest main
+`41b2dd967bcbce61e5ce41ca787b843c69114c9e` (PR7 secure Practice media/Drafts/History
+and Trainer media review). The feature branch was advanced by verified fast-forward
+without a new commit, stash/reset or working-file overwrite; all unpublished UC03
+EN01–EN09 work is preserved. No commit/push/PR/remote modification is authorized.
+
+The owner supersedes the earlier reservation: V14 Practice stays byte-exact with
+checksum-334316823; V15 Training is reserved after a fresh origin/all-ref check and
+uses checksum438649592. The immutable applied Training14 (checksum786730326) is
+archived outside Flyway locations. New isolated review8096 uses a verified V13 clone
+and separate DB/avatar/Practice-media/Training-PDF volumes. Canonical8080 and old
+review8094 remain intact. No repair/out-of-order/reset/schema-history edit.
+
+Practice/Assessment integration retains upstream managed-media/Draft/History behavior
+and all approved ACTIVE/self-enrollment/Skill/Trainer/reference checks. Drafts do not
+count as submitted progress; final submit rechecks scope under the existing shared
+locks. Legacy submitted evidence stays unassigned/assessable; valid scoped evidence
+remains assessable after closure. No scoring/criteria/analytics/certification change,
+automatic certificate or programme status change is introduced. Full UC06 is not in
+this merged PR; its unmerged branch is not imported.
+
+Local verification:306 backend tests,241 frontend tests,311 main API checks plus78
+extended checks, real PDF browser upload/download byte match, managed JPEG→Draft→MP4
+→Submit→Trainer Assessment→100% progress. Source/contracts/shared configuration and
+migrations still require Cuong review; hosted CI/merge gates remain open. UC03 remains
+IN_REVIEW. [Current plan](../.agent/plans/uc03-manage-training-programs-plan.md) and
+[verification](../.agent/reports/uc03-enhancements-verification.md) contain the evidence and limits.
+Earlier dated09ba50e/V14 Training records below are historical snapshots.
+
+## UC03 enhancement allocation — 2026-12-06
+
+On 2026-12-07 the owner explicitly approves the intentional UC04 write-contract
+change: programId and ACTIVE self participation are mandatory for all new
+submissions/resubmissions; persisted legacy evidence stays unassigned/assessable.
+This covers the Practice DTO/service/page, consumers, regression tests and related
+contracts/rules/traceability, without changing scoring or certification behavior.
+
+The owner explicitly reserves V14__training_enhancements.sql after a fresh fetch:
+main eb34ff7 contains V1–V12; UC02 separately owns immutable V13; every available
+local/fetched ref has no V14+. The exact committed UC02 V13 SQL is carried forward
+for contiguous fresh/retained upgrades, without merging UC02 business work.
+The owner authorizes narrow Practice/Assessment contracts, participation persistence,
+scope guards, progress readers and Practice navigation, plus private Training PDF
+storage/configuration/volume. Scoring/analytics/certification remain unchanged.
+See [file-level scope and policy](../.agent/plans/uc03-manage-training-programs-plan.md).
+Bich remains UC03 owner; Cuong owns UC04/05 and required cross-member review.
+Owner authorization does not claim Cuong review, hosted CI or a merged PR.
+
 ## UC02 enhancement allocation - 2026-12-05
 
 The owner explicitly reserves V13__competency_workspace.sql before SQL creation

@@ -12,4 +12,7 @@ public record ProgramSummary(
         long competencyCount,
         long assignedBaristaCount,
         ProgramView.Person assignedTrainer,
-        boolean canEdit) {}
+        boolean canEdit,
+        java.time.LocalDate startDate,
+        java.time.LocalDate actualCompletionDate,
+        DeadlineIndicator deadline) {}

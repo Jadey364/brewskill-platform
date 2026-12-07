@@ -46,6 +46,8 @@ class PracticeIntegrationTest {
     private String barista;
     private Long baristaId;
     private String trainer;
+    private long programId;
+    private Long trainerId;
     private long skillId;
     private long criterionId;
 
@@ -82,6 +84,7 @@ class PracticeIntegrationTest {
                                 "unused-test-hash",
                                 Set.of(role)));
         if (role == Role.BARISTA) baristaId = user.getId();
+        if (role == Role.TRAINER) trainerId = user.getId();
         return completion.complete(user.getId(), user.getAuthorizationVersion()).accessToken();
     }
 
@@ -91,6 +94,12 @@ class PracticeIntegrationTest {
         jdbc.update("DELETE FROM assessments");
         jdbc.update("DELETE FROM practice_evidence");
         jdbc.update("DELETE FROM analytics");
+        jdbc.update("DELETE FROM training_materials");
+        jdbc.update("DELETE FROM training_assignment_notices");
+        jdbc.update("DELETE FROM training_program_enrollments");
+        jdbc.update("DELETE FROM training_program_skills");
+        jdbc.update("DELETE FROM training_programs");
+
         jdbc.update("DELETE FROM competency_criteria");
         jdbc.update("DELETE FROM competency_skills");
         jdbc.update("DELETE FROM competency_groups");
@@ -116,6 +125,36 @@ class PracticeIntegrationTest {
         criterionId =
                 jdbc.queryForObject(
                         "SELECT id FROM competency_criteria WHERE skill_id=?", Long.class, skillId);
+        var program =
+                mvc.perform(
+                                post("/api/training-programs")
+                                        .contextPath("/api")
+                                        .header("Authorization", "Bearer " + trainer)
+                                        .contentType("application/json")
+                                        .content(
+                                                mapper.writeValueAsString(
+                                                        java.util.Map.of(
+                                                                "name",
+                                                                "Practice media fixture",
+                                                                "startDate",
+                                                                java.time.LocalDate.now(
+                                                                                java.time.ZoneOffset
+                                                                                        .UTC)
+                                                                        .toString(),
+                                                                "targetDate",
+                                                                java.time.LocalDate.now(
+                                                                                java.time.ZoneOffset
+                                                                                        .UTC)
+                                                                        .plusDays(7)
+                                                                        .toString(),
+                                                                "assignedTrainerId",
+                                                                trainerId,
+                                                                "skillIds",
+                                                                List.of(skillId),
+                                                                "baristaIds",
+                                                                List.of(baristaId)))))
+                        .andReturn();
+        programId = data(program, 201).path("id").asLong();
     }
 
     @AfterEach
@@ -124,6 +163,12 @@ class PracticeIntegrationTest {
         jdbc.update("DELETE FROM assessments");
         jdbc.update("DELETE FROM practice_evidence");
         jdbc.update("DELETE FROM analytics");
+        jdbc.update("DELETE FROM training_materials");
+        jdbc.update("DELETE FROM training_assignment_notices");
+        jdbc.update("DELETE FROM training_program_enrollments");
+        jdbc.update("DELETE FROM training_program_skills");
+        jdbc.update("DELETE FROM training_programs");
+
         jdbc.update("DELETE FROM competency_criteria");
         jdbc.update("DELETE FROM competency_skills");
         jdbc.update("DELETE FROM competency_groups");
@@ -140,6 +185,7 @@ class PracticeIntegrationTest {
                 multipart("/api" + path)
                         .file(new MockMultipartFile("file", filename, type, content))
                         .param("skillId", String.valueOf(skillId))
+                        .param("programId", String.valueOf(programId))
                         .param("notes", "Practice notes")
                         .contextPath("/api")
                         .servletPath(path);
@@ -207,6 +253,7 @@ class PracticeIntegrationTest {
                 mvc.perform(
                                 multipart("/api/practice/evidence")
                                         .param("skillId", String.valueOf(skillId))
+                                        .param("programId", String.valueOf(programId))
                                         .contextPath("/api")
                                         .header("Authorization", "Bearer " + barista))
                         .andReturn();
@@ -266,6 +313,7 @@ class PracticeIntegrationTest {
         MvcResult submitted =
                 mvc.perform(
                                 post("/api/practice/drafts/" + id + "/submit")
+                                        .param("programId", String.valueOf(programId))
                                         .contextPath("/api")
                                         .header("Authorization", "Bearer " + barista))
                         .andReturn();

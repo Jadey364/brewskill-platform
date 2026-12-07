@@ -28,6 +28,28 @@ public class Assessment {
     @Column(name = "assessment_date", nullable = false)
     private Instant assessmentDate;
 
+    @Column(name = "program_id", updatable = false)
+    private Long programId;
+
+    @Column(name = "program_skill_id", updatable = false)
+    private Long programSkillId;
+
+    @Column(name = "enrollment_id", updatable = false)
+    private Long enrollmentId;
+
+    @Column(name = "enrollment_activation_version", updatable = false)
+    private Long activationVersion;
+
+    public void assignParticipation(edu.hcmute.brewskill.practice.dto.EvidenceParticipation scope) {
+        if (scope == null) return;
+        if (programId != null)
+            throw new IllegalStateException("Assessment participation is immutable.");
+        programId = scope.programId();
+        programSkillId = scope.programSkillId();
+        enrollmentId = scope.enrollmentId();
+        activationVersion = scope.activationVersion();
+    }
+
     protected Assessment() {}
 
     public Assessment(

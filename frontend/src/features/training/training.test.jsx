@@ -41,7 +41,7 @@ async function selectBarista(name = 'Barista A') {
   fireEvent.click(await within(dialog).findByLabelText(name))
   fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm selection' }))
 }
-async function validForm() { fill(/^Program Name/, 'Draft Espresso'); fill(/^Target Completion Date/, '2000-01-01'); fireEvent.click(screen.getByLabelText('Dosing')); await selectBarista() }
+async function validForm() { fill(/^Start Date/, '1999-12-31'); fill(/^Program Name/, 'Draft Espresso'); fill(/^Target Completion Date/, '2000-01-01'); fireEvent.click(screen.getByLabelText('Dosing')); await selectBarista() }
 
 it.each(['BARISTA', 'ADMIN'])('denies %s without fetching management data', role => {
   show(role); expect(screen.getByRole('heading', { name: 'Access denied' })).toBeTruthy(); expect(request).not.toHaveBeenCalled()
@@ -59,9 +59,9 @@ it('renders Trainer self-assignment and grouped searchable stable-ID competencie
 it('Manager selects an eligible Trainer and sends the exact complete create payload', async () => {
   show('MANAGER'); await ready(); await screen.findByRole('option', { name: 'Trainer A' })
   fireEvent.change(screen.getByLabelText(/^Responsible Trainer/), { target: { value: '5' } })
-  await validForm(); fireEvent.click(button('Create Program'))
+  await validForm(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication'))
   await screen.findByText('Training program created successfully.')
-  expect(post).toHaveBeenCalledExactlyOnceWith({ name: 'Draft Espresso', description: '', targetDate: '2000-01-01', assignedTrainerId: 5, skillIds: [10], baristaIds: [21] })
+  expect(post).toHaveBeenCalledExactlyOnceWith({ name: 'Draft Espresso', description: '', targetDate: '2000-01-01', startDate: '1999-12-31', assignedTrainerId: 5, skillIds: [10], baristaIds: [21] })
   expect(await screen.findByRole('heading', { name: 'API Saved Espresso' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Back', exact: true }).getAttribute('href')).toBe('/workspace/manager/training/programs')
   expect(request).toHaveBeenCalledWith('/training-programs/100', { cache: 'no-store' })
@@ -69,7 +69,7 @@ it('Manager selects an eligible Trainer and sends the exact complete create payl
   expect(screen.queryByRole('link', { name: /Details/ })).toBeNull()
 })
 it('shows exact required messages and makes no premature enrollment write', async () => {
-  show(); await ready(); fireEvent.click(button('Create Program'))
+  show(); await ready(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication'))
   for (const text of ['Program Name is required.', 'A training program must have at least one competency linked.', 'Please assign at least one Barista.']) expect(screen.getByText(text)).toBeTruthy()
   expect(post).not.toHaveBeenCalled()
   expect(screen.getByLabelText(/^Program Name/).getAttribute('aria-invalid')).toBe('true')
@@ -124,22 +124,22 @@ it('prevents duplicate submission while pending and removes the completed form',
   let finish
   const response = post.getMockImplementation()
   post.mockImplementation(input => new Promise(resolve => { finish = async () => resolve(await response(input)) }))
-  show(); await ready(); await validForm(); fireEvent.click(button('Create Program'))
+  show(); await ready(); await validForm(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication'))
   fireEvent.submit(screen.getByRole('form', { name: 'Training program form' }))
-  expect(post).toHaveBeenCalledTimes(1); expect(button('Create Program').disabled).toBe(true)
+  expect(post).toHaveBeenCalledTimes(1); expect(button('Publish Program').disabled).toBe(true)
   await act(async () => { await finish() }); await screen.findByText('Training program created successfully.')
-  expect(screen.queryByRole('button', { name: 'Create Program' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Publish Program' })).toBeNull()
 })
 it('preserves every draft selection after stale-reference/server errors', async () => {
   post.mockRejectedValue(new ApiError('A selected assignment is no longer eligible.', { status: 400, code: 'VALIDATION_ERROR' }))
-  show(); await ready(); await validForm(); fireEvent.click(button('Create Program'))
+  show(); await ready(); await validForm(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication'))
   await screen.findByText('A selected assignment is no longer eligible.')
   expect(screen.getByLabelText(/^Program Name/).value).toBe('Draft Espresso')
   expect(screen.getByLabelText('Dosing').checked).toBe(true); expect(screen.getByText('1 Baristas assigned')).toBeTruthy()
 })
 it('warns about ambiguous network outcome and never retries POST automatically', async () => {
   post.mockRejectedValue(new ApiError('Connection lost.', { code: 'NETWORK_ERROR' }))
-  show(); await ready(); await validForm(); fireEvent.click(button('Create Program'))
+  show(); await ready(); await validForm(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication'))
   await screen.findByText(/A program may already have been created/)
   expect(post).toHaveBeenCalledTimes(1); expect(screen.getByLabelText(/^Target Completion Date/).value).toBe('2000-01-01')
 })
@@ -172,7 +172,7 @@ it('keeps the Manager draft when no eligible responsible Trainer exists', async 
   const original = request.getMockImplementation()
   request.mockImplementation((path, options) => path.includes('/assignment-options/trainers') ? Promise.resolve({ items: [], page: 0, size: 50, totalElements: 0, totalPages: 0 }) : original(path, options))
   show('MANAGER'); await ready(); await screen.findByText('No eligible Trainers found')
-  await validForm(); fireEvent.click(button('Create Program'))
+  await validForm(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication'))
   expect(screen.getByText('Please select a responsible Trainer.')).toBeTruthy()
   expect(screen.getByLabelText(/^Program Name/).value).toBe('Draft Espresso')
   expect(post).not.toHaveBeenCalled()
@@ -182,7 +182,7 @@ it('keeps the Manager draft when no eligible responsible Trainer exists', async 
 it('retries a failed Details GET after successful Create without replaying POST', async () => {
   const original = request.getMockImplementation(); let failed = true
   request.mockImplementation((path, options) => path === '/training-programs/100' && failed ? Promise.reject(new ApiError('Details unavailable.', { status: 500 })) : original(path, options))
-  show(); await ready(); await validForm(); fireEvent.click(button('Create Program'))
+  show(); await ready(); await validForm(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication'))
   await screen.findByText('Training program created successfully.'); await screen.findByText('Details unavailable.')
   expect(screen.queryByText('Program could not be confirmed')).toBeNull(); expect(post).toHaveBeenCalledTimes(1)
   failed = false; fireEvent.click(button('Retry')); await screen.findByRole('heading', { name: 'API Saved Espresso' })
@@ -190,7 +190,7 @@ it('retries a failed Details GET after successful Create without replaying POST'
 })
 it('Create Cancel returns to the real list and ambiguous failure offers a separate list tab', async () => {
   post.mockRejectedValue(new ApiError('Connection lost.'))
-  show(); await ready(); await validForm(); fireEvent.click(button('Create Program')); await screen.findByText(/A program may already/)
+  show(); await ready(); await validForm(); fireEvent.click(button('Publish Program')); if (screen.queryByRole('button', { name: 'Confirm Publication' })) fireEvent.click(button('Confirm Publication')); await screen.findByText(/A program may already/)
   expect(screen.getByRole('link', { name: 'Inspect Training Programs in a new tab' }).getAttribute('target')).toBe('_blank')
   expect(screen.getByLabelText(/^Program Name/).value).toBe('Draft Espresso')
   fireEvent.click(button('Cancel')); await screen.findByRole('heading', { name: 'Training Programs', exact: true })

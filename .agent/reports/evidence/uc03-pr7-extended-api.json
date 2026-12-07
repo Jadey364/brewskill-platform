@@ -1,0 +1,355 @@
+{
+  "baseline": "41b2dd967bcbce61e5ce41ca787b843c69114c9e",
+  "gateway": "http://localhost:8096",
+  "status": "PASS",
+  "timestamp": "2026-12-07T11:44:09.994250+00:00",
+  "checkCount": 78,
+  "checks": [
+    {
+      "name": "manager GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed manager",
+      "passed": true
+    },
+    {
+      "name": "trainer GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed trainer",
+      "passed": true
+    },
+    {
+      "name": "other-trainer GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "other-trainer POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "other-trainer GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed other-trainer",
+      "passed": true
+    },
+    {
+      "name": "barista GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed barista",
+      "passed": true
+    },
+    {
+      "name": "peer GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed peer",
+      "passed": true
+    },
+    {
+      "name": "Existing analytics still uses actual AVG(total_score)",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training-programs/22/progress",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "other-trainer GET /practice/pending/32",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Legacy pending remains unassigned and uses original reviewer access",
+      "passed": true
+    },
+    {
+      "name": "other-trainer POST /assessments/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Legacy evidence and assessment retain every null participation ref",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training-programs/22/progress",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Legacy assessment cannot change programme progress",
+      "passed": true
+    },
+    {
+      "name": "manager GET /certificates/eligible",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Existing threshold 80 recognises actual legacy assessment analytics",
+      "passed": true
+    },
+    {
+      "name": "manager GET /certificates",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Eligible result never issues a certificate automatically",
+      "passed": true
+    },
+    {
+      "name": "barista GET /certificates/eligible",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "barista POST /certificates/issue",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "manager POST /certificates/issue",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer GET /certificates",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Manual existing certification remains operational",
+      "passed": true
+    },
+    {
+      "name": "manager POST /certificates/issue",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "peer POST /practice/drafts",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer POST /practice/drafts/33/submit?programId=29",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "name": "peer DELETE /practice/drafts/33",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "name": "peer GET /practice/drafts",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Failed concurrent Draft writes preserve original Draft and participation",
+      "passed": true
+    },
+    {
+      "name": "peer POST /practice/drafts/33/submit?programId=29",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer POST /assessments/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Scoped assessment copies exactly the backend resolved references",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/29",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Assessment does not change lifecycle",
+      "passed": true
+    },
+    {
+      "name": "Actual analytics AVG remains intact after scoped plus legacy assessments",
+      "passed": true
+    },
+    {
+      "name": "Media schema constraints all exist on actual V14+V15 database",
+      "passed": true
+    }
+  ],
+  "failure": null
+}

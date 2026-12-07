@@ -1,5 +1,10 @@
 # Business rules and constraints
 
+The owner-approved [UC03 EN01–EN09 rules](uc03-training-enhancements.md) extend
+Training lifecycle/theory materials/progress/dates and intentionally require an
+ACTIVE self-assigned program for every new UC04 submission. They preserve legacy
+assessment history and all existing scoring/analytics/certification policies.
+
 Current owner-approved [UC02 competency integrity extension](uc02-competency-workspace.md)
 records lifecycle/rubric/copy rules and locked scoring decisions. Earlier weighted-
 configuration/pending-threshold prose below is historical where it conflicts with

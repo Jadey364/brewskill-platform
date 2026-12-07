@@ -23,3 +23,11 @@
 .training-read-skills li > span { display: block; }
 .training-program-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-4); }
 @media (max-width: 639px) { .training-list-controls, .training-read-summary { grid-template-columns: minmax(0, 1fr); } }
+
+.training-filter-grid, .training-statistics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-4); }
+.training-statistics strong { display: block; font-size: var(--font-size-section); }
+.training-deadline { display: grid; gap: var(--space-1); margin-top: var(--space-1); }
+.training-material-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+.training-progress { width: 100%; accent-color: var(--color-primary); }
+.training-actions { flex-wrap: wrap; }
+.training-material-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

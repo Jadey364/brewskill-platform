@@ -475,6 +475,7 @@ class CompetencyWorkspaceIntegrationTest {
                 .dataSource(dataSource)
                 .schemas(schema)
                 .defaultSchema(schema)
+                .target("13")
                 .load()
                 .migrate();
         assertThat(

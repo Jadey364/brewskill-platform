@@ -1,0 +1,1281 @@
+{
+  "status": "PASS",
+  "gateway": "http://localhost:8094",
+  "baseline": "eb34ff7d04e3aee196446dbc9a1fad600083d93a",
+  "timestamp": "2026-12-06T17:52:11.651456+00:00",
+  "checks": [
+    {
+      "name": "anonymous GET /health",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed manager",
+      "passed": true
+    },
+    {
+      "name": "trainer GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed trainer",
+      "passed": true
+    },
+    {
+      "name": "other-trainer GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "other-trainer POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "other-trainer GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed other-trainer",
+      "passed": true
+    },
+    {
+      "name": "barista GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed barista",
+      "passed": true
+    },
+    {
+      "name": "peer GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed peer",
+      "passed": true
+    },
+    {
+      "name": "trainer POST /competency/groups",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer POST /competency/groups/10/skills",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer POST /competency/groups/10/skills",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/my-programs/12",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "name": "manager POST /training-programs/13/lifecycle",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "barista GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Drafts create no notices",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/materials",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/materials",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/materials",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/materials",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/lifecycle",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager PUT /training-programs/12/materials/3/document?version=3&filename=theory-reference.pdf",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager PUT /training-programs/12/materials/3/document?version=3&filename=theory-reference.pdf",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager PUT /training-programs/12/materials/3/document?version=3&filename=theory-reference.pdf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Private document becomes available after real upload",
+      "passed": true
+    },
+    {
+      "name": "Document storage key is never exposed",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "One publication notice, no duplicate assignment",
+      "passed": true
+    },
+    {
+      "name": "peer GET /training-programs/12/materials",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "name": "other-trainer GET /training-programs/12/progress",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "name": "barista GET /training-programs/12/materials/3/document",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Authenticated PDF bytes match upload",
+      "passed": true
+    },
+    {
+      "name": "Private PDF headers",
+      "passed": true
+    },
+    {
+      "name": "anonymous GET /training-programs/12/materials/3/document",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "peer GET /training-programs/12/materials/3/document",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "other-trainer POST /assessments/submit",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "name": "trainer POST /assessments/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12/progress",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Distinct real progress is 50 percent",
+      "passed": true
+    },
+    {
+      "name": "Management receives aggregate rows only",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training-programs/12/progress",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Barista gets self only and real skill states",
+      "passed": true
+    },
+    {
+      "name": "Progress exposes no competency scores",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/my-programs?status=ACTIVE&search=ENH+Review&size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Self card batch progress is authoritative",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/deadline",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/deadline",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "name": "barista GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Historical notice time is immutable",
+      "passed": true
+    },
+    {
+      "name": "Deadline update event exists",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/duplicate",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Duplicate is a new empty-batch Draft",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/14/materials",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager DELETE /training-programs/12/materials/3?version=8",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/14/materials/6/document",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Deleting source material preserves copied PDF",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/12/materials",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/12",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager PUT /training-programs/12/materials/7/document?version=10&filename=theory-reference.pdf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/15",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/15/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/15",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/15/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "name": "trainer POST /assessments/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/my-programs/15",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Closed lifecycle remains COMPLETED",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training-programs/15/progress",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Post-closure real progress COMPLETED",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/16",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/16/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/16",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/16/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "name": "trainer POST /assessments/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/my-programs/16",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Closed lifecycle remains CANCELLED",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training-programs/16/progress",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Post-closure real progress CANCELLED",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/17",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/17/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/17",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/17/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/17/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "name": "trainer POST /assessments/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/my-programs/17",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Closed lifecycle remains ARCHIVED",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training-programs/17/progress",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Post-closure real progress ARCHIVED",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/18",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/18/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Deadline does not change ACTIVE lifecycle",
+      "passed": true
+    },
+    {
+      "name": "barista POST /practice/submit",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs",
+      "passed": true,
+      "status": 201
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/19",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager POST /training-programs/19/lifecycle",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/19",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager PUT /training-programs/19",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/19",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager PUT /training-programs/19",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs/19",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "manager PUT /training-programs/19",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Enrollment identity survives retirement/reactivation",
+      "passed": true
+    },
+    {
+      "name": "peer GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Old notice destination remains unavailable",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Trainer reassignment notice exists",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs?search=ENH+Review&size=2&sort=NAME&direction=DESC&status=ACTIVE",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Full-result count before paging NAME",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs?search=ENH+Review&size=2&sort=CREATED_DATE&direction=DESC&status=ACTIVE",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Full-result count before paging CREATED_DATE",
+      "passed": true
+    },
+    {
+      "name": "manager GET /training-programs?search=ENH+Review&size=2&sort=DEADLINE&direction=DESC&status=ACTIVE",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Full-result count before paging DEADLINE",
+      "passed": true
+    },
+    {
+      "name": "trainer GET /training-programs?trainerId=30",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "manager GET /training-programs?sort=NOT_A_FIELD",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "manager GET /training-programs?status=ACTIVE&deadline=OVERDUE&search=ENH+Review",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "trainer GET /training-programs/assignment-options/baristas?search=Review&size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/my-programs?status=ACTIVE&size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Practice selector excludes closed and Draft programs",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "barista GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed barista",
+      "passed": true
+    },
+    {
+      "name": "peer GET /auth/csrf",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer POST /auth/login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer GET /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "Real role-confirmed peer",
+      "passed": true
+    },
+    {
+      "name": "barista GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "peer GET /training/assignment-notices?size=100",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Successful response envelope",
+      "passed": true
+    },
+    {
+      "name": "All six event types are persisted and recipient-scoped",
+      "passed": true
+    }
+  ],
+  "checkCount": 284,
+  "failure": null,
+  "harnessCorrection": "Final event coverage aggregates the two authorized recipients: the peer alone was newly assigned; the original Barista correctly received no duplicate ASSIGNED event."
+}

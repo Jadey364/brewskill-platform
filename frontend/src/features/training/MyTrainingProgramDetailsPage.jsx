@@ -1,21 +1,31 @@
 import { formatAssignmentTime } from './trainingFormatting.js'
-import { useParams } from 'react-router-dom'
-import { Badge, Card, PageHeader } from '../../components/ui/index.js'
+import { useState } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
+import { Badge, Card, PageHeader, Tabs } from '../../components/ui/index.js'
 import BackButton from '../../app/components/BackButton.jsx'
 import { useTrainingRead, useTrainingService } from './useTrainingRead.js'
-import { GroupedProgramSkills, ReadState } from './TrainingReadComponents.jsx'
+import { DeadlineBadge, GroupedProgramSkills, ReadState } from './TrainingReadComponents.jsx'
+import TrainingMaterialsPanel from './TrainingMaterialsPanel.jsx'
+import TrainingProgressPanel from './TrainingProgressPanel.jsx'
 import './training.css'
 
 export default function MyTrainingProgramDetailsPage() {
   const { recordId } = useParams(), service = useTrainingService()
   const read = useTrainingRead(service, 'myDetails', [recordId]), program = read.data
   const base = '/workspace/barista/training/assigned-programs'
+  const [query] = useSearchParams()
+  const [tab, setTab] = useState(() => query.get('tab') === 'skills' ? 'skills' : 'overview')
   return <div className="stack stack-lg"><div><BackButton to={base} /></div>
     <PageHeader title={program?.name ?? 'My Program Details'} description={program ? program.description || 'No description provided.' : undefined} />
     <ReadState read={read} label="Loading assigned program details">{program && <>
       <Badge tone="success">{program.status}</Badge>
-      <Card title="Program Information"><dl className="training-summary-list"><div><dt>Responsible Trainer</dt><dd>{program.assignedTrainer.fullName}</dd></div><div><dt>Target Completion Date</dt><dd>{program.targetDate}</dd></div><div><dt>Required competencies</dt><dd>{program.competencyCount}</dd></div><div><dt>Your assignment date</dt><dd>{formatAssignmentTime(program.assignment.assignedAt)}</dd></div></dl></Card>
-      <h2>Required Competencies</h2><GroupedProgramSkills skills={program.skills} />
+      <DeadlineBadge deadline={program.deadline} />
+      <Tabs label="My training program" value={tab} onValueChange={setTab} items={[
+      { value: 'overview', label: 'Overview', content: <Card title="Program Information"><dl className="training-summary-list"><div><dt>Responsible Trainer</dt><dd>{program.assignedTrainer.fullName}</dd></div><div><dt>Start Date</dt><dd>{program.startDate || 'Not scheduled'}</dd></div><div><dt>Target Completion Date</dt><dd>{program.targetDate}</dd></div><div><dt>Required competencies</dt><dd>{program.competencyCount}</dd></div><div><dt>Your assignment date</dt><dd>{formatAssignmentTime(program.assignment.assignedAt)}</dd></div></dl></Card>
+      },
+      { value: 'skills', label: 'Required Skills', content: tab === 'skills' && <div className="stack"><h2>Required Competencies</h2><GroupedProgramSkills skills={program.skills} /><TrainingProgressPanel service={service} programId={program.id} self canSubmit={program.canSubmitEvidence} /></div> },
+      { value: 'materials', label: 'Training Materials', content: tab === 'materials' && <TrainingMaterialsPanel service={service} program={program} /> },
+      ]} />
     </>}</ReadState>
   </div>
 }

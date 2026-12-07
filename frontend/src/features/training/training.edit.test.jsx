@@ -62,7 +62,7 @@ it('Manager edits assignments through existing selectors and submits the origina
   fireEvent.click(screen.getByRole('button', { name: 'Remove Barista B' }))
   fireEvent.click(screen.getByRole('button', { name: 'Assign Baristas', exact: true })); const dialog = await screen.findByRole('dialog', { name: 'Assign Baristas' })
   fireEvent.click(await within(dialog).findByLabelText('Barista C')); fireEvent.click(within(dialog).getByRole('button', { name: 'Confirm selection' }))
-  fireEvent.click(save()); await screen.findByText('Training program updated successfully.')
+  fireEvent.click(save()); if (screen.queryByRole('dialog', { name: 'Confirm Barista Assignment Changes' })) fireEvent.click(screen.getByRole('button', { name: 'Confirm Assignment Changes' })); await screen.findByText('Training program updated successfully.')
   expect(put).toHaveBeenCalledExactlyOnceWith({ name: 'Changed Espresso', description: 'New goals', targetDate: '2000-02-29', assignedTrainerId: 7, skillIds: [2, 6], baristaIds: [21, 23], version: 7 })
   expect(await screen.findByRole('heading', { name: 'Changed Espresso' })).toBeTruthy()
   expect(request).toHaveBeenCalledWith('/training-programs/10', { cache: 'no-store' })

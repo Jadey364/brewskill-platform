@@ -16,4 +16,31 @@ public record PendingEvidenceView(
         String originalFilename,
         String notes,
         Instant submissionDate,
-        List<CriterionView> criteria) {}
+        List<CriterionView> criteria,
+        EvidenceParticipation participation) {
+    public PendingEvidenceView(
+            Long id,
+            Long baristaId,
+            String baristaName,
+            Long skillId,
+            String skillName,
+            String fileUrl,
+            String notes,
+            Instant submissionDate,
+            List<CriterionView> criteria) {
+        this(
+                id,
+                baristaId,
+                baristaName,
+                skillId,
+                skillName,
+                fileUrl,
+                null,
+                null,
+                null,
+                notes,
+                submissionDate,
+                criteria,
+                null);
+    }
+}

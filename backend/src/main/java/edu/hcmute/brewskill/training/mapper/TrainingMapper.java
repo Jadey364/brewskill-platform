@@ -12,6 +12,12 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class TrainingMapper {
+    private final java.time.Clock clock;
+
+    public TrainingMapper(java.time.Clock clock) {
+        this.clock = clock;
+    }
+
     public TrainingPage<AssignmentOption> options(TrainingIdentityPage page) {
         return new TrainingPage<>(
                 page.items().stream()
@@ -99,7 +105,11 @@ public class TrainingMapper {
                 linked,
                 assigned,
                 canEdit,
-                canReassignTrainer);
+                canReassignTrainer,
+                program.getStartDate(),
+                program.getActualCompletionDate(),
+                edu.hcmute.brewskill.training.domain.DeadlinePolicy.indicator(
+                        program.getTargetDate(), clock));
     }
 
     public ProgramSummary summary(ProgramListRow row, TrainingIdentityRef trainer) {
@@ -113,7 +123,11 @@ public class TrainingMapper {
                 row.competencyCount(),
                 row.assignedBaristaCount(),
                 new ProgramView.Person(trainer.id(), trainer.fullName()),
-                true);
+                java.util.Set.of("DRAFT", "ACTIVE").contains(row.status()),
+                row.startDate(),
+                row.actualCompletionDate(),
+                edu.hcmute.brewskill.training.domain.DeadlinePolicy.indicator(
+                        row.targetDate(), clock));
     }
 
     public MyProgramSummary mySummary(
@@ -126,7 +140,16 @@ public class TrainingMapper {
                 row.status(),
                 row.competencyCount(),
                 new ProgramView.Person(trainer.id(), trainer.fullName()),
-                new MyProgramSummary.OwnAssignment(enrollment.getId(), enrollment.getAssignedAt()));
+                new MyProgramSummary.OwnAssignment(enrollment.getId(), enrollment.getAssignedAt()),
+                row.startDate(),
+                row.actualCompletionDate(),
+                edu.hcmute.brewskill.training.domain.DeadlinePolicy.indicator(
+                        row.targetDate(), clock),
+                null,
+                0,
+                false,
+                row.materialCount(),
+                row.status().equals("ACTIVE") && trainer.eligible());
     }
 
     public MyProgramView myProgram(
@@ -150,8 +173,16 @@ public class TrainingMapper {
                                                 ref.id(),
                                                 ref.groupId(),
                                                 ref.groupName(),
-                                                ref.name()))
-                        .toList());
+                                                ref.name(),
+                                                ref.available()))
+                        .toList(),
+                program.getStartDate(),
+                program.getActualCompletionDate(),
+                edu.hcmute.brewskill.training.domain.DeadlinePolicy.indicator(
+                        program.getTargetDate(), clock),
+                program.getStatus().equals("ACTIVE")
+                        && trainer.eligible()
+                        && skillRefs.stream().anyMatch(ref -> ref.available()));
     }
 
     public ParticipationScope scope(

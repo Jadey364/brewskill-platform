@@ -1,0 +1,64 @@
+{
+  "gateway": "http://localhost:8094",
+  "environment": "isolated review; synthetic business fixtures",
+  "checks": [
+    {
+      "name": "Manager list, details and real50percent aggregate progress",
+      "status": "PASS"
+    },
+    {
+      "name": "Manager deadline confirmation persists target2026-12-18",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate creates Draft20 without dates/enrollments and with independent materials",
+      "status": "PASS"
+    },
+    {
+      "name": "Edit assignment selector, additions confirmation, save and publish20",
+      "status": "PASS"
+    },
+    {
+      "name": "Trainer creates minimal Draft21 and saves real theory note",
+      "status": "PASS"
+    },
+    {
+      "name": "Barista self cards show real progress and closed history without Continue Training",
+      "status": "PASS"
+    },
+    {
+      "name": "Typed recipient notifications and accessible destinations",
+      "status": "PASS"
+    },
+    {
+      "name": "Continue Training opens Required Skills and Practice preselects program12/Skill18",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual Practice submission succeeds and waits for Trainer",
+      "status": "PASS"
+    },
+    {
+      "name": "Theory text containing script markup renders literally; Barista has no edit controls",
+      "status": "PASS"
+    },
+    {
+      "name": "320px My Programs and390px Practice,768px materials,390px Trainer materials have no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser PDF upload roundtrip",
+      "status": "NOT_VERIFIED",
+      "reason": "Chooser operation returned to list before Save could be observed; API upload passed"
+    },
+    {
+      "name": "Browser PDF download completion",
+      "status": "NOT_VERIFIED",
+      "reason": "Browser continuation expired; API authenticated PDF bytes and headers passed"
+    }
+  ],
+  "viewportOverrideReset": true,
+  "baseline": "eb34ff7d04e3aee196446dbc9a1fad600083d93a",
+  "postSyncBaseline": "09ba50e0363eb91101a7a7a91b2b5b93c51a90be",
+  "postSyncBrowserReplay": "NOT_VERIFIED: browser reconnection timed out; Training/Practice UI source preserved; actual main09 API replay passed separately."
+}

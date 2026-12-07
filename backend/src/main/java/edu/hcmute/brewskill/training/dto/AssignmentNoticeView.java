@@ -9,4 +9,5 @@ public record AssignmentNoticeView(
         LocalDate targetDate,
         long enrollmentActivationVersion,
         Instant assignedAt,
-        boolean assignmentActive) {}
+        boolean assignmentActive,
+        String eventType) {}

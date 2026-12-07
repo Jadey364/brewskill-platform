@@ -2,12 +2,12 @@ server:
   port: ${SERVER_PORT:8080}
   servlet:
     context-path: /api
-  session:
-    timeout: 5m
-    cookie:
-      http-only: true
-      secure: ${AUTH_COOKIE_SECURE:true}
-      same-site: lax
+    session:
+      timeout: 5m
+      cookie:
+        http-only: true
+        secure: ${AUTH_COOKIE_SECURE:true}
+        same-site: lax
   error:
     include-message: never
     include-stacktrace: never
@@ -65,6 +65,8 @@ logging:
     edu.hcmute.brewskill: INFO
 
 brewskill:
+  training:
+    documents-directory: ${TRAINING_DOCUMENT_DIRECTORY:../work/training-documents}
   account-security:
     session-ttl: ${AUTH_SESSION_TTL:24h}
     remembered-ttl: ${AUTH_REMEMBERED_TTL:30d}

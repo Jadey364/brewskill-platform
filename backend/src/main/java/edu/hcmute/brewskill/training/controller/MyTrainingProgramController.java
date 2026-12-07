@@ -12,9 +12,13 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/training/my-programs")
 public class MyTrainingProgramController {
     private final TrainingParticipationFacade participation;
+    private final edu.hcmute.brewskill.training.service.TrainingProgressService progress;
 
-    public MyTrainingProgramController(TrainingParticipationFacade participation) {
+    public MyTrainingProgramController(
+            TrainingParticipationFacade participation,
+            edu.hcmute.brewskill.training.service.TrainingProgressService progress) {
         this.participation = participation;
+        this.progress = progress;
     }
 
     @GetMapping
@@ -22,9 +26,10 @@ public class MyTrainingProgramController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "50") int size,
             @RequestParam(defaultValue = "") String search,
+            @RequestParam(required = false) String status,
             @RequestParam Map<String, String> query) {
-        queryKeys(query, "page", "size", "search");
-        return ApiResponse.success(participation.getMyAssignedPrograms(search, page, size));
+        queryKeys(query, "page", "size", "search", "status");
+        return ApiResponse.success(progress.listMine(search, page, size, status));
     }
 
     @GetMapping("/{id}")

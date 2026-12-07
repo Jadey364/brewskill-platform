@@ -1,5 +1,11 @@
 # Approved use-case index
 
+The owner-approved UC03 EN01–EN09 extension and intentional UC04 participation
+contract are recorded in the [business rules](../business-rules/uc03-training-enhancements.md),
+[plan](../../../.agent/plans/uc03-manage-training-programs-plan.md) and
+[trace](../../traceability/uc03-manage-training-programs.md). They extend the current
+implementation without declaring academic diagram alignment or official DONE.
+
 Current UC02 owner-approved E01-E11 extension is specified in
 [UC02 enhancement](uc02-enhancement.md), with
 [integrity rules](../business-rules/uc02-competency-workspace.md).

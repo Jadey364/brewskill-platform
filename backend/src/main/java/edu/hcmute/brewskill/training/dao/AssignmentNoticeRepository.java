@@ -12,8 +12,8 @@ public interface AssignmentNoticeRepository extends JpaRepository<AssignmentNoti
     @Query(
             value =
                     """
-            select new edu.hcmute.brewskill.training.dto.AssignmentNoticeView(n.id,p.id,p.name,p.targetDate,n.activationVersion,n.createdAt,
-            case when p.status='ACTIVE' and e.removedAt is null and n.activationVersion=e.activationVersion then true else false end)
+            select new edu.hcmute.brewskill.training.dto.AssignmentNoticeView(n.id,p.id,p.name,n.targetDate,n.activationVersion,n.createdAt,
+            case when p.status<>'DRAFT' and e.removedAt is null and n.activationVersion=e.activationVersion then true else false end,n.eventType)
             from AssignmentNotice n join ProgramEnrollment e on e.id=n.enrollmentId join e.program p
             where n.recipientId=:recipientId order by n.createdAt desc,n.id desc
             """,

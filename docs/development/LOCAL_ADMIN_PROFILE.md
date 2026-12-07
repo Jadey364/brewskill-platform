@@ -1,5 +1,26 @@
 # Local development ADMIN and shared Profile
 
+## Integrated canonical deployment — 2026-12-07
+
+http://localhost:8080 now runs main41b2dd9 plus unpublished UC03 EN01–EN09/PR7
+integration. Existing .env/signing keys/security/provider/bootstrap values and original
+PostgreSQL/avatar volume are retained. V13→V14 Practice→V15 Training applied normally.
+All4 containers healthy; existing ADMIN/MANAGER/TRAINER/BARISTA login/read access,
+refresh/logout, CSRF/cookies and Admin directory were observed. No credentials are
+published here and no review accounts were imported. No business writes were used
+for canonical smoke. New private Practice-media and Training-PDF volumes reuse the
+existing Docker/Compose mechanism, nonroot ownership and approved request bounds.
+
+Recovery point: ignored work/uc03-canonical-deploy/latest.txt locates the verified
+database/storage/environment/key/image backups and ROLLBACK.md. Do not use review8096
+as a canonical restore source. Restore verified V13 to a NEW recovery volume and use
+the pinned previous image/config only after post-backup write reconciliation; retain
+original volumes. Never reset/repair or down -v. Both review stacks remain intact.
+
+[Canonical verification and limitations](../../.agent/reports/uc03-enhancements-verification.md).
+Google/SMTP live external transactions and production HTTPS were not exercised.
+The older runtime-version observations below are historical.
+
 Use current source at http://localhost:8080. Preserve .env, signing keys and database
 volumes. A previously observed PostgreSQL authentication failure is not solved by
 changing code or deleting data: verify existing DB credentials and health first.

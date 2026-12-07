@@ -1,5 +1,24 @@
 # Practice evidence media storage — operations guide
 
+## Canonical integrated storage verification — 2026-12-07
+
+Owner-authorized canonical8080 deployment now mounts private volume
+brewskill_brewskill_practice_media_data at /var/lib/brewskill/practice-media and
+brewskill_brewskill_training_document_data at /var/lib/brewskill/training-documents,
+alongside the unchanged original avatar/PostgreSQL volumes. All3 file paths are
+writable by existing nonroot UID100/GID101. Canonical had0 files/0 evidence before
+deployment; empty contents and all business rows remain. No review media/fixtures
+were imported. New JPEG/MP4/PDF writes were tested only on the separate restored
+canonical rehearsal using the exact deployed image (311+78 API checks), not by
+mutating canonical business data. Existing8094/8096 volumes/containers remain intact.
+
+Practice52MiB gateway/50MiB file/52MiB multipart bounds and Training PDF11MiB gateway/
+10MiB document bounds are active; nginx -t passes. Scoped Trainer media access now
+uses TrainingParticipationFacade for associated records; legacy reviewer policy is
+retained. V14 Practice and V15 Training checksums are recorded in the migration ledger.
+The existing backup/rollback/limits below still apply. Current evidence is in the
+[canonical verification](../../.agent/reports/uc03-enhancements-verification.md).
+
 **Owner:** Trần Nguyễn Minh Cường (deployment / shared media infrastructure)
 **Scope:** UC-04 practice evidence media. Avatar storage is documented separately in
 [LOCAL_ADMIN_PROFILE](LOCAL_ADMIN_PROFILE.md) and the Profile API.

@@ -12,4 +12,7 @@ public record ProgramListRow(
         long version,
         Long assignedTrainerId,
         long competencyCount,
-        long assignedBaristaCount) {}
+        long assignedBaristaCount,
+        java.time.LocalDate startDate,
+        java.time.LocalDate actualCompletionDate,
+        long materialCount) {}

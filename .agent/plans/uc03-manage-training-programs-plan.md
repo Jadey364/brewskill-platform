@@ -1,5 +1,405 @@
 # UC-03 Feature plan - Manage Training Programs
 
+## Canonical local deployment authorization — 2026-12-07
+
+Task UC03-DEPLOY8080: IN_REVIEW (local deployment and verification complete). Owner explicitly authorizes deployment of the
+current integrated main41b2dd9 working tree to canonical localhost:8080 in attachment
+d749e3e4-67a8-44bf-98bc-07beef0aeb42. This supersedes the earlier restriction against
+changing8080 for this specific deployment only. No Git staging/publication, business
+enhancement, destructive canonical tests, review-fixture import or official DONE.
+
+Scope: inspect actual8080/8094/8096 runtime and source; freeze only canonical app
+writes for a consistent PostgreSQL/storage/config/image backup; verify restoration
+and rehearse exact canonical13→14 Practice→15 on a separate disposable copy; build
+current canonical frontend/backend; use existing brewskill Compose/database volume;
+recreate only necessary app/gateway services; preserve all original data and review
+stacks; read-only/normal-auth canonical smoke, isolated mutating acceptance. Cuong
+remains required reviewer of shared deployment/storage/migration contracts. Owner
+local deployment authorization does not claim that review or hosted CI.
+
+Affected publication files: this plan, existing enhancement verification/inventory/
+AI assistance reports, TASKS/project context, existing LOCAL_ADMIN_PROFILE and
+PRACTICE_MEDIA_STORAGE deployment guides, migration ledger and sanitized deployment
+evidence. No business code, migration SQL, dependencies or production configuration
+change is planned. Private rollback Compose/config/images/dumps/storage/credentials
+and verification helpers remain in ignored work/uc03-canonical-deploy.
+
+Rollback gate before upgrade: save old immutable image IDs and complete actual
+container/environment/mount configuration, .env and signing keys; take a consistent
+V13 database dump plus persistent file archives/checksums; restore to an isolated
+volume and compare all rows/history/files, start the previous image against that
+copy, then rehearse new migrations and compare original columns/history. If upgrade
+fails, keep canonical writes stopped and retain the upgraded original volume; restore
+the verified pre-upgrade snapshot into a separate recovery volume and run the pinned
+previous app configuration against it. Never overwrite/reset an existing DB volume,
+repair Flyway, reverse SQL manually or delete volumes. Reconcile any post-backup writes
+before switching recovery state; do not silently discard them.
+
+Acceptance: actual healthy8080 frontend/API/DB, exact14/15 checksums, unchanged
+original business rows/references/identities/V1–13 history, expected schema-generated
+values only, no imported review users/fixtures, private stores accessible/nonroot,
+existing authenticated role reads/CSRF/cookies/browser console/logs, plus unchanged
+8094/8096 data/history/storage/container identities. Record honest unavailable accounts/
+feature states and security findings. Keep UC03 IN_REVIEW after local deployment.
+
+## Integration implementation outcome — 2026-12-07
+
+All52 incoming paths were reviewed; the matrix below records their exact impact.
+Three-way resolution produced39 clean paths,12 textual-conflict paths (23 regions)
+and one modify/delete conflict. Obsolete PracticeEvidenceInput and the local programme
+deserializer were retired in favour of the single upstream multipart controller.
+All markers resolved; branch/index aligned to41b2dd9 by fast-forward;814 working-file
+hashes were identical during ref/index advancement. No new commit or publication.
+
+V15 was adapted after V14 schema analysis: reuse media/status/source constraints;
+exclude DRAFT from the submitted-progress partial index. Its actual checksum438649592
+follows exact V14 Practice-334316823. The archived original Training14 and old8094
+remain unchanged. The V13 dump restored to8096 matches all25 original tables/324rows;
+original columns/history also match after normal13→14→15 application. All16 refs were
+checked for allocation collision; final remote main recheck still41b2dd9.
+
+The full Maven verify passed306 tests/zero skipped,267 Spotless-clean files, architecture
+and JaCoCo report. Full frontend241 tests/lint/build passed. Main API311 checks plus
+extended78 checks passed. Browser21 observed checks include actual PDF upload/download,
+managed JPEG Draft→MP4 replacement→submit→Trainer Assessment→100% progress, notifications
+and320/390/768/1440px. Earlier09ba50e numbers are historical. Current verification
+details, security findings and honest limits live in the existing verification report.
+
+Shared configuration preserves BOTH private Practice media and Training PDF stores,
+52MiB Practice request and11MiB PDF gateway limits, nonroot directories and CSP blobs.
+The three-way YAML merge retains valid server.servlet.session nesting (upstream media
+limit insertion had displaced it). Notes validate before storage; cleanup registers
+immediately after writes. Original scoring/criteria/analytics/certificate code remains.
+Cross-owner source/shared migration/storage review by Cuong and hosted CI/authorized
+publication remain required. No unresolved business approval or implementation conflict.
+
+## Upstream PR7 integration — 2026-12-07
+
+Task UC03-UPSTREAM: IN_REVIEW (local integration/verification complete; human/CI gates open). Owner: Vo Nguyen Ngoc Bich; required reviewer:
+Tran Nguyen Minh Cuong. Explicit authority: owner attachmentc0eac4f3 plus the
+subsequent migration/storage decision. No commit/push/PR creation/PR merge.
+Previous baseline09ba50e; freshly fetched main41b2dd967bcbce61e5ce41ca787b843c69114c9e,
+PR7 “feat: implement full UC-04 secure media upload, drafts, history and trainer media review”.
+All52 actual changed paths were classified below. No UC06/07 production code or
+POM/package/lock/CI/rule change occurs in this upstream diff. New unmerged UC06 branch
+is not part of this integration. Existing analytics/certification still require regression.
+
+Backup before integration: `D:/HocTap/POSE/brewskill-platform/work/uc03-enhancements/upstream-20261207T105024Z`,153 files,86 tracked/67 untracked, empty staged
+patch. SHA256-verified exact binary/text copies plus working/staged patches and Git
+state. Manifest SHA256ef54982d148fdd1d2a138e334385441544abc0d6fa364a2dfaf318cf657fb5e4.
+No unfinished operation. Origin was verified as the official repository.
+
+Real histories: canonical8080 V1–V13; old review8094 V14 Training checksum786730326.
+Upstream V14 Practice checksum-334316823. Owner explicitly approves V14 Practice
+unchanged, V15 Training after schema compatibility review, immutable archived Training14
+outside every Flyway location, and a new isolated8096 clone from verifiedV13.
+Fresh fetch and all16 local/fetched refs show no V15 collision. Never migrate8094
+with the default new chain; preserve its DB/containers/documents/volumes and8080.
+V14 Practice owns file/source/status constraints and media columns; V15 must reuse
+these, add only Training lifecycle/material/event/participation structures, preserve
+null legacy refs, and allow scoped unsubmitted Draft refs without counting them.
+No SQL repair/out-of-order/reset/history mutation; no duplicate structure.
+
+Safe synchronization: prepare three-way merges in ignored scratch against09ba50e,
+review exact conflict regions, and preserve the live edits throughout. Once resolved,
+advance only the feature ref by verified fast-forward and align the index to main
+without overwriting the working tree. No checkpoint commit/stash/reset is needed.
+
+Integrated contract/design: upstream multipart is the single new-evidence workflow;
+retire obsolete JSON URL submit DTO/consumer rather than retain a parallel workflow.
+All new direct submissions and Draft submissions explicitly provide programId.
+New Drafts use backend-resolved eligible program/link/enrollment activation refs
+without freezing unsubmitted history. Final submit rechecks ACTIVE/self enrollment/
+Skill/current activation inside the write transaction, then protects refs. Never
+silently rebind stale Draft refs; legacy Drafts require explicit eligible program at
+submission. Owner Draft editing/deleting/history remain, including when submission
+is unavailable. Only PENDING/ASSESSED count as submitted progress. Review/media scope
+uses the existing Training facade for program-associated records; legacy submitted
+records retain the existing authorized assessment path. Locks follow Program→Evidence;
+NOWAIT/refresh guards prevent simultaneous Draft edits/delete/submit/assessment.
+Keep upstream file validation/storage/transaction cleanup, repair cleanup registration
+before possible failure, preserve both private volumes, and preserve original scoring/
+analytics/certification. No automatic lifecycle or certificate action after assessment.
+Frontend keeps upload/Drafts/History/EvidenceMedia while reusing Training's actual
+ACTIVE selector, required Skill context, deep links, read hook and shared primitives.
+
+Verification: full Java17 Maven verify/Spotless/ArchUnit/JaCoCo, npm ci/lint/full tests/
+build, Compose/diff/link checks; fresh and retained PostgreSQL13/14→15; complete real
+API flow through analytics/manual certification; Draft race/closure/legacy/privacy,
+JPEG/MP4 and private PDF, notices and responsive browser evidence. Old291/237/315
+results are historical. Required Cuong review/CI/publication remain open; no UC DONE.
+
+| File or module | Upstream change | Local UC03 change | Conflict type | Proposed resolution | Verification required |
+|---|---|---|---|---|---|
+| `.agent/DESIGN.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict; textual candidate | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `.agent/PROJECT_CONTEXT.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict; textual candidate | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `.agent/TASKS.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict; textual candidate | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `.agent/plans/uc04-submit-practice-evidence-plan.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `.agent/reports/uc04-submit-practice-evidence-ai-assistance.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `.agent/reports/uc04-submit-practice-evidence-changes.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `.agent/reports/uc04-submit-practice-evidence-verification.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `.env.example` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture; textual candidate | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+| `README.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `backend/Dockerfile` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture; textual candidate | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+| `backend/src/main/java/edu/hcmute/brewskill/common/config/SecurityConfig.java` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture; textual candidate | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/README.md` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/config/PracticeMediaConfiguration.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/config/PracticeMediaProperties.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeController.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/controller/PracticeExceptionHandler.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/dao/PracticeEvidenceRepository.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/dto/EvidenceMedia.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/dto/MediaUpload.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/dto/PendingEvidenceView.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceInput.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/dto/PracticeEvidenceView.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/entity/PracticeEvidence.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/media/PracticeMediaStorage.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/service/PracticeService.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/service/impl/PracticeServiceImpl.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/main/resources/application.yml` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture; textual candidate | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+| `backend/src/main/resources/db/migration/README.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict; textual candidate | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `backend/src/main/resources/db/migration/V14__practice_evidence_media.sql` | Adds JPEG/MP4 columns and Draft/source/media constraints | Applied isolated V14 Training uses the same version | Database schema/migration conflict | Owner approved immutable mainV14 plus analyzed newV15; archive old Training14 outside all locations | Fresh0→15, retained13→14→15; old8094 immutable |
+| `backend/src/test/java/edu/hcmute/brewskill/competency/CompetencyWorkspaceIntegrationTest.java` | Upstream migration/media regression coverage | Expanded migration chain and mandatory-program regressions | Testing conflict | Retain every behavior assertion; align fixtures/targeted historical migrations and newest chain15 | Full Maven verify plus real DB/API |
+| `backend/src/test/java/edu/hcmute/brewskill/identity/AccountSecurityIntegrationTest.java` | Upstream migration/media regression coverage | Expanded migration chain and mandatory-program regressions | Testing conflict | Retain every behavior assertion; align fixtures/targeted historical migrations and newest chain15 | Full Maven verify plus real DB/API |
+| `backend/src/test/java/edu/hcmute/brewskill/identity/GoogleOAuthIntegrationTest.java` | Upstream migration/media regression coverage | Expanded migration chain and mandatory-program regressions | Testing conflict | Retain every behavior assertion; align fixtures/targeted historical migrations and newest chain15 | Full Maven verify plus real DB/API |
+| `backend/src/test/java/edu/hcmute/brewskill/practice/PracticeIntegrationTest.java` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `backend/src/test/java/edu/hcmute/brewskill/training/TrainingMigrationTest.java` | Upstream migration/media regression coverage | Expanded migration chain and mandatory-program regressions | Testing conflict | Retain every behavior assertion; align fixtures/targeted historical migrations and newest chain15 | Full Maven verify plus real DB/API |
+| `backend/src/test/resources/application-test.yml` | Upstream migration/media regression coverage | Expanded migration chain and mandatory-program regressions | Testing conflict | Retain every behavior assertion; align fixtures/targeted historical migrations and newest chain15 | Full Maven verify plus real DB/API |
+| `deployment/nginx/default.conf` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture; textual candidate | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+| `docker-compose.yml` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture; textual candidate | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+| `docs/api/README.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `docs/api/uc04-submit-practice-evidence.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict; textual candidate | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `docs/development/PRACTICE_MEDIA_STORAGE.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `docs/requirements/use-cases/README.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict; textual candidate | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `docs/testing/uc04-submit-practice-evidence-manual.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `docs/traceability/README.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `docs/traceability/uc04-submit-practice-evidence.md` | Upstream UC04 plan/contracts/evidence/ownership record | UC03 approved lifecycle/integration/history/evidence record | Documentation conflict | Preserve both histories; add authoritative integrated contracts and explicit V14/V15 decision | Link/inventory checks and actual final evidence |
+| `frontend/nginx.conf` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+| `frontend/src/app/routes.test.jsx` | Draft/history/upload routing consumers | Program-empty-state/deep-link tests | Testing/textual candidate | Combine upstream media/history assertions with eligible-program fixtures | Full frontend suite; actual role navigation |
+| `frontend/src/features/assessment/AssessmentPage.jsx` | Render private evidence through shared EvidenceMedia | Locking participation guard and closed-program assessment | Semantic integration | Keep upstream media UI and existing scoring; retain local guarded assessment writer | Scoped media/render; pre-closure Evidence assessed after closure; analytics/cert regression |
+| `frontend/src/features/practice/EvidenceMedia.jsx` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `frontend/src/features/practice/PracticePage.jsx` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `frontend/src/features/practice/README.md` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict; textual candidate | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `frontend/src/features/practice/service.js` | Managed media, Draft CRUD/submit, own history or media projection | ACTIVE program participation, immutable refs, scoped reviews/progress | API/business/testing conflict | Keep upstream media workflow; add backend-owned Draft context and final ACTIVE guard; scope reviewers; never count Drafts | Real uploads, Draft closure/concurrency/ownership, legacy, progress and rollback |
+| `scripts/Start-Backend.ps1` | Multipart50MiB, media volume/config/CSP and exact method matchers | Private PDF10MiB, volume/config and Training matchers | Shared configuration/architecture; textual candidate | Preserve both scopes/limits/volumes; retain valid servlet.session nesting; no canonical runtime mutation | Compose, upload boundaries, PDF, roles/CSRF, unchanged canonical audit |
+
+
+## Final main synchronization — 2026-12-07
+
+Remote recheck found main09ba50e0363eb91101a7a7a91b2b5b93c51a90be (UC02 PR9)
+after the initial eb34ff7 baseline. Owner synchronization authority was applied to
+the existing UC03 branch: SHA256-verified151-file snapshot/binary patch, safe
+fast-forward, three-way recovery of this task's edits, both UC02/UC03 documentation
+preserved and migration count14 retained. No stash/reset/new commit/push/PR/PR merge.
+All original141 nonoverlapping files were verified preserved and the index is clear.
+V13 now comes unchanged from main; no V14 collision. Incoming UC02 implementation
+and its read-only usage ports/rubric/lifecycle tests are retained in full. Final full
+tests/runtime checks are repeated on this new baseline; earlier278/225/284 results
+remain explicitly identified as initial-baseline evidence.
+
+The post-sync full frontend run exposed the inherited shared-menu test dispatching
+Escape before routed React effects were committed. A scoped test-harness change in
+`frontend/src/features/auth/profile.test.jsx` awaits the opening click through async
+act before the existing Escape/outside assertions. It changes no auth product code,
+expected behavior, timeout, skip or assertion. The isolated16-test file passes; the
+full suite is repeated. This is affected-regression verification, not an auth feature.
+The inherited UC02 V12→V13 migration test also targeted every future migration while
+excluding only13 from its old-history comparison. It now explicitly targets13;
+all original legacy-row/checksum assertions remain. UC03's TrainingMigrationTest
+independently verifies the retained13→14 chain. No applied SQL or production logic
+changes for either regression-harness repair. Final full291/237 suites are repeated.
+
+Final evidence: all291 backend tests and237 frontend tests passed;315 real API
+checks passed on09ba50e. Full backend verify then stopped only on CRLF formatting
+in TrainingMigrationTest. Spotless normalized that one file; normalized contents
+match its already passing source. Post-format Maven verify restricted to
+TrainingMigrationTest passed8tests and packaging/Spotless/JaCoCo gates. No skipTests.
+Fresh source audit remains25tables/324rows identical; both8080/8094 health200.
+No official DONE or human review/publication is inferred from these local checks.
+
+## EN01–EN09 owner-approved extension — 2026-12-06
+
+Task UC03-ENH: IN_PROGRESS. Owner: Vo Nguyen Ngoc Bich. Required other-member
+reviewer: Tran Nguyen Minh Cuong. Authority: owner attachment
+21b62ebd-b58b-4722-97d3-324abc2d6040 (implementation request), with
+`D:/Download/BrewSkill_UC03_Enhance_Prototype.html` as design reference only.
+Source artifacts and UI labels remain English. No publication is authorized.
+
+### Actual baseline and synchronization
+
+Entry branch `feature/uc02-competency-models`, HEAD dd9ac9a, clean index/tree;
+no unfinished Git operation. Fresh `git fetch origin` succeeded on 2026-12-06.
+Latest main: eb34ff7d04e3aee196446dbc9a1fad600083d93a. Existing authorized UC03
+branch `feature/uc03-manage-training-programs` at d9e2db0 had no unique commits
+and was three commits behind main. It was safely fast-forwarded to eb34ff7.
+The original UC02 branch/commit and its V13 work remain intact, without merging it.
+No new branch, stash, reset, clean, commit, push or PR. Main contains V1–V12;
+V13 is already owner-reserved for UC02 on the separate branch. V14 is a candidate
+for UC03, NOT reserved or written until coordinated authorization is recorded.
+
+### Source audit and reuse / impact matrix
+
+Read root/.agent instructions, all five rules, feature/evidence/AI templates,
+team allocation, Git workflow, UI system, UC catalogue/report-derived design
+register, current UC03 plan/API/trace/evidence, current UC01/02/04/05 interfaces,
+Flyway ledger and CI/PR template. No additional nested AGENTS was found in the
+affected directories. Original external Class/Sequence sources remain unavailable;
+the report-derived p11/p18 mappings below remain the academic source, with explicit
+owner extension adaptations. Do not claim new external-diagram approval.
+
+| Enhancement | Existing implementation | Reusable files/components | Required changes | Affected modules | Decision |
+|---|---|---|---|---|---|
+| EN01 | ACTIVE-only aggregate; transactional participation facade exists but UC04/05 do not call it | TrainingProgram, locked(), TrainingParticipationFacade, version/protection | Forward lifecycle schema, Draft/publication/close commands, scoped history and consumer enforcement | Training; Practice/Assessment dependency | EXTEND EXISTING IMPLEMENTATION; REQUIRES CROSS-MODULE COORDINATION |
+| EN02 | No training materials or private PDF document contract | Existing scope guards, UI Dialog/Input/Textarea, private-avatar storage pattern as reference only | Theory-note/link/material aggregate and private validated PDF storage/lifecycle | Training; shared media/deployment | IMPLEMENT NEW FUNCTIONALITY; REQUIRES CROSS-MODULE COORDINATION |
+| EN03 | Evidence has only baristaId/skillId; no program/enrollment/activation refs. No progress provider | TrainingParticipationFacade and stable link/enrollment IDs | Persist authoritative participation refs in UC04; owner-scoped batch practice/assessment projections; distinct required-link progress | Practice/Assessment providers, Training consumer | REQUIRES CROSS-MODULE COORDINATION |
+| EN04 | Persisted targetDate; no start/actual dates or derived indicators | ProgramInput, shared Clock, update/version/notice transaction | UTC calendar-day deadline policy, dates/extension command, actual completion and transactional notices | Training schema/contracts | EXTEND EXISTING IMPLEMENTATION |
+| EN05 | Create transaction, association identities and skill locks | Existing creation/locks/form; future materials | New Draft identity; eligible skills/materials only; no enrollments/dates/history; safe document ownership | Training | EXTEND EXISTING IMPLEMENTATION; depends on schema/materials |
+| EN06 | Eligible paged selector; Map preserves selection; stable retirement/reactivation and protected removal | BaristaAssignmentDialog, TrainingProgramForm, identity catalog, training repositories | Current-page select-all, additions/removals review, batch active-program counts | Training only | EXTEND EXISTING IMPLEMENTATION |
+| EN07 | Scoped literal name/description search and pagination; fixed ID order | TrainingProgramsPage, useTrainingRead, repository projections, TrainerSelector, competency service | Validated server-wide filters/sort; preserve page ID order; reset/empty states; authorized statistics | Training only | EXTEND EXISTING IMPLEMENTATION |
+| EN08 | Self-only ACTIVE reads, required skills, privacy-safe cards | MyTrainingProgramsPage/Details, GroupedProgramSkills, existing routes | Dates/materials/progress/history; actual UC04 program+skill navigation only after consumer contract | Training, Practice navigation | EXTEND EXISTING IMPLEMENTATION; integration depends on EN01–03 |
+| EN09 | Transactional durable notices unique per enrollment activation; immutable timestamp | AssignmentNotice/Repository/Service/UI | Typed lifecycle/deadline/trainer events, recipient scope, event uniqueness and accessible destinations | Training schema/contracts | EXTEND EXISTING IMPLEMENTATION |
+
+### File-level implementation scope and coordination gates
+
+All paths use the repository root. Bich owns Training and Cuong reviews every
+shared/cross-module impact. Existing frontend primitives/layout/auth/transport are
+REUSE AS IS. No package dependency or unrelated refactor is planned.
+
+| Paths | Planned change | Authorization / gate |
+|---|---|---|
+| `backend/src/main/java/edu/hcmute/brewskill/training/{controller,service,service/impl,domain,dto,dao,entity,mapper}/` | Extend existing aggregate/API/queries/notices; add material/progress DTOs/services only when needed | Owner UC03 approval; dependent lifecycle/schema/material changes await gates below |
+| `frontend/src/features/training/` | Extend existing list/form/details/self/selector/service/CSS; contextual action/material dialogs | Owner-approved prototype adapted to shared design tokens and primitives |
+| `backend/src/test/java/edu/hcmute/brewskill/training/`, existing training frontend test files | Real PostgreSQL queries/scope/concurrency/migrations and behavioral UI tests | UC03-owned; preserve existing assertions |
+| `backend/src/main/resources/db/migration/V14__training_enhancements.sql` | Proposed forward lifecycle/date/material/event schema; optionally coordinated nullable legacy evidence refs | NOT AUTHORIZED until version/schema coordination; never modify V1–V13 |
+| `backend/src/main/java/edu/hcmute/brewskill/practice/{dto,service,service/impl,dao,entity}/`, matching tests | Proposed evidence program/link/enrollment/activation references, requireSubmissionScope inside write transaction, batch status read and responsible-Trainer pending scope | Cuong-owned; explicit owner/member authorization REQUIRED; no edits yet |
+| `backend/src/main/java/edu/hcmute/brewskill/assessment/service/impl/AssessmentServiceImpl.java`, proposed public batch progress interface/DTO/DAO and matching tests | Proposed requireAssessmentScope from persisted evidence before scoring; persisted distinct assessment completion projection | Cuong-owned; explicit owner/member authorization REQUIRED; scoring/analytics unchanged |
+| `frontend/src/features/practice/`, related tests | Proposed accept actual program+skill navigation and submit authoritative programId; preserve existing evidence workflow | Cuong-owned; explicit authorization REQUIRED |
+| `backend/src/main/java/edu/hcmute/brewskill/common/config/SecurityConfig.java`, `application.yml`, `.env.example`, `docker-compose.yml` if required | Exact approved Training endpoint matchers and private document volume/config only | Shared security/storage/deployment coordination REQUIRED before dependent changes |
+| Existing UC03 plan/API/trace/AI/evidence, `.agent/{TASKS,DESIGN,PROJECT_CONTEXT}.md`, migration/team ledger | Update real state, source adaptations, tests, contracts, reservation when approved | Scoped documentation; no rules weakened |
+
+Concrete contract gap: PracticeService exposes submitEvidence/listPending/getPending/
+markAsAssessed only. AssessmentService exposes submitAssessment only. Neither can
+authoritatively attribute assessments to a training program. Matching global
+baristaId+skillId would wrongly count evidence across batches and is prohibited.
+No direct cross-module DAO/entity/native-query workaround will be introduced.
+
+Proposed coordination decisions, pending explicit response:
+
+1. Reserve V14 for UC03 while preserving UC02 V13 and all applied history. Determine
+   forward deployment sequencing for an existing V13 database before rollout.
+2. Authorize narrowly scoped Practice/Assessment/provider/frontend changes listed
+   above. New evidence must persist server-derived programSkillId, enrollmentId and
+   activationVersion with restrictive references; legacy evidence stays unassigned,
+   visible under a separately approved retention/scope policy, excluded from progress.
+   Training remains the scope authority; providers own evidence/assessment queries.
+3. Decide whether already-pending, valid program evidence may still be assessed
+   after COMPLETED/CANCELLED/ARCHIVED. Proposal: allow current responsible Trainer
+   to assess previously protected valid evidence, deny every new submission on
+   non-ACTIVE programs, preserve immutable references/results and issue no certificate.
+4. Authorize Training-owned private PDF storage and narrowly scoped shared config/
+   persistent volume (media/deployment are Cuong-owned); no public document URL.
+   Validate bounded actual PDF content, safe filename/MIME, random private keys,
+   authenticated downloads and rollback/duplication ownership before acceptance.
+
+### Design and acceptance chain
+
+Requirements: owner EN01–EN09 extend FR03/report p11 and p18 TrainingProgram,
+BR01/BR02 and privacy NFRs. Layer sequence: authenticated Controller DTO -> public
+service -> current identity/authorized provider snapshots -> scoped Training query
+or sorted identity locks -> program NOWAIT + expected version -> sorted skill locks
+-> aggregate changes + notices -> flush/commit -> DTO. Original external lifelines
+are not invented. Filter reads use repeatable-read and scope before filter/count/page.
+
+EN07 parameter allowlists: status DRAFT/ACTIVE/COMPLETED/CANCELLED/ARCHIVED,
+Manager-only trainerId, positive skillId, deadline OVERDUE/DUE_SOON/ON_SCHEDULE,
+sort ID/NAME/CREATED_DATE/DEADLINE and direction ASC/DESC. Default ID ASC preserves
+existing clients; ties use ID. Three calendar days inclusive (today through today+3)
+is the explicit Due Soon decision taken from the approved prototype. Existing Clock
+is UTC, so all derived dates use that Clock consistently, not browser local time.
+Deadline is derived independently of lifecycle; no automatic transition/rejection.
+
+Phase 0: finish baseline/reuse/contracts and record required gates.
+Phase 1: lifecycle/materials/deadlines after schema/storage/consumer gates.
+Phase 2: duplication plus independent assignment/query improvements (these may
+proceed while coordination is pending).
+Phase 3: Barista experience/typed notices after safe lifecycle/material contracts.
+Phase 4: real UC04/05 attribution/progress after provider authorization.
+Phase 5: verify each implemented scope; full self-review and documentation.
+
+Tests: lifecycle graph/draft scope/close guards/history/concurrency; material
+CRUD/link/PDF validation and download IDOR; repeated assessment distinct links,
+retired associations/self privacy/zero denominator; date bounds/actual completion/
+extension notices; duplication identity/no-history/private PDF lifetime; page
+selection/protected removal/atomic activation; complete-result filters/sort/count/
+Trainer scope; actual UC04 navigation; notice timing/uniqueness/rollback/history.
+Run Java17 Maven verify/Spotless/ArchUnit/JaCoCo, npm ci/lint/test:run/build,
+Compose validation, disposable real PostgreSQL migrations/integration, gateway
+health and actual role/UI acceptance at 320/390/768/1440 widths where available.
+Record actual commands/results; mocks never prove consumer integration. Official
+DONE still requires hosted CI, Cuong approval and authorized merged PR.
+
+Historical plan and dated decisions follow; this extension supersedes only their
+older ACTIVE-only/no-enhancement scope, not their integrity/security guarantees.
+
+### Owner authorization and reservation — 2026-12-06
+
+The owner explicitly approved the complete file/contract/storage scope above and
+V14 after a fresh collision check. Fresh origin/main remains eb34ff7; every local
+and fetched ref was inspected: only UC02 owns V13, and no V14+ exists. V14 is now
+reserved for UC03. Carry forward the exact committed UC02 V13 SQL, without UC02
+business code, so retained V13 databases and fresh installations have a complete
+immutable migration chain. No applied SQL is edited. This is owner authorization,
+not a claimed Cuong agreement/signature/review; the required review remains open.
+
+Approved closed-program policy: valid evidence submitted during ACTIVE remains
+assessable by its currently authorized responsible Trainer after COMPLETED,
+CANCELLED or ARCHIVED, and its assessment updates real progress without automatic
+program/certificate changes. New program submissions/resubmissions are ACTIVE-only;
+unsubmitted drafts confer no historical permission. Legacy evidence is preserved,
+never attributed/backfilled to a program or counted in its progress, and its existing
+assessment workflow remains available. The original optional-new-submission
+compatibility proposal is superseded by the explicit UC04 decision below:
+every new submission requires programId; no unscoped fallback remains.
+All role/privacy/history checks continue on closed programs. Scoring/criteria/
+analytics/certification logic is outside the authorization and remains unchanged.
+
+### Explicit UC04 contract decision — 2026-12-07
+
+The owner explicitly supersedes the optional-new-submission compatibility proposal
+above: every new submission/resubmission MUST contain valid programId and pass
+ACTIVE program, current self enrollment, linked available Skill and eligible Trainer
+checks inside its write transaction. Missing/noninteger/nonpositive programId fails
+400. There is no unscoped new-submission fallback. Legacy persisted evidence retains
+null references, is never backfilled/counted as program progress, and keeps its prior
+assessment authorization/workflow. Owner authorization covers PracticeEvidenceInput,
+PracticeService, PracticePage and all affected API consumers/tests/docs. The Practice
+UI uses paged/searchable actual ACTIVE self assignments, no global Skill dictionary,
+and preselects a Training program/Skill only after current validation. No eligible
+assignment means an empty state and no submission form. Submission-time rechecks
+include NOWAIT contention with lifecycle closure.
+
+Implementation preserves dependency direction through Training-owned progress ports
+implemented by downstream-owned adapters. No direct downstream persistence access is
+introduced. Shared storage scope also includes the existing backend Dockerfile's
+private-directory ownership and Start-Backend.ps1's scoped TRAINING_ forwarding.
+Only exact PDF document gateway routes receive the larger body bound. Required Cuong
+review is not implied by owner authorization. No publication action is authorized.
+
+### Implementation evidence and review handoff — 2026-12-07
+
+EN01–EN09 implementation is IN_REVIEW. Final local gates:278/278 backend,
+225/225 frontend, lint/build/architecture/Spotless/JaCoCo report/Compose pass;
+284 real API checks and actual Manager/Trainer/Barista/mobile screenshots.
+Normal isolated clone V13→V14 preserves all original fields/history; canonical
+25tables/324rows are unchanged and remain atV13. Exact source inventory, reuse,
+contracts, security findings and all limitations are recorded in the
+[verification report](../reports/uc03-enhancements-verification.md).
+Browser PDF chooser/download completion remains unverified despite real API byte
+and security checks. Cuong coordination/review, hosted CI and authorized publication/
+merge remain open; no UC/task is DONE. No commit/push/PR/merge was performed.
+
+
 Task IDs: UC03-P IN_REVIEW; UC03-I IN_REVIEW (S1-S4 owner accepted); UC03-V IN_PROGRESS (S5 local verification). Updated: 2026-12-03 (Asia/Saigon).
 Requirement: FR-03; BR-01/BR-02 provider responsibilities; NFR-01/NFR-02.
 Responsible member: Vo Nguyen Ngoc Bich; required reviewer: Tran Nguyen Minh Cuong.

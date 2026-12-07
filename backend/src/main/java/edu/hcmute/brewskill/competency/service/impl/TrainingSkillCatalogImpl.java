@@ -53,7 +53,8 @@ public class TrainingSkillCatalogImpl implements TrainingSkillCatalog {
                                         ((Number) row[1]).longValue(),
                                         (String) row[2],
                                         (String) row[3],
-                                        ((Number) row[4]).longValue()))
+                                        ((Number) row[4]).longValue(),
+                                        (Boolean) row[5]))
                 .toList();
     }
 
@@ -74,6 +75,10 @@ public class TrainingSkillCatalogImpl implements TrainingSkillCatalog {
                     "ASSIGNMENT_CONFLICT",
                     "A competency skill is being updated. Reload before trying again.");
         }
-        return references(ids);
+        var resolved = references(ids);
+        if (resolved.stream().anyMatch(ref -> !ref.available()))
+            throw new CompetencyFailure(
+                    400, "VALIDATION_ERROR", "A selected competency skill is no longer available.");
+        return resolved;
     }
 }

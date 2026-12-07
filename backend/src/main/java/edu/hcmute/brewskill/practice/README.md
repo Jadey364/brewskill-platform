@@ -3,7 +3,7 @@
 Practice evidence upload, drafts, history and authorized media access.
 **Requirement mapping:** UC-04 (full) · **Owner:** Trần Nguyễn Minh Cường
 **Status:** implemented and manually verified locally; automated suites, other-member
-review, hosted CI and merge pending.
+review, hosted CI and merge pending. Automated integrated verification now passes; older statements below are updated where applicable.
 
 ## Layers
 
@@ -50,19 +50,19 @@ PostgreSQL 17 + private media volume
 ## Database
 
 `V11__practice_and_assessments.sql` (immutable) created the table.
-`V12__practice_evidence_media.sql` adds media columns, `updated_date`, DRAFT support,
+`V14__practice_evidence_media.sql` adds media columns, `updated_date`, DRAFT support,
 checks and `(barista_id, status)` index. Teammate `V10__training_programs.sql` (UC-03)
-is applied first; there is no dependency in either direction. Legacy URL rows stay readable.
+is applied first. V15 Training adds authoritative participation and progress after V14. Legacy URL rows stay readable without inferred Training association.
 
 ## Verification
 
 `backend/src/test/.../practice/PracticeIntegrationTest` — 7 real-PostgreSQL tests with
 `@AfterEach` child-first cleanup so referencing rows never break other test classes.
-**Not yet observed green**; see the verification report.
+All7 original tests passed in the integrated306-test Maven verify; see the UC03 integration verification report.
 
 ## Documented gaps
 
-BR-01 enrollment and BR-02 Trainer scope (UC-03); no Range/progressive streaming;
+BR-01/BR-02 are integrated through the public TrainingParticipationFacade; persisted legacy review remains unchanged. Remaining limits: no Range/progressive streaming;
 magic-byte validation only (no transcode/thumbnail/antivirus); orphan-file window with no
 cleanup job; single-node local volume; draft skill immutable; drafts unpaginated.
 

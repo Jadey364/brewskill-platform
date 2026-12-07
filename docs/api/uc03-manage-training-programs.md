@@ -1,5 +1,216 @@
 # UC-03 training programs - API and integration contracts
 
+## Integrated PR7 contract — 2026-12-07 (current)
+
+Baseline `41b2dd967bcbce61e5ce41ca787b843c69114c9e`, owner-authorized PR7/UC03
+integration. The current default schema is V13 Competency → immutable V14 Practice
+→ V15 Training. Earlier dated V14 Training reservations and URL-write examples are
+historical and superseded by this integration. No applied SQL history is rewritten.
+
+Practice keeps the upstream managed JPEG/MP4 multipart workflow, private media,
+Draft editing/replacement/deletion, own History and shared EvidenceMedia viewer.
+Every multipart create (`POST /api/practice/evidence`, `POST /api/practice/drafts`)
+requires scalar `programId`, `skillId`, optional `notes` and a `file`. Missing,
+noninteger or nonpositive programId returns400. Unknown/duplicated scalar fields,
+including forged participation references, return400. Draft edit accepts only
+notes/file. Final `POST /api/practice/drafts/{id}/submit?programId={id}` explicitly
+requires a valid programme; there is no JSON URL submission endpoint or fallback.
+
+TrainingParticipationFacade derives programme/link/enrollment/activation references
+from backend data in the existing transaction. New Drafts require an eligible ACTIVE
+self-assigned programme but do not freeze unsubmitted references. Final submission
+rechecks lifecycle, current enrollment activation, Skill availability and responsible
+Trainer eligibility, then protects historical associations. A bound Draft cannot
+silently change programme or activation; stale participation returns409. Legacy
+unscoped Drafts can bind only during an explicit eligible new submission, never by
+migration/inference. Owners may edit/delete their Draft after closure; cannot submit it.
+
+Locks follow Programme → Evidence. Reused NOWAIT row locks plus refresh/rechecks
+protect lifecycle and Draft mutation/submit/delete/assessment races. Only PENDING and
+ASSESSED evidence contributes to submitted progress. Valid evidence submitted while
+ACTIVE stays assessable after COMPLETED/CANCELLED/ARCHIVED by the current authorized
+Trainer; all other scope/reference/privacy checks still apply. Its assessment updates
+progress without changing lifecycle or issuing a certificate. Persisted legacy submitted
+evidence/assessments keep null participation, retain prior authorized assessment/media
+access and never contribute to programme progress. Scoped Trainer media/pending reads
+require Training scope; non-owner Barista media remains403, unrelated Trainer404.
+
+Practice reuses Training's actual paged ACTIVE self catalogue, required Skills and
+validated deep links, with an empty state when no eligible programme exists. Drafts/
+History load only when their tab is selected. Auth/transport/UI/storage/scoring remain
+the existing implementations. Details and evidence are recorded in the
+[integration verification](../../.agent/reports/uc03-enhancements-verification.md).
+
+## EN01–EN09 extension — 2026-12-06
+
+Owner-approved implementation extends the existing APIs; historical sections below
+describe earlier slices. Current integrated baseline:41b2dd9, existing UC03 feature branch. The
+[current plan](../../.agent/plans/uc03-manage-training-programs-plan.md) records
+explicit owner authorization for exact V14 Practice plus adapted V15 Training, narrow Practice/Assessment integration and
+private PDF configuration. Cuong review/CI/publication remain separate gates.
+
+### Program lifecycle, dates and queries
+
+`ProgramInput` adds optional `startDate` (calendar DATE) and boolean `draft`.
+`draft=true` creates a private DRAFT with a valid name/responsible Trainer and
+possibly empty skill/enrollment lists and absent dates. No draft assignment notice
+is generated. Omitted `draft` preserves existing ACTIVE-create compatibility.
+Updates use the actual Draft mode and an expected version. Existing ACTIVE clients
+may omit the new Start Date without clearing a previously stored value. Closed
+programs reject edits. All new assignments/skills are authoritatively revalidated.
+
+| Method | Path | Body / result |
+|---|---|---|
+| POST | `/api/training-programs/{id}/lifecycle` | `{version,action}`; action PUBLISH/COMPLETE/CANCEL/ARCHIVE; updated ProgramView |
+| POST | `/api/training-programs/{id}/deadline` | `{version,targetDate}`; strictly later deadline of ACTIVE program; updated ProgramView |
+| POST | `/api/training-programs/{id}/duplicate` | `{version,name}`; new DRAFT ProgramView with new identity and no enrollments/dates/history |
+
+Graph: DRAFT -> ACTIVE -> COMPLETED or CANCELLED -> ARCHIVED. PUBLISH requires
+Start Date, target date, at least one available competency and eligible Barista,
+eligible responsible Trainer and available documents for every PDF material.
+COMPLETE records actualCompletionDate using the existing Clock in UTC. Calendar
+ranges require targetDate >= startDate. Due Soon means today through today+3,
+inclusive; negative remainingDays is Overdue. Indicators are derived independently
+of lifecycle and never trigger automatic transitions or deadline-based rejection.
+Previously unknown start/actual dates stay null; no legacy dates are fabricated.
+
+Management GET list adds status, Manager-only trainerId, positive skillId, deadline
+(OVERDUE/DUE_SOON/ON_SCHEDULE/UNSCHEDULED), sort (ID/NAME/CREATED_DATE/DEADLINE) and
+direction (ASC/DESC). Default ID ASC preserves existing callers. Filters/search
+apply in the database before paging/counts; stable ID ties preserve pagination.
+Unknown query keys/invalid values fail 400; Trainer-supplied trainerId fails 403.
+Results preserve the actual sorted page IDs after batched projections.
+`statistics={total,active,drafts,overdue}` covers the entire authorized management
+scope, independent of selected filters; overdue counts dated programs before today.
+Assignment options add activeProgramCount using one batch query. Managers see all
+authorized programs; Trainers see only their assigned-program count, without names,
+peer assessments or other private details. Existing account eligibility is unchanged.
+
+ProgramSummary/ProgramView and self projections add nullable startDate,
+actualCompletionDate and `deadline={status,remainingDays}`. canEdit is true only
+for DRAFT/ACTIVE. Drafts remain excluded from every Barista read. Closed published
+programs remain visible to their current enrolled Baristas for historical access.
+Self details add canSubmitEvidence; the backend still reauthorizes every write.
+
+### Theoretical materials and private PDFs
+
+| Method | Path | Input / result |
+|---|---|---|
+| GET | `/api/training-programs/{id}/materials` | Scoped MaterialView[]; Manager/assigned Trainer/current self Barista |
+| POST | `/api/training-programs/{id}/materials` | `{version,title,category,content,referenceUrl,programSkillId}` |
+| PUT | `/api/training-programs/{id}/materials/{materialId}` | Same input; existing category is immutable |
+| DELETE | `/api/training-programs/{id}/materials/{materialId}?version=...` | New aggregate version |
+| PUT | `/api/training-programs/{id}/materials/{materialId}/document?version=...&filename=...` | Bounded raw `application/pdf` body; updated MaterialView |
+| GET | `/api/training-programs/{id}/materials/{materialId}/document` | Authenticated attachment; PDF bytes, no-store, nosniff, sandbox |
+
+Categories: THEORY_NOTE, REFERENCE_LINK, PDF_DOCUMENT. Titles are required/max200;
+theory content required/max20000 and rendered as plain text. Reference links are
+validated HTTPS URLs without embedded credentials, whitespace or nonstandard ports;
+the server does not fetch external links. programSkillId is null for program-wide
+content, otherwise an active link owned by this program. Retarget/remove materials
+before removing their linked competency. Material changes require editable scope,
+current version and the existing aggregate lock order, and advance the parent version.
+Mutation MaterialView includes the resulting programVersion for continued editing.
+A bounded maximum of 200 reference materials per program limits aggregate responses.
+
+PDF entries may exist before their document is uploaded; documentAvailable is false
+and publication rejects such entries. The UI performs real metadata/upload requests
+and exposes partial/uncertain outcomes. Actual PDFs are parsed using Apache PDFBox
+[3.0.8](https://pdfbox.apache.org/download.cgi) with its official
+[Loader API](https://pdfbox.apache.org/3.0/migration.html) (no existing private
+document contract was available); max10MiB/100 pages,
+unencrypted static documents only. Scripts/actions/forms/attachments/active content
+are rejected. Original filenames cannot contain paths/control characters. Random
+private storage keys never appear in DTOs or public URLs. Upload bodies are bounded
+before parsing. Training PDF uses bounded raw application/pdf; Practice multipart
+uploads remain enabled with their separate50MiB file/52MiB request limits. New files are removed on transaction
+rollback; replaced/deleted files are removed after commit. Duplication makes a new
+private document copy, so deleting a source material cannot invalidate the copy.
+Crash-orphan cleanup remains an operational limitation; no public access is possible.
+
+Compose adds a Training-owned persistent private volume; the existing Dockerfile
+creates it with application-user ownership. Local Start-Backend forwarding uses
+TRAINING_DOCUMENT_DIRECTORY. Exact PDF document gateway routes admit up to11MiB;
+the application enforces10MiB. Other API request bounds remain3MiB, except the
+upstream Practice52MiB route. Applied V1–V14 remain byte-identical to main. V15 adds the
+forward Training/material/event schema and nullable authoritative participation
+references to evidence/assessments. The committed UC02 V13 is carried forward exactly
+for retained-database compatibility, without importing UC02 business code.
+
+### Real participation and progress
+
+UC04 multipart creates and final Draft submit require programId for every new submission/resubmission.
+This intentional write-contract change is owner-approved on 2026-12-07. Missing,
+noninteger or nonpositive programId fails400. Program-associated submissions
+always call requireSubmissionScope in the evidence-write transaction and store its
+programId/programSkillId/enrollmentId/activationVersion. Callers select programId;
+only the backend derives link/enrollment/activation references. Only ACTIVE accepts new program submissions or resubmissions;
+an unsubmitted draft has no historical permission. There is no unscoped new-submission
+fallback. Practice uses actual paged/searchable ACTIVE self assignments via
+`GET /api/training/my-programs?status=ACTIVE`, then current self details/available
+required skills. No eligible assignment gives an empty state and no submit controls.
+Training navigation preselects only validated program/Skill context.
+
+Legacy evidence/assessments retain null participation references and their existing
+assessment workflow. They are never inferred into a program using Barista+Skill.
+No backfill or remapping to new enrollments/activation versions is performed.
+
+UC05 loads the real evidence through PracticeService.requireAssessmentEvidence,
+calls Training's assessment guard with its persisted references before taking an
+evidence NOWAIT lock, refreshes/rechecks PENDING state/references, and then executes
+the existing competency/scoring/analytics logic. Assessment stores the immutable
+participation snapshot. Valid evidence submitted during ACTIVE remains assessable
+after COMPLETED/CANCELLED/ARCHIVED by the currently authorized responsible Trainer,
+without requiring the historical Barista to remain login-eligible. Closed lifecycle
+never bypasses role/scope/reference checks. There is no automatic program transition
+or certificate issuance. Concurrent assessment of the same evidence fails closed.
+
+`GET /api/training-programs/{id}/progress` returns ProgramProgress: totalBaristas,
+completedBaristas, inProgressBaristas, notStartedBaristas, nullable overallPercentage,
+available and authorized Barista rows (userId/name, assessedSkills, pendingSkills,
+remainingSkills and nullable percentage). Required skill states are returned only
+for the self-only Barista projection; management uses paged aggregate rows rather
+than a Barista-by-Skill Cartesian payload. A Barista receives
+only their own row. Trainer scope is the currently responsible assignment.
+Distinct required link + enrollment + activation keys prevent repeated evidence
+and assessment double-counting. Completed assessment overrides pending evidence
+for the same required skill. No scores, pass/fail or certificate eligibility appear.
+Missing/unavailable competencies produce an explicit unavailable state and null
+percentage; zero denominators never yield fabricated completion.
+
+The original dependency direction is preserved: Training owns the small public
+TrainingEvidenceProgress/TrainingAssessmentProgress ports and TrainingActivity
+projection. Practice/Assessment own their adapters and queries over their own tables.
+Training never imports downstream persistence/implementation or reads their tables.
+Provider reads independently recheck authorized Training scope. No N+1 evidence or
+assessment query is used. Self list is enriched in one batch through
+TrainingProgressService.listMine, including personal progress and materialCount;
+there is no per-program card API fan-out.
+
+### Transactional notices
+
+Events: ASSIGNED, PUBLISHED, DEADLINE_UPDATED, COMPLETED, CANCELLED,
+TRAINER_REASSIGNED. Draft mutations generate none. Initial publication generates
+one PUBLISHED notice per current enrollment, not an additional ASSIGNED notice.
+Later active enrollment activations generate ASSIGNED. Existing recipients receive
+deadline/completion/cancellation/reassignment events in the same write transaction.
+Uniqueness is enforced per activation for assignment/publication, and per
+enrollment/activation/type/aggregate event version for other events. No-op information
+updates produce no deadline/reassignment event. Notice failure rolls back the write.
+Historical timestamps/activation rows remain unchanged. Legacy deadline snapshots
+start with the pre-migration current target, which is all the old contract exposed.
+New events persist their event-time target. Recipient reads add eventType while
+retaining assignedAt as the immutable event timestamp. assignmentActive means the
+same current activation remains enrolled in a published program; closed program
+history remains accessible, retired/old activations do not. No read/unread, email,
+queue or platform-wide notification architecture is introduced.
+
+The Barista Notifications dialog uses this real recipient-only API and suppresses
+navigation for inaccessible historical destinations. Existing auth, layouts, UI
+primitives and route guards remain authoritative. Original academic full-resolution
+Class/Sequence sources remain unavailable; this is an explicit owner-approved
+implementation adaptation, not a claim of academic alignment or final DoD.
+
 Status: S1 foundations, S2 Create/selectors, S3 management/self/notices reads and
 owner-authorized S4 Edit implemented. Updated2026-12-03. The nine completed training
 endpoints are three S2 endpoints, five S3 GET endpoints and S4 PUT below.

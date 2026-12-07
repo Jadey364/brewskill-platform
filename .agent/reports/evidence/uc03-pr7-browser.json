@@ -1,0 +1,35 @@
+{
+  "baseline": "41b2dd967bcbce61e5ce41ca787b843c69114c9e",
+  "gateway": "http://localhost:8096",
+  "date": "2026-12-07",
+  "status": "PASS",
+  "checks": [
+    "Manager real list/search/statistics",
+    "Theory-only materials and role controls",
+    "Authenticated browser PDF download: 624 bytes exactly matched",
+    "Browser file chooser PDF upload and re-download: exact byte match",
+    "Stale material version rejected with reload advice during concurrent API update",
+    "Duplicate Draft confirmation excludes historical data",
+    "Deadline confirmation and unchanged-date disabled state",
+    "Close confirmation preserves old assessment/no automatic certificate",
+    "Historical Trainer/Skill/enrollment protections in Edit and assignment dialog",
+    "Barista own programme card: authoritative 50 percent",
+    "320px own programme and typed notifications",
+    "Required Skill deep link preselects eligible Programme and Skill",
+    "390px Practice form: no horizontal page overflow",
+    "Browser JPEG Save Draft",
+    "Draft edit replaces JPEG with playable H264 MP4",
+    "Bound Programme disabled on Draft submit; successful real submit",
+    "Own History PENDING and authenticated shared blob video, visible 1-second test pattern",
+    "Trainer Assessment shared media and real submit success",
+    "Progress updated from 50 to 100 percent, programme remains ACTIVE",
+    "768px theory materials: no horizontal page overflow",
+    "1440px list/details/Assessment; no browser console errors"
+  ],
+  "pdfSha256": "c7fd7f435a6aa344490acf395f493d7956bb462394391b5f7bc3bb0a223ba180",
+  "limitations": [
+    "Native video play button was not activated; decoded first frame and 1-second duration were visible.",
+    "Duplicate/deadline/closure persistence exercised by real API acceptance; browser checked confirmation surfaces.",
+    "Full UC06 analytics/recommendation UI remains upstream foundation placeholders."
+  ]
+}

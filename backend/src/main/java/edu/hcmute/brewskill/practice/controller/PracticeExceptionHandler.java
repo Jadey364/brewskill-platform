@@ -23,6 +23,18 @@ public class PracticeExceptionHandler {
                 .body(ErrorResponse.of(ex.getCode(), ex.getMessage(), request.getRequestURI()));
     }
 
+    @ExceptionHandler(edu.hcmute.brewskill.training.service.TrainingFailure.class)
+    public org.springframework.http.ResponseEntity<
+                    edu.hcmute.brewskill.common.response.ErrorResponse>
+            trainingScope(
+                    edu.hcmute.brewskill.training.service.TrainingFailure failure,
+                    jakarta.servlet.http.HttpServletRequest request) {
+        return org.springframework.http.ResponseEntity.status(failure.status())
+                .body(
+                        edu.hcmute.brewskill.common.response.ErrorResponse.of(
+                                failure.code(), failure.getMessage(), request.getRequestURI()));
+    }
+
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ErrorResponse> tooLarge(HttpServletRequest request) {
         return ResponseEntity.status(413)

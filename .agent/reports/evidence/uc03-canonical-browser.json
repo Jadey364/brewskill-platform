@@ -1,0 +1,26 @@
+{
+  "baseline": "41b2dd967bcbce61e5ce41ca787b843c69114c9e",
+  "url": "http://localhost:8080",
+  "status": "PASS",
+  "checks": [
+    "Public login page and same-origin frontend",
+    "Existing Manager browser login",
+    "Actual11 original Training programmes with dates/status/statistics",
+    "Original programme details/lifecycle/deadline/duplicate controls",
+    "Theory materials empty state and authorized editor control",
+    "Actual0% progress from original records",
+    "Existing Manager browser logout",
+    "Existing Barista browser login",
+    "Own assignment empty state without fabricated data",
+    "Notifications empty state",
+    "Practice ACTIVE programme empty state with no submission form",
+    "Upstream Drafts and History tabs with own empty states",
+    "No browser console errors during inspected flows",
+    "Browser logout returns to login"
+  ],
+  "businessMutations": 0,
+  "limits": [
+    "Canonical new uploads/submissions/lifecycle/assessment/certification mutations intentionally not exercised; full389-check acceptance ran against the same image on isolated8098.",
+    "Canonical has no theory PDF or managed evidence to download; storage permissions and isolated round trips were verified."
+  ]
+}

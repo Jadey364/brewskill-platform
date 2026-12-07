@@ -27,8 +27,31 @@ public class TrainingProgramController {
     public ApiResponse<TrainingPage<ProgramSummary>> list(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "50") int size,
-            @RequestParam(defaultValue = "") String search) {
-        return ApiResponse.success(training.list(search, page, size));
+            @RequestParam(defaultValue = "") String search,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) Long trainerId,
+            @RequestParam(required = false) Long skillId,
+            @RequestParam(required = false) String deadline,
+            @RequestParam(defaultValue = "ID") String sort,
+            @RequestParam(defaultValue = "ASC") String direction,
+            @RequestParam java.util.Map<String, String> query) {
+        edu.hcmute.brewskill.training.domain.TrainingValidation.queryKeys(
+                query,
+                "page",
+                "size",
+                "search",
+                "status",
+                "trainerId",
+                "skillId",
+                "deadline",
+                "sort",
+                "direction");
+        return ApiResponse.success(
+                training.list(
+                        search,
+                        page,
+                        size,
+                        new ProgramFilter(status, trainerId, skillId, deadline, sort, direction)));
     }
 
     @GetMapping("/{id}")
@@ -57,6 +80,23 @@ public class TrainingProgramController {
                 Instant.now());
     }
 
+    @PostMapping("/{id}/lifecycle")
+    public ApiResponse<ProgramView> transition(@PathVariable Long id, @RequestBody JsonNode body)
+            throws JsonProcessingException {
+        TrainingRequestBinding.version(body);
+        return ApiResponse.success(
+                training.transition(id, mapper.treeToValue(body, ProgramCommands.Lifecycle.class)));
+    }
+
+    @PostMapping("/{id}/deadline")
+    public ApiResponse<ProgramView> deadline(@PathVariable Long id, @RequestBody JsonNode body)
+            throws JsonProcessingException {
+        TrainingRequestBinding.version(body);
+        return ApiResponse.success(
+                training.extendDeadline(
+                        id, mapper.treeToValue(body, ProgramCommands.Deadline.class)));
+    }
+
     private ProgramInput input(JsonNode body, boolean editing) throws JsonProcessingException {
         if (!body.isObject()) throw invalid("The program request is invalid.");
         if (editing) {
@@ -68,7 +108,7 @@ public class TrainingProgramController {
                 throw invalid("A current version is required only for an edit.");
         } else if (body.has("version"))
             throw invalid("Version must not be supplied when creating a program.");
-        for (String field : new String[] {"name", "description", "targetDate"}) {
+        for (String field : new String[] {"name", "description", "targetDate", "startDate"}) {
             var value = body.get(field);
             if (value != null && !value.isNull() && !value.isTextual())
                 throw invalid("The program request is invalid.");
@@ -84,6 +124,11 @@ public class TrainingProgramController {
         if (body.hasNonNull("targetDate")
                 && !body.get("targetDate").textValue().matches("[0-9]{4}-[0-9]{2}-[0-9]{2}"))
             throw invalid("Target Date must be a valid calendar date.");
+        if (body.hasNonNull("draft") && !body.get("draft").isBoolean())
+            throw invalid("Draft must be a boolean.");
+        if (body.hasNonNull("startDate")
+                && !body.get("startDate").textValue().matches("[0-9]{4}-[0-9]{2}-[0-9]{2}"))
+            throw invalid("Start Date must be a valid calendar date.");
         return mapper.treeToValue(body, ProgramInput.class);
     }
 

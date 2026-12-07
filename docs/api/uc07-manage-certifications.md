@@ -1,5 +1,16 @@
 # UC-07 - Manage Certifications API
 
+## PR7/UC03 regression — 2026-12-07
+
+On integrated main41b2dd9, the existing Assessment writer still recalculates the stored
+analytics AVG(total_score); eligibility uses the unchanged80 threshold. Real API
+verification covers legacy null-reference assessment, scoped media assessment,
+eligibility, below-threshold rejection, Barista403 and explicit Manager issuance.
+Assessment/100% Training progress never issues a certificate or closes a programme.
+No certification production implementation was changed by PR7 or this integration.
+Full UC06 analytics/recommendation UI/API is absent from this merged baseline; no new
+UC06 contract is invented. See the [integration evidence](../../.agent/reports/uc03-enhancements-verification.md).
+
 Owner: Trần Nguyễn Minh Cường; reviewer: Võ Nguyễn Ngọc Bích (pending).
 
 Authority: owner UC-07 request, FR-07, report pages 15-16.

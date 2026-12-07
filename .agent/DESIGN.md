@@ -1,5 +1,55 @@
 # Design boundary
 
+## PR7 integration — 2026-12-07 (current)
+
+Owner approves the integration from09ba50e into latest main
+`41b2dd967bcbce61e5ce41ca787b843c69114c9e` (PR7 secure Practice media/Drafts/History
+and Trainer media review). The feature branch was advanced by verified fast-forward
+without a new commit, stash/reset or working-file overwrite; all unpublished UC03
+EN01–EN09 work is preserved. No commit/push/PR/remote modification is authorized.
+
+The owner supersedes the earlier reservation: V14 Practice stays byte-exact with
+checksum-334316823; V15 Training is reserved after a fresh origin/all-ref check and
+uses checksum438649592. The immutable applied Training14 (checksum786730326) is
+archived outside Flyway locations. New isolated review8096 uses a verified V13 clone
+and separate DB/avatar/Practice-media/Training-PDF volumes. Canonical8080 and old
+review8094 remain intact. No repair/out-of-order/reset/schema-history edit.
+
+Practice/Assessment integration retains upstream managed-media/Draft/History behavior
+and all approved ACTIVE/self-enrollment/Skill/Trainer/reference checks. Drafts do not
+count as submitted progress; final submit rechecks scope under the existing shared
+locks. Legacy submitted evidence stays unassigned/assessable; valid scoped evidence
+remains assessable after closure. No scoring/criteria/analytics/certification change,
+automatic certificate or programme status change is introduced. Full UC06 is not in
+this merged PR; its unmerged branch is not imported.
+
+Local verification:306 backend tests,241 frontend tests,311 main API checks plus78
+extended checks, real PDF browser upload/download byte match, managed JPEG→Draft→MP4
+→Submit→Trainer Assessment→100% progress. Source/contracts/shared configuration and
+migrations still require Cuong review; hosted CI/merge gates remain open. UC03 remains
+IN_REVIEW. [Current plan](plans/uc03-manage-training-programs-plan.md) and
+[verification](reports/uc03-enhancements-verification.md) contain the evidence and limits.
+Earlier dated09ba50e/V14 Training records below are historical snapshots.
+
+## UC03 EN01–EN09 — 2026-12-07
+
+The owner authorizes the full extension, narrow Practice/Assessment integration,
+private storage/shared config and reserved V14. Existing aggregate/ORM version,
+lock order, stable retirement/reactivation and protected history remain authoritative.
+Training owns progress ports implemented by downstream adapters; it imports no
+downstream persistence/implementation. Every new evidence submission requires an
+ACTIVE self-assigned program and available linked Skill, checked transactionally;
+legacy history stays unassigned and assessable. Valid prior evidence remains
+assessable by the current authorized Trainer after program closure and updates
+progress without changing lifecycle or issuing certificates. Date indicators use
+UTC calendar days and inclusive3-day Due Soon. Materials are theory/reference only;
+static PDFs use bounded parsing/private authenticated downloads and transaction-aware
+file ownership. V13 is carried forward exactly; V14 is forward-only.
+[Plan/authorization](plans/uc03-manage-training-programs-plan.md),
+[contracts](../docs/api/uc03-manage-training-programs.md),
+[trace/layer sequence](../docs/traceability/uc03-manage-training-programs.md).
+External original diagrams, Cuong review, CI and official DoD remain separate gates.
+
 UC02 owner-approved2026-12-05 E01-E11 extends existing competency aggregate with
 effective parent/child lifecycle, batch safe usage, atomic definition duplication,
 optional Criterion JSONB guides and stable ordering. Owner reserves V13 and authorizes

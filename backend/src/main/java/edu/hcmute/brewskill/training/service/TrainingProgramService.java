@@ -7,6 +7,12 @@ import edu.hcmute.brewskill.training.dto.*;
 public interface TrainingProgramService {
     TrainingPage<ProgramSummary> list(String search, int page, int size);
 
+    TrainingPage<ProgramSummary> list(String search, int page, int size, ProgramFilter filter);
+
+    ProgramView transition(Long programId, ProgramCommands.Lifecycle input);
+
+    ProgramView extendDeadline(Long programId, ProgramCommands.Deadline input);
+
     ProgramView get(Long programId);
 
     ProgramView create(ProgramInput input);
