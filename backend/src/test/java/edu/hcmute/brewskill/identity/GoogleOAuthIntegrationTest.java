@@ -373,7 +373,7 @@ class GoogleOAuthIntegrationTest {
     @Test
     void expiredHandoffAndAccountVersionChangesAreRejected() throws Exception {
         String raw = handoff();
-        jdbc.update("UPDATE identity_contexts SET expires_at=now()-interval '1 second'");
+        jdbc.update("UPDATE identity_contexts SET expires_at=now()-interval '1 hour'");
         assertThatThrownBy(() -> completion.exchangeGoogle(raw))
                 .isInstanceOf(AuthenticationFailure.class);
         String stale = handoff();

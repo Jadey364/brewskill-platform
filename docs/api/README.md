@@ -27,8 +27,12 @@ completed roles use the same contract; no UC-08 user administration is exposed.
 The [UC-02 competency model contract](uc02-competency-models.md) provides group/skill/criteria
 CRUD for Trainer/Manager with assessment protection for UC-05.
 
-The [UC-04 practice evidence contract](uc04-submit-practice-evidence.md) provides barebone
-evidence submission for Barista and pending list for Trainer/Manager.
+The [UC-04 practice evidence contract](uc04-submit-practice-evidence.md) provides full
+multipart JPG/MP4 upload (≤50 MB), drafts, submission history and authenticated media for
+Barista, plus pending list/detail and evidence media for Trainer/Manager. The former JSON
+`POST /practice/submit` endpoint is removed. BR-01 enrollment validation remains a UC-03 gap.
+Media storage operations are documented in
+[practice media storage](../development/PRACTICE_MEDIA_STORAGE.md).
 
 The [UC-05 assessment contract](uc05-assess-performance.md) provides Trainer assessment
 with criteria scoring, skill protection, and analytics recalculation (completes UC-07).

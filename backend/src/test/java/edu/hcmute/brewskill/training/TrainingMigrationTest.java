@@ -67,7 +67,7 @@ class TrainingMigrationTest {
                                         + schema
                                         + ".flyway_schema_history WHERE version IS NOT NULL",
                                 Integer.class))
-                .isEqualTo(13);
+                .isEqualTo(14);
         if (previous > 0)
             assertThat(
                             jdbc.queryForObject(

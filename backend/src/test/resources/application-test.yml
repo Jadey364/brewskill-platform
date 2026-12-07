@@ -11,3 +11,6 @@ spring:
 brewskill:
   avatar:
     directory: target/test-avatars
+  practice:
+    media:
+      directory: target/test-practice-media

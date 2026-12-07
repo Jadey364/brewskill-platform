@@ -14,19 +14,22 @@ Local fixtures are labelled sample data and are not saved.
 
 UC-02 now provides real competency group/skill/criteria CRUD for Trainer and
 Manager, with PostgreSQL persistence and the approved two-column Competency
-Models layout. UC-04 provides barebone practice evidence submission for Barista
-and pending list for Trainer/Manager, with PostgreSQL persistence (URL-based file
-references, not file upload). UC-05 provides real Trainer assessment with criteria
-scoring, skill protection, and analytics recalculation, with PostgreSQL persistence.
-UC-07 provides real certification eligibility checks and issuance for Trainer and
-Manager, with PostgreSQL persistence and the approved two-tab Certifications layout,
-now using real analytics data from UC-05. Other business modules remain fixture previews.
+Models layout. UC-04 provides full practice evidence submission for Barista — secure JPG/MP4
+upload up to 50 MB with drafts and submission history — and authenticated
+pending-evidence media review for Trainer/Manager, with PostgreSQL persistence
+. UC-05 provides real Trainer assessment with criteria scoring, skill protection, and
+analytics recalculation, with PostgreSQL persistence. UC-07 provides real certification
+eligibility checks and issuance for Trainer and Manager, with PostgreSQL persistence
+and the approved two-tab Certifications layout, now using real analytics data from UC-05.
+Other business modules remain fixture previews.
 
 UC-01 Slice 1 provides username/email password login, short-lived JWTs, current
 identity/account/version checks, protected navigation and development-only ADMIN
-provisioning. Full UC-01 remains incomplete: rotating refresh, Remember Me/server
-logout, live Google verification and acceptance/review remain pending. Other module services
-remain unconnected; media, scoring, eligibility and certification are future work.
+provisioning. Full UC-01 remains incomplete: rotating refresh, Remember Me/server logout,
+live Google verification and acceptance/review remain pending. UC-03 training programs
+currently have schema (V10) only; UC-06 analytics and recommendations remain fixture
+previews. Practice media uses a private local volume with whole-object playback (no
+progressive streaming); weighted scoring and Trainer-scope rules await their use cases.
 The current owner-approved [authentication revision](docs/api/uc01-authentication.md)
 adds role-free Sign Up with optional email, one-time single-role onboarding, ADMIN approval for MANAGER and real
 Spring Google OIDC integration. Custom email verification is removed by forward V4.
@@ -79,10 +82,15 @@ Stop the stack with docker compose -p brewskill down; the database volume is ret
     npm run check
 
 Vite serves at http://localhost:5173 and proxies /api to localhost:8085.
-Competency Models (UC-02) uses real protected APIs and PostgreSQL persistence for
-Trainer and Manager. Other business module pages remain fixture previews. See the
-[UC-02 API and manual integration guide](docs/api/uc02-competency-models.md) and
-[local verification](.agent/reports/uc02-competency-models-verification.md).
+Competency Models (UC-02), Practice Evidence (UC-04), Assessment (UC-05) and Certifications
+(UC-07) use real protected APIs and PostgreSQL persistence. UC-04 uploads JPG/MP4 up to
+50 MB with drafts and history, and its media component is shared with the Trainer
+assessment dialog. Other business module pages remain fixture previews. See the
+[UC-02 API](docs/api/uc02-competency-models.md),
+[UC-04 API](docs/api/uc04-submit-practice-evidence.md),
+[UC-05 API](docs/api/uc05-assess-performance.md),
+[UC-07 API](docs/api/uc07-manage-certifications.md) and
+[practice media storage operations](docs/development/PRACTICE_MEDIA_STORAGE.md).
 
 ## Backend foundation
 

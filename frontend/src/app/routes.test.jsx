@@ -73,13 +73,34 @@ it('denies obsolete Manager user management access', async () => {
   expect(screen.queryByRole('link', { name: 'User Management' })).toBeNull()
 })
 
-it('shows the barista practice evidence submission form', async () => {
-  await authenticatedRoute('BARISTA', '/workspace/barista/practice/submit')
-  expect(screen.getByRole('heading', { level: 1, name: 'Submit Practice Evidence' })).toBeTruthy()
-  expect(screen.getByLabelText(/^Competency Skill/)).toBeTruthy()
-  expect(screen.getByLabelText(/^File URL/)).toBeTruthy()
-  expect(screen.getByLabelText(/^Notes/)).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Submit Evidence' })).toBeTruthy()
+it('shows the barista practice evidence upload form with drafts', async () => {
+  const skillsBody = { success: true, message: 'Success', data: [{ id: 1, name: 'Dosing' }] }
+  vi.stubGlobal('fetch', vi.fn(async () => ({
+    ok: true,
+    status: 200,
+    statusText: 'OK',
+    headers: { get: () => 'application/json' },
+    json: async () => skillsBody,
+    text: async () => JSON.stringify(skillsBody),
+    clone() { return this },
+  })))
+  try {
+    await authenticatedRoute('BARISTA', '/workspace/barista/practice/submit')
+    expect(screen.getByRole('heading', { level: 1, name: 'Submit Practice Evidence' })).toBeTruthy()
+    await screen.findByRole('option', { name: 'Dosing' })
+    expect(screen.getByLabelText(/^Competency Skill/)).toBeTruthy()
+    const file = screen.getByLabelText(/^Image or video evidence/)
+    expect(file.getAttribute('accept')).toBe('image/jpeg,video/mp4')
+    expect(screen.getByLabelText(/^Notes/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Save Draft' })).toBeTruthy()
+    const submitButton = screen.getByRole('button', { name: 'Submit Evidence' })
+    expect(submitButton.disabled).toBe(false)
+    fireEvent.submit(submitButton.closest('form'))
+    expect((await screen.findByRole('alert')).textContent)
+      .toContain('Please select a competency skill.')
+  } finally {
+    vi.unstubAllGlobals()
+  }
 })
 
 it('shows unconfigured Google, offers Remember Me and preserves not-found behavior', () => {
