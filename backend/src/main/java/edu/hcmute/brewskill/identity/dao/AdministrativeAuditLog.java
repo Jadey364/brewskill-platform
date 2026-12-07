@@ -50,7 +50,9 @@ public class AdministrativeAuditLog {
             Instant to) {
         var args = new ArrayList<Object>();
         String where =
-                " where (lower(actor_name) like ? escape '!' or lower(target_name) like ? escape '!' or lower(reason) like ? escape '!')";
+                " where (lower(actor_name) like ? escape '!' or lower(target_name) like ? escape '!' or lower(reason) like ? escape '!' or lower(actor_user.username) like ? escape '!' or lower(target_user.username) like ? escape '!')";
+        String source =
+                "administrative_audit_log log left join users actor_user on actor_user.id=log.actor_id left join users target_user on target_user.id=log.target_id";
         String pattern =
                 "%"
                         + search.toLowerCase(Locale.ROOT)
@@ -58,6 +60,8 @@ public class AdministrativeAuditLog {
                                 .replace("%", "!%")
                                 .replace("_", "!_")
                         + "%";
+        args.add(pattern);
+        args.add(pattern);
         args.add(pattern);
         args.add(pattern);
         args.add(pattern);
@@ -83,16 +87,15 @@ public class AdministrativeAuditLog {
         }
         long total =
                 jdbc.queryForObject(
-                        "select count(*) from administrative_audit_log" + where,
-                        Long.class,
-                        args.toArray());
+                        "select count(*) from " + source + where, Long.class, args.toArray());
         args.add(size);
         args.add((long) page * size);
         var rows =
                 jdbc.query(
-                        "select * from administrative_audit_log"
+                        "select log.*, actor_user.username actor_username, target_user.username target_username from "
+                                + source
                                 + where
-                                + " order by occurred_at desc,id desc limit ? offset ?",
+                                + " order by occurred_at desc,log.id desc limit ? offset ?",
                         (rs, n) ->
                                 new AdministrativeAuditView(
                                         rs.getLong("id"),
@@ -104,7 +107,9 @@ public class AdministrativeAuditLog {
                                         rs.getTimestamp("occurred_at").toInstant(),
                                         rs.getString("reason"),
                                         rs.getString("before_value"),
-                                        rs.getString("after_value")),
+                                        rs.getString("after_value"),
+                                        rs.getString("actor_username"),
+                                        rs.getString("target_username")),
                         args.toArray());
         return new AdministrativeAuditPage(rows, page, size, total, (total + size - 1) / size);
     }

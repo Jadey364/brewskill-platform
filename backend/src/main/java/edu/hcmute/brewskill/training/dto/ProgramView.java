@@ -28,7 +28,11 @@ public record ProgramView(
         baristas = List.copyOf(baristas);
     }
 
-    public record Person(Long id, String fullName) {}
+    public record Person(Long id, String fullName, String username) {
+        public Person(Long id, String fullName) {
+            this(id, fullName, null);
+        }
+    }
 
     public record LinkedSkill(
             Long linkId,
@@ -45,5 +49,17 @@ public record ProgramView(
             String email,
             boolean available,
             Instant assignedAt,
-            boolean referenced) {}
+            boolean referenced,
+            String username) {
+        public AssignedBarista(
+                Long enrollmentId,
+                Long userId,
+                String fullName,
+                String email,
+                boolean available,
+                Instant assignedAt,
+                boolean referenced) {
+            this(enrollmentId, userId, fullName, email, available, assignedAt, referenced, null);
+        }
+    }
 }

@@ -12,4 +12,6 @@ public record AdministrativeAuditView(
         Instant occurredAt,
         String reason,
         String beforeValue,
-        String afterValue) {}
+        String afterValue,
+        String actorUsername,
+        String targetUsername) {}

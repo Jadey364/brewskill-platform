@@ -1,5 +1,16 @@
 # BrewSkill — Official Team Assignments
 
+## User identification exception and V17 allocation — 2026-12-08
+
+The owner explicitly permits one cross-UC identification refinement on existing
+feature/uc08-manage-users, preserving UC08/UC03/V16 and forbidding new branches,
+worktrees or separate patches. This is not a permanent Git workflow change.
+The owner allocates V17 for missing Google usernames and approved additive Identity/
+Training/Manager read contracts, scoped shared display and tests. Bich authors;
+Cuong review remains required. No UC04–07/infrastructure edits, dependency or scoring
+change is authorized. V1–V16 and existing identities/data stay intact.
+[File scope and evidence](../.agent/plans/user-identification-plan.md).
+
 ## UC08 enhancement allocation - 2026-12-07 (current)
 
 The owner explicitly approves V16__user_administration.sql before SQL creation:

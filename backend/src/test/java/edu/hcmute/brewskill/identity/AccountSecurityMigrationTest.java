@@ -51,6 +51,7 @@ class AccountSecurityMigrationTest {
                             .dataSource(jdbc.getDataSource())
                             .schemas(schema)
                             .defaultSchema(schema)
+                            .target("12")
                             .load();
             after.migrate();
             after.validate();

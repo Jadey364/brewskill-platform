@@ -1,5 +1,16 @@
 # UC-08 - user management API
 
+## User identification extension — 2026-12-08
+
+Directory/details/actions and Manager request/history/decision UI use Avatar + Full
+Name + @username; directory no longer displays email as an identity discriminator.
+GET /auth/manager-requests adds optional `search` (<=254 characters), matching literal
+case-insensitive full name/username before pagination for all existing status filters.
+Existing no-search calls, reasons/current-state checks and request-ID decisions remain.
+Audit rows append current actorUsername/targetUsername, retain immutable name snapshots,
+and can search these usernames through Identity-owned joins. No audit history rewrite.
+[Approved scope and verification](../../.agent/plans/user-identification-plan.md).
+
 ## Current enhancement contract - 2026-12-07
 
 Owner-approved UC08.01-UC08.10 supersedes the historical contract below. The owner

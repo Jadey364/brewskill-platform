@@ -1,3 +1,5 @@
+import UserIdentity from '../../components/UserIdentity.jsx'
+import { userIdentityLabel } from '../../components/userIdentityLabel.js'
 import { useRef, useState } from 'react'
 import { Alert, Button, Dialog, Select, Textarea } from '../../components/ui/index.js'
 
@@ -20,7 +22,8 @@ export default function AccountStatusDialog({ account, action: selected, onClose
   }
   return <Dialog open title={`${label}?`} initialFocusRef={cancel} onClose={() => { if (!pending.current) onClose() }}>
     <form className="stack" onSubmit={confirm}>
-      <p>{action === 'lock' ? `Lock ${account.fullName}'s account? They will lose access, and existing sign-in tokens will be invalidated.` : action === 'unlock' || action === 'reactivate' ? `Restore ${account.fullName}'s sign-in eligibility? They must sign in again. Existing onboarding and Manager approval requirements still apply.` : action === 'deactivate' ? `Deactivate ${account.fullName}'s account? Access will be revoked. Historical business records will be preserved.` : `Change ${account.fullName}'s role? Business references may prevent this change. The user must sign in again. Manager access requires the existing approval workflow.`}</p>
+      <UserIdentity user={account} />
+      <p>{action === 'lock' ? `Lock ${userIdentityLabel(account)}'s account? They will lose access, and existing sign-in tokens will be invalidated.` : action === 'unlock' || action === 'reactivate' ? `Restore ${userIdentityLabel(account)}'s sign-in eligibility? They must sign in again. Existing onboarding and Manager approval requirements still apply.` : action === 'deactivate' ? `Deactivate ${userIdentityLabel(account)}'s account? Access will be revoked. Historical business records will be preserved.` : `Change ${userIdentityLabel(account)}'s role? Business references may prevent this change. The user must sign in again. Manager access requires the existing approval workflow.`}</p>
       {action === 'role' && <Select label="New role" value={role} onChange={event => setRole(event.target.value)} disabled={busy}>{['BARISTA', 'TRAINER'].filter(value => value !== account.role).map(value => <option key={value}>{value}</option>)}</Select>}
       <Textarea label="Administrative reason" value={reason} onChange={event => setReason(event.target.value)} required maxLength={500} disabled={busy} />
       {error && <Alert tone="error"><p>{error.message || 'The account could not be updated.'}</p>{error.status === 409 && <Button variant="secondary" onClick={onReload}>Reload account</Button>}</Alert>}

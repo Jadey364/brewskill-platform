@@ -1,5 +1,16 @@
 # UC-01 Google OpenID Connect
 
+## Username standardization — 2026-12-08
+
+Owner allocates V17 to fill only missing Google usernames and require a username
+for Google identities. Existing lowercase/unique local username rules and username
+immutability remain. New Google usernames use random UUIDs, without private email
+derivation; collision retries and a per-name transaction lock shared with local
+registration protect concurrent creation. The database UNIQUE constraint remains
+authoritative. Existing usernames/IDs/subjects/roles/status/relationships are retained.
+Google login still resolves the stable subject; no password or linking is introduced.
+V1–V16 stay immutable. [Scope and evidence](../../.agent/plans/user-identification-plan.md).
+
 2026-12-04 extension: normal Google login/registration remains the same subject-based
 Spring mechanism; remember preference is retained through handoff/onboarding.
 Optional email management adds fresh same-subject Google reauthentication with

@@ -1,9 +1,9 @@
+import UserIdentity from '../../components/UserIdentity.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import { Alert, Badge, Button, Card, LoadingSpinner, PageHeader } from '../../components/ui/index.js'
 import BackButton from '../../app/components/BackButton.jsx'
 import { useAuth } from '../auth/useAuth.js'
-import UserAvatar from '../auth/UserAvatar.jsx'
 import { createUserService } from './service.js'
 import AccountStatusDialog from './AccountStatusDialog.jsx'
 import AuditLogsPage from './AuditLogsPage.jsx'
@@ -47,7 +47,7 @@ export default function UserDetailsPage() {
     <PageHeader title="User details" description="Review account information and access." actions={<BackButton fallbackTo={`/workspace/admin/users${location.search}`} />} />
     {notice && <Alert tone="success" onDismiss={() => setNotice('')}>{notice}</Alert>}
     {!current ? <LoadingSpinner label="Loading user details" /> : current.error ? <Alert tone="error"><div className="stack"><p>{current.error}</p><Button variant="secondary" onClick={() => setRevision(value => value + 1)}>Retry loading account</Button></div></Alert> : <>
-      <Card><div className="users-identity"><UserAvatar user={{ fullName: account.fullName, username: account.username }} large /><div className="stack"><h2 className="text-section">{account.fullName}</h2><div className="row"><Badge>{account.role || 'Not assigned'}</Badge><Badge tone={account.status === 'ACTIVE' ? 'success' : account.status === 'LOCKED' ? 'error' : 'neutral'}>{account.status}</Badge></div></div></div></Card>
+      <Card><div className="users-identity"><UserIdentity user={account} large /><div className="stack"><div className="row"><Badge>{account.role || 'Not assigned'}</Badge><Badge tone={account.status === 'ACTIVE' ? 'success' : account.status === 'LOCKED' ? 'error' : 'neutral'}>{account.status}</Badge></div></div></div></Card>
       <Card title="Account Information" headingLevel={2}><dl className="users-information">
         {[['Full name', account.fullName], ['Username', account.username || 'Not provided'], ['Email address', account.email || 'Not provided'], ['Role', account.role || 'Not assigned'], ['Account status', account.status], ['Onboarding status', account.onboardingStatus.replaceAll('_', ' ')], ['Last login', account.lastLoginAt ? new Date(account.lastLoginAt).toLocaleString() : 'Not recorded'], ['Authentication methods', account.signInMethods?.join(', ') || 'Not recorded'], ['Account created', account.createdAt ? new Date(account.createdAt).toLocaleString() : 'Not recorded']].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl></Card>

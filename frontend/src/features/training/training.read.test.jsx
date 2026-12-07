@@ -100,7 +100,7 @@ it('renders authoritative Details and grouped tabs with unavailable retained Bar
   expect(screen.getByText('Manager A')).toBeTruthy(); fireEvent.click(screen.getByRole('tab', { name: 'Competencies' }))
   expect(screen.getByRole('heading', { name: 'Espresso Preparation' })).toBeTruthy(); expect(screen.getByText('Dosing')).toBeTruthy()
   fireEvent.keyDown(screen.getByRole('tab', { name: 'Competencies' }), { key: 'ArrowRight' })
-  const table = screen.getByRole('table', { name: 'Assigned Baristas' }); expect(within(table).getByText('Unavailable account')).toBeTruthy(); expect(within(table).getByText('Email not provided')).toBeTruthy()
+  const table = screen.getByRole('table', { name: 'Assigned Baristas' }); expect(within(table).getByText('Unavailable account')).toBeTruthy(); expect(within(table).getByText('Username unavailable')).toBeTruthy(); expect(within(table).queryByText('Email not provided')).toBeNull()
   expect(screen.getByRole('tab', { name: 'Baristas' }).getAttribute('aria-selected')).toBe('true')
 })
 it('route ID changes clear stale Details and ignore an older response', async () => {

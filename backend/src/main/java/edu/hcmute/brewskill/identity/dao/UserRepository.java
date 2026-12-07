@@ -18,7 +18,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
             select u.id from User u where u.status = edu.hcmute.brewskill.identity.domain.AccountStatus.ACTIVE
             and u.onboardingStatus = edu.hcmute.brewskill.identity.domain.OnboardingStatus.COMPLETED
             and :role member of u.roles and :role member of u.defaultActiveRoles
-            and (lower(u.fullName) like :pattern escape '!' or lower(u.email) like :pattern escape '!')
+            and (lower(u.fullName) like :pattern escape '!' or lower(u.username) like :pattern escape '!' or lower(u.email) like :pattern escape '!')
             order by u.id
             """)
     Page<Long> findTrainingCandidateIds(Role role, String pattern, Pageable pageable);
@@ -27,7 +27,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Query(
             value =
                     """
-            select u.id,u.full_name,u.email,u.status,u.onboarding_status,r.role,d.role,u.authorization_version
+            select u.id,u.full_name,u.email,u.status,u.onboarding_status,r.role,d.role,u.authorization_version,u.username
             from users u left join user_roles r on r.user_id=u.id
             left join user_default_roles d on d.user_id=u.id where u.id in :ids order by u.id
             """,
@@ -74,6 +74,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query(value = "select id from users where id = :id for update", nativeQuery = true)
     Optional<Long> lockIdentity(Long id);
+
+    @Query(
+            value =
+                    "select 1 from pg_advisory_xact_lock(hashtextextended('brewskill.username:' || :username, 0))",
+            nativeQuery = true)
+    Integer lockUsername(String username);
 
     /** Do not wait while holding another row: existing approval writers lock the actor first. */
     @Query(value = "select id from users where id = :id for update nowait", nativeQuery = true)

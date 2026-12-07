@@ -1,5 +1,30 @@
 # UC-08 development assistance log
 
+## Cross-UC identification — 2026-12-08
+
+Sources: owner standardization attachment, explicit one-time UC08 branch exception
+and V17 allocation; fetched main8f0217c, actual clean402a42a source, mandatory rules,
+existing DTO/facade/mapper/UI/tests. No academic artifacts or permanent workflow rule
+changed. Actual gaps: Google username NULL; Training scalar/read/client projections
+lack username; Manager list lacks username search. Local lowercase uniqueness and
+directory search already work; UC02 has no identity display and receives no changes.
+
+Implemented scoped shared display/fallback plus additive read/search contracts and
+collision-safe Google allocation/backfill. Preserve ID mutation authority, stable
+Google subject/no password, existing versions/locks/privacy and all prior migrations.
+Rejected: email-derived handles, name-based keys, new ownership/avatar permissions,
+protected-module/infrastructure edits, redesign/dependencies and unrelated cleanup.
+Initial failures (test getter/fixture, deferred-trigger ALTER constraint, avatar
+provider coupling, obsolete email assertion and required-label assertion) were
+investigated and corrected without skipping tests or weakening business constraints.
+Backup restore and exact data checks, final commands/results, grouped paths and
+remaining review/CI/browser limits are in the linked
+[plan/evidence](../plans/user-identification-plan.md). No stage/commit/push/PR/merge.
+Final local results:319 backend/258 frontend tests, lint/build/verify pass;17 actual
+API checks pass; actual browser same-name selection, added/removed confirmation and
+saved roster pass. V17 checksum -277294761; one Google username backfilled, all other
+original353-row/27-table values/history preserved immediately after migration.
+
 Date: 2026-11-27. Feature: UC-08 Manage Users. Human reviewer: Cuong, pending.
 
 Sources: owner's UC-08 implementation attachment; repository assignments/instructions,

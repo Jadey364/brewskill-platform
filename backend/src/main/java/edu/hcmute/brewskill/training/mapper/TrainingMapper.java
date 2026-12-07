@@ -21,7 +21,14 @@ public class TrainingMapper {
     public TrainingPage<AssignmentOption> options(TrainingIdentityPage page) {
         return new TrainingPage<>(
                 page.items().stream()
-                        .map(ref -> new AssignmentOption(ref.id(), ref.fullName(), ref.email()))
+                        .map(
+                                ref ->
+                                        new AssignmentOption(
+                                                ref.id(),
+                                                ref.fullName(),
+                                                ref.email(),
+                                                null,
+                                                ref.username()))
                         .toList(),
                 page.page(),
                 page.size(),
@@ -84,7 +91,8 @@ public class TrainingMapper {
                                             ref.email(),
                                             ref.eligible(),
                                             enrollment.getAssignedAt(),
-                                            enrollment.isReferenced());
+                                            enrollment.isReferenced(),
+                                            ref.username());
                                 })
                         .toList();
         var creator = identities.get(program.getCreatedById());
@@ -98,8 +106,8 @@ public class TrainingMapper {
                 program.getVersion(),
                 linked.size(),
                 assigned.size(),
-                new ProgramView.Person(creator.id(), creator.fullName()),
-                new ProgramView.Person(trainer.id(), trainer.fullName()),
+                new ProgramView.Person(creator.id(), creator.fullName(), creator.username()),
+                new ProgramView.Person(trainer.id(), trainer.fullName(), trainer.username()),
                 program.getCreatedAt(),
                 program.getUpdatedAt(),
                 linked,
@@ -122,7 +130,7 @@ public class TrainingMapper {
                 row.version(),
                 row.competencyCount(),
                 row.assignedBaristaCount(),
-                new ProgramView.Person(trainer.id(), trainer.fullName()),
+                new ProgramView.Person(trainer.id(), trainer.fullName(), trainer.username()),
                 java.util.Set.of("DRAFT", "ACTIVE").contains(row.status()),
                 row.startDate(),
                 row.actualCompletionDate(),
@@ -139,7 +147,7 @@ public class TrainingMapper {
                 row.targetDate(),
                 row.status(),
                 row.competencyCount(),
-                new ProgramView.Person(trainer.id(), trainer.fullName()),
+                new ProgramView.Person(trainer.id(), trainer.fullName(), trainer.username()),
                 new MyProgramSummary.OwnAssignment(enrollment.getId(), enrollment.getAssignedAt()),
                 row.startDate(),
                 row.actualCompletionDate(),
@@ -164,7 +172,7 @@ public class TrainingMapper {
                 program.getTargetDate(),
                 program.getStatus(),
                 skillRefs.size(),
-                new ProgramView.Person(trainer.id(), trainer.fullName()),
+                new ProgramView.Person(trainer.id(), trainer.fullName(), trainer.username()),
                 new MyProgramSummary.OwnAssignment(own.getId(), own.getAssignedAt()),
                 skillRefs.stream()
                         .map(

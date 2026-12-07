@@ -120,7 +120,8 @@ public class TrainingProgressServiceImpl implements TrainingProgressService {
                             pending,
                             required.size() - done - pending,
                             available ? 100.0 * done / required.size() : null,
-                            List.copyOf(states)));
+                            List.copyOf(states),
+                            names.get(person.getBaristaId()).username()));
         }
         Double overall =
                 available && !people.isEmpty()

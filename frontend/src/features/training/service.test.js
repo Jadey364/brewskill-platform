@@ -29,6 +29,24 @@ it('reuses actual dictionary reads and rejects unsafe competency IDs', async () 
 const readCore = { id: 10, name: 'Espresso', description: '', targetDate: '2026-12-20', status: 'ACTIVE', competencyCount: 1, assignedTrainer: { id: 5, fullName: 'Trainer A' } }
 const assigned = { ...readCore, assignment: { enrollmentId: 21, assignedAt: '2026-12-03T00:00:00Z' } }
 const pageOf = items => ({ items, page: 0, size: 50, totalElements: items.length, totalPages: items.length ? 1 : 0 })
+
+it('preserves username through selector, management detail and progress projections', async () => {
+  const request = vi.fn(), service = createTrainingService(request)
+  request.mockResolvedValueOnce(pageOf([{ id: 21, fullName: 'Same Name', username: 'barista.one', email: null }]))
+  expect((await service.options('baristas', {})).items[0].username).toBe('barista.one')
+  const time = '2026-12-07T00:00:00Z'
+  request.mockResolvedValueOnce({ ...readCore, version: 0, assignedBaristaCount: 1, createdAt: time, updatedAt: time, canEdit: true, canReassignTrainer: true, createdBy: { id: 3, fullName: 'Same Name', username: 'manager.one' }, assignedTrainer: { id: 5, fullName: 'Same Name', username: 'trainer.one' }, skills: [{ linkId: 1, skillId: 2, groupId: 3, groupName: 'Group', name: 'Dosing', referenced: false }], baristas: [{ enrollmentId: 4, userId: 21, fullName: 'Same Name', username: 'barista.one', email: null, assignedAt: time, available: true, referenced: false }] })
+  const detail = await service.details(10)
+  expect(detail.createdBy.username).toBe('manager.one')
+  expect(detail.assignedTrainer.username).toBe('trainer.one')
+  expect(detail.baristas[0].username).toBe('barista.one')
+  request.mockResolvedValueOnce({ programId: 10, totalBaristas: 1, completedBaristas: 0, inProgressBaristas: 0, notStartedBaristas: 1, overallPercentage: 0, available: true, baristas: [{ userId: 21, fullName: 'Same Name', username: 'barista.one', assessedSkills: 0, pendingSkills: 0, remainingSkills: 1, percentage: 0, skills: [] }] })
+  expect((await service.progress(10)).baristas[0].username).toBe('barista.one')
+})
+it('rejects a malformed added username without weakening existing ID validation', async () => {
+  const request = vi.fn(async () => pageOf([{ id: 21, fullName: 'Same Name', username: { secret: 'invalid' }, email: null }]))
+  await expect(createTrainingService(request).options('baristas', {})).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
+})
 it('applies the complete ProgramView contract to successful create responses without retry', async () => {
   const valid = { ...readCore, version: 0, assignedBaristaCount: 1, canEdit: true, canReassignTrainer: false,
     createdBy: { id: 5, fullName: 'Trainer A' }, createdAt: '2026-12-03T00:00:00Z', updatedAt: '2026-12-03T00:00:00Z',
