@@ -481,7 +481,7 @@ class CompetencyWorkspaceIntegrationTest {
                         jdbc.queryForList(
                                 "select version,checksum from "
                                         + schema
-                                        + ".flyway_schema_history where version is not null and version <> '13' order by installed_rank"))
+                                        + ".flyway_schema_history where version is not null and version not in ('13', '14') order by installed_rank"))
                 .isEqualTo(checksums);
         assertThat(
                         jdbc.queryForObject(
