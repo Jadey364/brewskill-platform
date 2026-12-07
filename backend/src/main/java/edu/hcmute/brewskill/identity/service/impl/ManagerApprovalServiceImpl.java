@@ -18,16 +18,19 @@ public class ManagerApprovalServiceImpl implements ManagerApprovalService {
     private final ManagerRequestRepository requests;
     private final CurrentIdentityFacade identities;
     private final Clock clock;
+    private final AdministrativeAuditLog audit;
 
     public ManagerApprovalServiceImpl(
             UserRepository users,
             ManagerRequestRepository requests,
             CurrentIdentityFacade identities,
-            Clock clock) {
+            Clock clock,
+            AdministrativeAuditLog audit) {
         this.users = users;
         this.requests = requests;
         this.identities = identities;
         this.clock = clock;
+        this.audit = audit;
     }
 
     private Long requireAdmin() {
@@ -35,7 +38,10 @@ public class ManagerApprovalServiceImpl implements ManagerApprovalService {
         if (!identity.activeRoles().contains(Role.ADMIN)) throw denied();
         users.lockIdentity(identity.userId()).orElseThrow(this::denied);
         User admin = users.findById(identity.userId()).orElseThrow(this::denied);
-        if (admin.getStatus() != AccountStatus.ACTIVE
+        if (admin.getAuthorizationVersion() != identity.authenticatedVersion()
+                || admin.getOnboardingStatus() != OnboardingStatus.COMPLETED
+                || !admin.getDefaultActiveRoles().equals(java.util.Set.of(Role.ADMIN))
+                || admin.getStatus() != AccountStatus.ACTIVE
                 || !admin.getRoles().equals(java.util.Set.of(Role.ADMIN))) throw denied();
         return admin.getId();
     }
@@ -43,7 +49,7 @@ public class ManagerApprovalServiceImpl implements ManagerApprovalService {
     @Override
     public List<ManagerRequestView> pending(int page) {
         requireAdmin();
-        if (page < 0)
+        if (page < 0 || page > Integer.MAX_VALUE / 50)
             throw new AuthenticationFailure(400, "VALIDATION_ERROR", "Page must be nonnegative.");
         return requests
                 .findByStatusOrderByCreatedAtAscIdAsc("PENDING", PageRequest.of(page, 50))
@@ -53,8 +59,27 @@ public class ManagerApprovalServiceImpl implements ManagerApprovalService {
     }
 
     @Override
+    public List<ManagerRequestView> history(int page, String status) {
+        requireAdmin();
+        if (page < 0
+                || page > Integer.MAX_VALUE / 50
+                || !java.util.Set.of("PROCESSED", "APPROVED", "REJECTED").contains(status))
+            throw new AuthenticationFailure(
+                    400, "VALIDATION_ERROR", "The request history query is invalid.");
+        return requests.findHistory(status, PageRequest.of(page, 50)).stream()
+                .map(r -> ManagerRequestViews.of(r, users.findById(r.getUserId()).orElseThrow()))
+                .toList();
+    }
+
+    @Override
     public ManagerRequestView review(Long id, boolean approved, String reason) {
         Long admin = requireAdmin();
+        if (reason == null || reason.isBlank() || reason.length() > 500)
+            throw new AuthenticationFailure(
+                    400,
+                    "VALIDATION_ERROR",
+                    "A decision reason of 1 to 500 characters is required.");
+        reason = reason.strip();
         Long userId =
                 requests.findUserId(id)
                         .orElseThrow(
@@ -77,6 +102,16 @@ public class ManagerApprovalServiceImpl implements ManagerApprovalService {
         request.review(approved, admin, reason, clock.instant());
         users.saveAndFlush(user);
         requests.saveAndFlush(request);
+        User actor = users.findById(admin).orElseThrow(this::denied);
+        audit.append(
+                admin,
+                actor.getFullName(),
+                userId,
+                user.getFullName(),
+                approved ? "APPROVE_MANAGER" : "REJECT_MANAGER",
+                reason,
+                "PENDING",
+                request.getStatus());
         return ManagerRequestViews.of(request, user);
     }
 

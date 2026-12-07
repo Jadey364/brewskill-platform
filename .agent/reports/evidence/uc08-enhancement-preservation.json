@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "originalNonSessionRowsAndColumnsExact": true,
+  "usersCount": 27,
+  "auditCount": 0,
+  "onlyNormalSessionRateLimitAndLastLoginChanges": true,
+  "historyV1ToV15Exact": true
+}

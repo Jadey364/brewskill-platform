@@ -1,5 +1,74 @@
 # UC-08 - Manage Users
 
+## Enhancement execution - 2026-12-07 (current)
+
+Tasks: UC08.01-UC08.10 IN_REVIEW. Owner: Vo Nguyen Ngoc Bich. Reviewer:
+Tran Nguyen Minh Cuong (approval pending). The current owner attachment
+`a8382771-6a29-43c0-a2f8-4837877518d8` supersedes the historical read-only/lock-only
+scope below. Implementation, UI, tests and documentation use English.
+
+Git: clean entry on UC03 `3da08f0`; fetched origin; safely switched the existing
+`feature/uc08-manage-users` and fast-forwarded from `a645b5c` to latest main
+`8f0217c`. No commit, push, PR, new branch or worktree is authorized.
+
+### Approved sources and scope
+
+Current owner request approves directory/authentication metadata, actual role/status
+statistics, bounded search/filter/sort/pages, account details, safe role changes,
+reasoned lock/unlock/deactivation/reactivation, Manager review/history and read-only
+administrative audit. Preserve Single Role, UC01/Google/recovery/onboarding and all
+historical business records. No invite/delete/impersonation/password reset/session
+management/dependency upgrades/global styling. Historical diagram availability
+remains as recorded below; no external messages or academic approval are invented.
+
+### Ownership and affected files
+
+| Path/layer | Owner | Planned change | Authorization/review |
+|---|---|---|---|
+| `backend/.../identity/{controller,dto,service,entity,dao,mapper}` | Bich | Extend existing UC08 services, safe metadata, counts/sort, review history; transactional mutations/audit after coordination | Current owner request; Cuong review pending |
+| `frontend/src/features/users/` and `auth/ManagerRequestsPage.jsx` | Bich | Existing shell/primitives; Users, Manager Requests/history, Audit Logs | Current owner request |
+| `common/config/SecurityConfig.java`, frontend routes/navigation | Shared | Narrow ADMIN-only new UC08 endpoints/area | Owner explicitly approved in this chat; Cuong review pending |
+| Forward V16 migration | Bich | Nullable actual last login and append-only administrative audit | Owner explicitly reserved V16 before SQL creation |
+| Read-only dependency providers in training/practice/assessment/certification | Respective UC owner | Reject role changes with business references; never modify dependencies | Owner explicitly authorized only read-only provider DAO/facade/tests |
+| Relevant backend/frontend tests and UC08 API/trace/evidence/task/AI records | Bich | Meaningful security, persistence, concurrency and UI coverage | Current owner request |
+
+### Cross-module agreement and blockers
+
+Existing version-based bearer/context invalidation remains authoritative. Directory,
+counts, safe authentication methods and Manager history can use existing schema.
+Last-login persistence/audit require a reserved forward migration; there is currently
+no V16+ on inspected local/fetched refs. Authenticated open-PR inspection is unavailable
+(`gh` absent), so absence of competing PRs is not claimed. Required dependency facade
+does not exist. A concrete V16/shared-contract and read-only-provider authorization
+request was explicitly approved by the owner in this chat before dependent code/SQL.
+The reservation is recorded in TEAM_ASSIGNMENTS; exact downstream changes are the
+`{Training,Practice,Assessment,Certification}AccountRoleDependenciesQueries` DAOs and
+matching service adapters. Existing Training contract/migration regression tests are
+updated for the required reason and V16; no downstream writer is modified.
+
+### Security and implementation design
+
+HTTP -> ADMIN facade -> validated bounded query/ordered NOWAIT actor-target locks ->
+current actor/target version/state checks -> dependency guard for role changes ->
+aggregate mutation -> flush/version invalidation -> audit in same transaction -> safe
+DTO. No direct cross-module persistence imports. Audit exposes allowlisted before/after
+role/status only, no credentials/provider subjects/token/storage keys. Preserve Manager
+approval; ordinary management cannot grant MANAGER or ADMIN. Unknown historical login
+stays unknown, refresh is not a new login. All administrative records are read-only.
+
+### Verification, traceability and completion
+
+Run focused real PostgreSQL identity/UI tests during work, then backend Maven verify;
+frontend npm ci/lint/test:run/build; Compose config; actual PostgreSQL migration and
+gateway/API/UI checks at localhost:8080 where changes are available. Preserve canonical
+data; use synthetic accounts and isolated databases for mutating regression tests.
+Record only observed outcomes in the existing UC08 verification report. Update existing
+API/trace/task/AI documents. UC08 stays IN_PROGRESS/IN_REVIEW until CI, Cuong approval
+and an explicitly authorized merged PR. Earlier evidence below describes prior scope. Final local gates pass:313 backend/
+249 frontend tests,91 clone API+17 race/restart+89 canonical smoke checks, actual
+browser/UI/persistence and V15->V16 data preservation. Canonical8080 is healthy.
+See the existing verification report for actual command outcomes and limitations.
+
 Date: 2026-11-27 (Asia/Saigon). Tasks: UC08-P IN_REVIEW (S0 owner-approved);
 UC08-I IN_REVIEW; UC08-V IN_PROGRESS (other-member review/CI/merge pending).
 Owner: Vo Nguyen Ngoc Bich (complete vertical slice).

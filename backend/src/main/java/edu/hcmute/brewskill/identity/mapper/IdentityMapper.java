@@ -8,10 +8,14 @@ import java.util.*;
 public final class IdentityMapper {
     private IdentityMapper() {}
 
-    public static CurrentIdentity current(User u, Set<Role> active) {
+    public static Set<String> signInMethods(User u) {
         Set<String> methods = new HashSet<>();
         if (u.hasLocalPassword()) methods.add("PASSWORD");
         if (u.hasGoogleIdentity()) methods.add("GOOGLE");
+        return Set.copyOf(methods);
+    }
+
+    public static CurrentIdentity current(User u, Set<Role> active) {
         return new CurrentIdentity(
                 u.getId(),
                 u.getUsername(),
@@ -23,7 +27,7 @@ public final class IdentityMapper {
                 u.getOnboardingStatus(),
                 u.getEmail(),
                 u.getCreatedAt(),
-                methods,
+                signInMethods(u),
                 u.getAvatarKey() == null ? u.getGooglePictureUrl() : "/api/auth/me/avatar",
                 u.getAuthorizationVersion(),
                 u.getEmailVerifiedAt(),

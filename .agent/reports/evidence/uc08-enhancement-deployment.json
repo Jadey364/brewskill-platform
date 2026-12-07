@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "url": "http://localhost:8080",
+  "migration": "V16",
+  "checksum": -1454758665,
+  "originalTables": 26,
+  "originalRows": 321,
+  "allOriginalRowsAndColumnsExactBeforeSmoke": true,
+  "historyV1ToV15Exact": true,
+  "originalPostgresContainerAndVolumeExact": true,
+  "backendFileVolumesAndSecuritySettingsPreserved": true,
+  "keyBytesVerifiedExact": true,
+  "syntheticCloneFixturesImported": false,
+  "backupArchiveBytes": 103146,
+  "backupArchiveSHA256": "0540bfef4b245848cbbe38c947c18d2beedb6d40c9917a2f64d9bbaae54fceba",
+  "backendImage": "sha256:8ad08861574742614901c5211abefcf80efb53f95cf15d02bfc1c441f50b5baa",
+  "frontendImage": "sha256:8c371606a32eeefd0a8aad407c37609b0e46a42506ffd2ce85232b8cf3673cb4",
+  "initialGuardRollback": "App restored to pinned old images after strict mount-array assertion; Windows bind source spelling normalized and exact key bytes verified. V16/data/history preserved; no database rollback or repair."
+}

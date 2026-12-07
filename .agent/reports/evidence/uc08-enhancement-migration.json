@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "history": [
+    "1|V1__create_identity.sql|-1798850963|t",
+    "2|V2__secure_identity_access.sql|-869936802|t",
+    "3|V3__email_verification.sql|-1307840543|t",
+    "4|V4__role_onboarding.sql|517140516|t",
+    "5|V5__optional_email_and_role_remediation.sql|2056508622|t",
+    "6|V6__single_role_policy.sql|1136320066|t",
+    "7|V7__self_service_profile.sql|-338196088|t",
+    "8|V8__competency_models.sql|-664484837|t",
+    "9|V9__certifications.sql|455339451|t",
+    "10|V10__training_programs.sql|-1714113546|t",
+    "11|V11__practice_and_assessments.sql|1160746351|t",
+    "12|V12__account_security.sql|-862319301|t",
+    "13|V13__competency_workspace.sql|-1581042531|t",
+    "14|V14__practice_evidence_media.sql|-334316823|t",
+    "15|V15__training_enhancements.sql|438649592|t",
+    "16|V16__user_administration.sql|-1454758665|t"
+  ],
+  "originalHistoryExact": true,
+  "allOriginalRowsAndColumnsExact": true,
+  "url": "http://localhost:8099",
+  "syntheticAdminOnlyInClone": true
+}

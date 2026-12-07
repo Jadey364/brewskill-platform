@@ -42,6 +42,7 @@ public class OnboardingServiceImpl implements OnboardingService, AuthenticationC
     public LoginResult complete(Long id, long expectedVersion, boolean remember) {
         User user = lock(id);
         if (user.getAuthorizationVersion() != expectedVersion) throw IdentityContexts.invalid();
+        users.recordLogin(user.getId(), clock.instant());
         return result(user, remember, "PASSWORD");
     }
 
@@ -50,6 +51,7 @@ public class OnboardingServiceImpl implements OnboardingService, AuthenticationC
         User user = lock(contexts.identify(raw, "GOOGLE_HANDOFF"));
         boolean remember = contexts.remember(raw);
         contexts.validate(raw, user, "GOOGLE_HANDOFF", true);
+        users.recordLogin(user.getId(), clock.instant());
         return result(user, remember, "GOOGLE");
     }
 

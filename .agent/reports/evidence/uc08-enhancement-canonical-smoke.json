@@ -1,0 +1,366 @@
+{
+  "status": "PASS",
+  "url": "http://localhost:8080",
+  "baseline": "8f0217c",
+  "mutations": "Only normal login/refresh/logout; no business writes/submissions/fixtures",
+  "checkCount": 89,
+  "checks": [
+    {
+      "check": "Canonical upgrade preservation gate passed",
+      "passed": true
+    },
+    {
+      "check": "ANONYMOUS GET /health status200",
+      "passed": true
+    },
+    {
+      "check": "ANONYMOUS GET /training-programs status401",
+      "passed": true
+    },
+    {
+      "check": "ANONYMOUS GET /practice/history status401",
+      "passed": true
+    },
+    {
+      "check": "ANONYMOUS GET /users status401",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /auth/csrf status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN POST /auth/login status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /auth/me status200",
+      "passed": true
+    },
+    {
+      "check": "Existing ADMIN account accessible with singleton original role",
+      "passed": true
+    },
+    {
+      "check": "Existing ADMIN account identifier unchanged",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /auth/me/avatar status404",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /users status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /users/audit-logs status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /auth/manager-requests status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /auth/manager-requests status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /users status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /users/statistics status200",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /users/3 status200",
+      "passed": true
+    },
+    {
+      "check": "UC08 existing accounts remain visible",
+      "passed": true
+    },
+    {
+      "check": "ADMIN GET /training-programs status403",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /auth/csrf status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER POST /auth/login status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /auth/me status200",
+      "passed": true
+    },
+    {
+      "check": "Existing MANAGER account accessible with singleton original role",
+      "passed": true
+    },
+    {
+      "check": "Existing MANAGER account identifier unchanged",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /auth/me/avatar status404",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /competency/workspace status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /competency/groups status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /competency/skills status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /practice/pending status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /certificates status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /certificates/eligible status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/1 status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/1/materials status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/1/progress status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/2 status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/2/materials status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/2/progress status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/3 status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/3/materials status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /training-programs/3/progress status200",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /users status403",
+      "passed": true
+    },
+    {
+      "check": "MANAGER GET /practice/drafts status403",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /auth/csrf status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER POST /auth/login status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /auth/me status200",
+      "passed": true
+    },
+    {
+      "check": "Existing TRAINER account accessible with singleton original role",
+      "passed": true
+    },
+    {
+      "check": "Existing TRAINER account identifier unchanged",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /auth/me/avatar status404",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /competency/workspace status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /competency/groups status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /competency/skills status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /training-programs status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /practice/pending status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /certificates status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /certificates/eligible status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /training-programs status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /training-programs status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /users status403",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /practice/drafts status403",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /auth/csrf status200",
+      "passed": true
+    },
+    {
+      "check": "BARISTA POST /auth/login status200",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /auth/me status200",
+      "passed": true
+    },
+    {
+      "check": "Existing BARISTA account accessible with singleton original role",
+      "passed": true
+    },
+    {
+      "check": "Existing BARISTA account identifier unchanged",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /auth/me/avatar status404",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /training/my-programs status200",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /training/assignment-notices status200",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /competency/skills status200",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /practice/drafts status200",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /practice/history status200",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /practice/pending status403",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /certificates/eligible status403",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /training/my-programs status200",
+      "passed": true
+    },
+    {
+      "check": "Practice selector reads only real ACTIVE own assignments",
+      "passed": true
+    },
+    {
+      "check": "BARISTA GET /users status403",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /auth/csrf status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER POST /auth/refresh status200",
+      "passed": true
+    },
+    {
+      "check": "Refresh cookie retains HttpOnly and SameSite policy",
+      "passed": true
+    },
+    {
+      "check": "Canonical configured cookie Secure flag preserved",
+      "passed": true
+    },
+    {
+      "check": "CSRF_PROBE POST /auth/refresh status403",
+      "passed": true
+    },
+    {
+      "check": "TRAINER GET /auth/csrf status200",
+      "passed": true
+    },
+    {
+      "check": "TRAINER POST /auth/logout status200",
+      "passed": true
+    },
+    {
+      "check": "Logout clears remembered cookie",
+      "passed": true
+    },
+    {
+      "check": "Actual frontend root available",
+      "passed": true
+    },
+    {
+      "check": "Deployed JS contains integrated Practice and Training UI",
+      "passed": true
+    }
+  ],
+  "error": null
+}

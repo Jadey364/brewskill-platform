@@ -1,5 +1,9 @@
 # Approved use-case index
 
+Current owner-approved [UC08.01-UC08.10 enhancement](uc08-enhancement.md) is ADMIN-only
+and supersedes the historical Manager/limited-scope wording below. Review/CI/merge
+remain separate gates.
+
 The owner-approved UC03 EN01–EN09 extension and intentional UC04 participation
 contract are recorded in the [business rules](../business-rules/uc03-training-enhancements.md),
 [plan](../../../.agent/plans/uc03-manage-training-programs-plan.md) and

@@ -16,6 +16,8 @@ public final class UserAccountMapper {
                 user.getStatus(),
                 user.getOnboardingStatus(),
                 user.getCreatedAt(),
-                user.getAuthorizationVersion());
+                user.getAuthorizationVersion(),
+                IdentityMapper.signInMethods(user),
+                user.getLastLoginAt());
     }
 }

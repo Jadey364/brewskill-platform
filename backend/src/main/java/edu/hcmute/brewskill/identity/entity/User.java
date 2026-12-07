@@ -57,6 +57,13 @@ public class User {
     @Column(name = "avatar_key", length = 40)
     private String avatarKey;
 
+    @Column(name = "last_login_at", insertable = false, updatable = false)
+    private Instant lastLoginAt;
+
+    public Instant getLastLoginAt() {
+        return lastLoginAt;
+    }
+
     @Version
     @Column(name = "authorization_version", nullable = false)
     private long authorizationVersion;

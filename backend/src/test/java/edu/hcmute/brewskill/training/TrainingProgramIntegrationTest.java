@@ -788,12 +788,20 @@ class TrainingProgramIntegrationTest {
             assertThat(held.await(5, TimeUnit.SECONDS)).isTrue();
             as(admin);
             long version = users.findById(trainer).orElseThrow().getAuthorizationVersion();
-            assertThatThrownBy(() -> userManagement.changeStatus(trainer, version, true))
+            assertThatThrownBy(
+                            () ->
+                                    userManagement.changeStatus(
+                                            trainer, version, "lock", "Training access regression"))
                     .extracting("code")
                     .isEqualTo("ACCOUNT_CONFLICT");
             release.countDown();
             worker.get(10, TimeUnit.SECONDS);
-            assertThat(userManagement.changeStatus(trainer, version, true).status().name())
+            assertThat(
+                            userManagement
+                                    .changeStatus(
+                                            trainer, version, "lock", "Training access regression")
+                                    .status()
+                                    .name())
                     .isEqualTo("LOCKED");
         } finally {
             release.countDown();

@@ -15,6 +15,7 @@ import GoogleCompletePage from '../features/auth/GoogleCompletePage.jsx'
 import ProfilePage from '../features/auth/ProfilePage.jsx'
 import ManagerRequestsPage from '../features/auth/ManagerRequestsPage.jsx'
 import CompetencyModelsPage from '../features/competency/CompetencyModelsPage.jsx'
+import AuditLogsPage from '../features/users/AuditLogsPage.jsx'
 import UsersPage from '../features/users/UsersPage.jsx'
 import UserDetailsPage from '../features/users/UserDetailsPage.jsx'
 import CertificationsPage from '../features/certification/CertificationsPage.jsx'
@@ -36,6 +37,7 @@ export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, child
     children: [
       { index: true, element: <WorkspacePage /> },
       { path: 'profile', element: <Navigate to="/profile" replace /> },
+      { path: 'audit-logs', element: <ModuleAccess roles={['ADMIN']}><AuditLogsPage /></ModuleAccess> },
       { path: 'manager-requests', element: <ModuleAccess roles={['ADMIN']}><ManagerRequestsPage /></ModuleAccess> },
       ...modulePages.map(({ feature, page }) => ({ path: page.path, element: <ModuleAccess roles={pageRoles(feature, page)}>{feature.id === 'training' ? <TrainingProgramsEntryPage pageKey={page.key} /> : feature.id === 'users' ? page.kind === 'detail' ? <UserDetailsPage /> : <UsersPage /> : feature.id === 'competency' ? <CompetencyModelsPage /> : feature.id === 'certification' ? <CertificationsPage /> : feature.id === 'practice' ? <PracticePage /> : feature.id === 'assessment' ? <AssessmentPage /> : <FeatureModulePage pageKey={page.key} />}</ModuleAccess> })),
     ],

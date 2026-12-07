@@ -10,6 +10,10 @@ public interface ManagerRequestRepository extends JpaRepository<ManagerRoleReque
 
     List<ManagerRoleRequest> findByStatusOrderByCreatedAtAscIdAsc(String status, Pageable page);
 
+    @Query(
+            "select r from ManagerRoleRequest r where r.status <> 'PENDING' and (:status = 'PROCESSED' or r.status = :status) order by r.reviewedAt desc, r.id desc")
+    List<ManagerRoleRequest> findHistory(String status, Pageable page);
+
     @Query("select r.userId from ManagerRoleRequest r where r.id=:id")
     Optional<Long> findUserId(Long id);
 }

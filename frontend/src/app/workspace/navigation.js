@@ -35,7 +35,7 @@ export function workspaceNavigation(role) {
   const pageByKey = new Map(entries.map(item => [item.page.key, item]))
   return [
     { to: `/workspace/${role.toLowerCase()}`, label: 'Dashboard', icon: 'grid', end: true },
-    ...(role === 'ADMIN' ? [{ to: '/workspace/admin/manager-requests', label: 'Manager Role Requests', icon: 'check', end: false }] : []),
+    ...(role === 'ADMIN' ? [{ to: '/workspace/admin/manager-requests', label: 'Manager Role Requests', icon: 'check', end: false }, { to: '/workspace/admin/audit-logs', label: 'Audit Logs', icon: 'info', end: false }] : []),
     ...(navigationByRole[role] ?? []).map(([moduleId, pageKey]) => {
       const entry = pageByKey.get(pageKey)
       if (!entry) {

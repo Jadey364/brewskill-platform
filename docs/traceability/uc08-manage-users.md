@@ -1,5 +1,34 @@
 # UC-08 - implementation trace and acceptance matrix
 
+## Enhancement trace - 2026-12-07 (current)
+
+Owner request a8382771 and explicit V16/shared-contract/provider approvals extend the
+historical scope below. Owner: Vo Nguyen Ngoc Bich; reviewer: Tran Nguyen Minh Cuong
+(pending). Unavailable academic Class/Sequence sources remain an alignment gate;
+this is an implementation trace, not recovered academic messages.
+
+| Requirement | Sequence / implementation responsibility | Meaningful verification |
+|---|---|---|
+| UC08.01 Directory | UsersPage -> directory facade/DAO -> safe UserAccountMapper; IdentityMapper.signInMethods; actual nullable login stamp in OnboardingServiceImpl | directorySortIsAllowlistedStableAndAuthenticationMetadataIsSafe; bounded page query regression |
+| UC08.02 Statistics | existing statistics -> status aggregate + grouped roles under repeatable-read | directoryUsesStablePagesAndActualGlobalStatusCountsIncludingOnboarding |
+| UC08.03 Search/filter/sort | URL filters -> bounded allowlisted stable Sort -> ID page -> batch accounts | existing wildcard/null/filter/pages tests; sort tie and bad property/direction tests; UI sorting/reset |
+| UC08.04 Details/activity | existing details + fixed-target AuditLogsPage -> read-only audit facade | DTO exact allowlist/privacy/null-date tests; details/error/back/auth methods and activity UI |
+| UC08.05 Change role | reason/version -> ordered locks/current actor -> four AccountRoleDependencies adapters -> singleton role/default -> flush -> audit | safeRoleChangeInvalidatesAuthorizationAndCannotBypassControlledRoles; dependencyGuardRejectsHistoricalReferencesWithoutChangingOtherBusinessData |
+| UC08.06 Lock/unlock | existing generic locked transition now reasoned/audited | old bearer/context revocation, stale/duplicate/rollback/NOWAIT/concurrent writer tests; required reason/dialog/duplicate UI |
+| UC08.07 Deactivate/reactivate | generic mutation -> INACTIVE/ACTIVE -> version + transactional audit | deactivationReactivationRevokesAccessAndRecordsImmutableFilteredHistory; actual sign-in rejection and UI restore |
+| UC08.08 Manager review | existing approval facade -> current Admin/candidate/request -> recorded reason -> version/request decision -> audit | existing opposite-decision concurrency/onboarding regression; mandatory decision reason + audit integration; confirmation UI |
+| UC08.09 Request history | same Manager Requests route, processed status filter -> existing stored reviewer/time/reason | decisionReasonsAreMandatoryAndProcessedHistoryIsRecordedWithoutReplayingReview; read-only history UI |
+| UC08.10 Audit | facade ADMIN guard -> prepared bounded DAO filters -> immutable snapshots | audit persistence/filter/invalid time/read-only trigger tests; all-role denial; audit UI search/retry/no-history tests |
+
+Shared scope is limited to SecurityConfig and existing route/navigation registration.
+Other-member business paths contain read-only AccountRoleDependencies DAO/adapters;
+no downstream writer/scoring/certification logic changes. Existing Training regression
+consumers adopt mandatory reasons and migration tests include retained V15 -> V16.
+All mutation failure paths must leave both identity state and audit unchanged. Local
+checks do not establish hosted CI, Cuong approval, merged PR or official DONE.
+
+## Historical 2026-11-27 trace (prior scope)
+
 Date: 2026-11-27. Owner: Bich. Other-member reviewer: Cuong, pending.
 Baseline: `1caa6cd6234414b8ff8dbc02a83258e6be68c514`.
 [Plan](../../.agent/plans/uc08-manage-users-plan.md) / [API contract](../api/uc08-manage-users.md).
