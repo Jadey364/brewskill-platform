@@ -1,11 +1,9 @@
 # Recommendation boundary
+Gap-based training recommendations. **UC-06 support · Owner: Cường.**
+Status: implemented (computed, unpersisted); review/CI/merge pending.
 
-Training recommendations from identified gaps. Requirement mapping: UC-06 supporting capability.
-
-Status: planned; no use case implemented. Review approved requirements and related
-Class/Sequence Diagrams before defining classes, persistence or API contracts.
-
-Add `controller`, `service`, `service/impl`, `dto`, `entity`, `dao`, `mapper`, and
-`domain` packages only when needed by an approved implementation slice.
-Controllers call a service interface/facade; implementations orchestrate domain and
-DAO collaborators. Other modules use the public facade, never internal persistence.
+RecommendationService consumes the AnalyticsService facade (scope enforced there)
+and CurrentIdentityFacade; maps profile gaps to suggestions. Priority is a
+deterministic presentation heuristic (≥20 HIGH, ≥10 MEDIUM, else LOW), not an
+approved policy. Always unfiltered/latest. No persistence, no engine, no migration.
+Contracts: docs/api/uc06-view-competency-analytics.md.

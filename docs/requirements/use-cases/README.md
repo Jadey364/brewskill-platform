@@ -15,7 +15,7 @@ All rows are **planned, not implemented**. Report page references point to the
 | UC-03 | Manage Training Programs | TRAINER, MANAGER | 11 | training | training | Võ Nguyễn Ngọc Bích |
 | UC-04 | Submit Practice Evidence | BARISTA | 12–13 | practice | practice | Trần Nguyễn Minh Cường | Full implementation locally verified; IN_REVIEW (BR-01/UC-03 gap) |
 | UC-05 | Assess Performance | TRAINER | 13–14 | assessment | assessment | Trần Nguyễn Minh Cường | Implemented locally; review pending (BR-02/BR-03 gaps) |
-| UC-06 | View Competency Analytics | BARISTA, TRAINER, MANAGER | 14–15 | analytics, recommendation | analytics, recommendation | Trần Nguyễn Minh Cường |
+| UC-06 | View Competency Analytics | BARISTA, TRAINER, MANAGER | 14–15 | analytics, recommendation | analytics, recommendation | Trần Nguyễn Minh Cường | Implemented locally (read-side); IN_REVIEW
 | UC-07 | Manage Certifications | TRAINER, MANAGER | 15–16 | certification | certification | Trần Nguyễn Minh Cường | Implemented locally; uses real UC-05 analytics; review pending |
 | UC-08 | Manage Users | MANAGER | 16–17 | identity | users | Võ Nguyễn Ngọc Bích |
 

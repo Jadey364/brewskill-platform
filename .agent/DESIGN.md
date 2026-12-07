@@ -113,6 +113,13 @@ See [plan](plans/uc05-assess-performance-plan.md) and
 BR-02 Trainer scope validation and BR-03 weighted scoring remain pending.
 No other business module is changed.
 
+## UC-06 analytics & recommendations (2026-12-07)
+Read-only computed model applying the owner-locked 2026-12-05 scoring policy
+(latest completed assessment per skill, equal weights, normalized 0–100, threshold
+80). Module-owned SQL projections + public identity facade; recommendation consumes
+the analytics facade. No migration; UC-05 analytics.competency_score and UC-07
+eligibility intentionally unchanged (divergence documented for separate reconciliation).
+
 ## UC-07 certifications (2026-11-28)
 
 The owner authorizes UC-07 on feature/uc07-certifications.

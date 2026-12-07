@@ -27,13 +27,15 @@ UC-01 Slice 1 provides username/email password login, short-lived JWTs, current
 identity/account/version checks, protected navigation and development-only ADMIN
 provisioning. Full UC-01 remains incomplete: rotating refresh, Remember Me/server logout,
 live Google verification and acceptance/review remain pending. UC-03 training programs
-currently have schema (V10) only; UC-06 analytics and recommendations remain fixture
-previews. Practice media uses a private local volume with whole-object playback (no
-progressive streaming); weighted scoring and Trainer-scope rules await their use cases.
+currently have schema (V10) only; UC-06 provides real scoped competency analytics, skill
+gaps and computed training recommendations (read-side; review pending). Practice media
+uses a private local volume with whole-object playback (no progressive streaming);
+weighted scoring and Trainer-scope rules await their use cases.
 The current owner-approved [authentication revision](docs/api/uc01-authentication.md)
-adds role-free Sign Up with optional email, one-time single-role onboarding, ADMIN approval for MANAGER and real
-Spring Google OIDC integration. Custom email verification is removed by forward V4.
-Saved approved roles are reused on later sign-ins. [Current evidence](.agent/reports/uc01-single-role-verification.md)
+adds role-free Sign Up with optional email, one-time single-role onboarding, ADMIN
+approval for MANAGER and real Spring Google OIDC integration. Custom email verification
+is removed by forward V4. Saved approved roles are reused on later sign-ins.
+[Current evidence](.agent/reports/uc01-single-role-verification.md)
 distinguishes local/provider-simulated tests from unverified live Google.
 
 ## Stack

@@ -37,6 +37,11 @@ Media storage operations are documented in
 The [UC-05 assessment contract](uc05-assess-performance.md) provides Trainer assessment
 with criteria scoring, skill protection, and analytics recalculation (completes UC-07).
 
+The [UC-06 analytics contract](uc06-view-competency-analytics.md) provides scoped
+read-only competency profiles, Barista directory/overview, date/program filters and
+computed gap-based recommendations. It does not modify the UC-05 analytics write
+path or UC-07 eligibility.
+
 The [UC-07 certification contract](uc07-manage-certifications.md) extends the
 system with eligibility checks and certificate issuance for Trainers/Managers,
 now using real analytics data from UC-05.
