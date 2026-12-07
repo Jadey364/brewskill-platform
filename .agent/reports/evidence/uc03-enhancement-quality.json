@@ -1,0 +1,81 @@
+{
+  "initialBaseline": "eb34ff7d04e3aee196446dbc9a1fad600083d93a",
+  "baseline": "09ba50e0363eb91101a7a7a91b2b5b93c51a90be",
+  "branch": "feature/uc03-manage-training-programs",
+  "timestamp": "2026-12-07T10:29:32.162758+00:00",
+  "backend": {
+    "tests": 291,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fullVerify": "All291 tests passed; subsequent Spotless failed only CRLF in TrainingMigrationTest",
+  "postFormatVerify": "PASS: mvnw.cmd -Dtest=TrainingMigrationTest verify; no skipTests; normalized test content equals the previously passing source",
+  "architecture": "3 tests passed; original rules unchanged",
+  "spotless": "PASS; one file normalized;263 Java files clean",
+  "jacoco": "Report generated; no new threshold claimed",
+  "frontend": {
+    "tests": 237,
+    "passed": 237,
+    "files": 20,
+    "lint": "PASS",
+    "productionBuild": "PASS145modules",
+    "originalMenuAssertionsRetained": true
+  },
+  "realAPI": {
+    "checks": 315,
+    "status": "PASS",
+    "baseline": "09ba50e0363eb91101a7a7a91b2b5b93c51a90be"
+  },
+  "composeConfig": "PASS",
+  "diffWhitespace": "PASS",
+  "health": {
+    "8080": {
+      "httpStatus": 200,
+      "payload": {
+        "success": true,
+        "message": "Success",
+        "data": {
+          "status": "UP",
+          "service": "brewskill-platform-backend"
+        },
+        "timestamp": "2026-12-07T10:29:29.054003815Z"
+      }
+    },
+    "8094": {
+      "httpStatus": 200,
+      "payload": {
+        "success": true,
+        "message": "Success",
+        "data": {
+          "status": "UP",
+          "service": "brewskill-platform-backend"
+        },
+        "timestamp": "2026-12-07T10:29:31.114193279Z"
+      }
+    }
+  },
+  "sourceDatabase": {
+    "tables": 25,
+    "rows": 324,
+    "allCountsAndHashesUnchanged": true,
+    "migrationVersion": 13
+  },
+  "reviewMigration": {
+    "from": 13,
+    "to": 14,
+    "allOriginalColumnsEqual": true,
+    "v13SHA256": "CE03B34BFA282237B632C266BE11C22F64D7983894FDECC60298AB41B758B97B",
+    "v13Checksum": -1581042531,
+    "v14Checksum": 786730326
+  },
+  "securityAudit": {
+    "productionFindings": 2,
+    "high": 1,
+    "moderate": 1,
+    "existingReactRouterVersion": "7.18.3",
+    "dependenciesUnchanged": true
+  },
+  "gitPublication": "No commit, push, PR creation or PR merge; index unstaged",
+  "officialDoD": "Cuong review, hosted CI and authorized merge pending; PDF browser completion and post-sync browser replay unverified"
+}

@@ -40,6 +40,41 @@ public class PracticeEvidence {
     @Column(name = "submission_date")
     private Instant submissionDate;
 
+    @Column(name = "program_id")
+    private Long programId;
+
+    @Column(name = "program_skill_id")
+    private Long programSkillId;
+
+    @Column(name = "enrollment_id")
+    private Long enrollmentId;
+
+    @Column(name = "enrollment_activation_version")
+    private Long activationVersion;
+
+    public void assignParticipation(edu.hcmute.brewskill.training.dto.ParticipationScope scope) {
+        if ((id != null && !"DRAFT".equals(status))
+                || programId != null
+                || !scope.baristaId().equals(baristaId)
+                || !scope.skillId().equals(skillId))
+            throw new IllegalStateException("Evidence participation is immutable.");
+        programId = scope.programId();
+        programSkillId = scope.programSkillId();
+        enrollmentId = scope.enrollmentId();
+        activationVersion = scope.enrollmentActivationVersion();
+    }
+
+    public edu.hcmute.brewskill.practice.dto.EvidenceParticipation participation() {
+        return programId == null
+                ? null
+                : new edu.hcmute.brewskill.practice.dto.EvidenceParticipation(
+                        programId, programSkillId, enrollmentId, activationVersion);
+    }
+
+    public Long getProgramId() {
+        return programId;
+    }
+
     @Column(name = "updated_date")
     private Instant updatedDate;
 

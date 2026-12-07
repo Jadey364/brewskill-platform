@@ -604,7 +604,7 @@ class TrainingProgramIntegrationTest {
         assertThatThrownBy(
                         () ->
                                 jdbc.update(
-                                        "UPDATE training_programs SET status='COMPLETED' WHERE id=?",
+                                        "UPDATE training_programs SET status='INVALID_STATE' WHERE id=?",
                                         programId))
                 .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
         assertThatThrownBy(

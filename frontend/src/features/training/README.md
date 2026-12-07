@@ -1,3 +1,16 @@
+# Training feature
+
+EN01–EN09 extend the original pages/shared form/service/selectors and reuse the
+workspace/auth/router/design-system primitives. New scoped ProgramActions,
+TrainingMaterialsPanel, TrainingProgressPanel, TrainingProgramFilters and recipient
+TrainingNotifications compose those primitives. They introduce no parallel UI or
+Practice implementation. Self cards receive real batch progress/material counts;
+Practice navigation uses programId/skillId and the existing authorized UC04 route.
+Theory content is plain text; private PDFs use authenticated blob transport.
+No mock progress, role switcher, fake uploads, scoring or LMS progression is added.
+
+Earlier implementation notes follow as historical context.
+
 # Training module
 
 Owner: Vo Nguyen Ngoc Bich (UC-03); required reviewer: Tran Nguyen Minh Cuong.

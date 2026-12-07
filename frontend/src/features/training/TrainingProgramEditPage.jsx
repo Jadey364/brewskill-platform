@@ -21,7 +21,7 @@ function EditForm({ program, service, user, parent, onReload, pending, setPendin
     if (submitting.current || saved) return
     submitting.current = true; setPending(true); setFailure(null)
     try {
-      const updated = await service.update(program.id, { ...input, version: program.version })
+      const updated = await service.update(program.id, { ...input, version: input.version ?? program.version })
       if (!active.current) return
       setSaved(true)
       navigate(parent, { replace: true, state: { updatedProgramId: updated.id } })
@@ -36,7 +36,7 @@ function EditForm({ program, service, user, parent, onReload, pending, setPendin
         <div className="row"><Button variant="secondary" to={parent} target="_blank" rel="noopener noreferrer">Review current program in a new tab</Button>{failure.conflict && <Button variant="secondary" onClick={() => setConfirmReload(true)}>Reload latest version</Button>}</div>
       </Alert>}
       <TrainingProgramForm user={user} service={service} initialProgram={program}
-        initialValues={{ name: program.name, description: program.description, targetDate: program.targetDate, trainer: program.assignedTrainer, skillIds: program.skills.map(skill => skill.skillId), baristas: program.baristas.map(item => ({ ...item, id: item.userId })) }}
+        initialValues={{ name: program.name, description: program.description, targetDate: program.targetDate ?? '', startDate: program.startDate ?? '', trainer: program.assignedTrainer, skillIds: program.skills.map(skill => skill.skillId), baristas: program.baristas.map(item => ({ ...item, id: item.userId })) }}
         groups={dictionary.data ?? []} dictionaryLoading={dictionary.loading} dictionaryError={dictionary.error?.message} onRetryDictionary={dictionary.retry}
         pending={pending} onSubmit={save} onCancel={() => navigate(parent)} submitLabel="Save Changes" />
     </>}

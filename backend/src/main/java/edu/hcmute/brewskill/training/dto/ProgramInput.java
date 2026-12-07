@@ -10,4 +10,30 @@ public record ProgramInput(
         Long assignedTrainerId,
         List<Long> skillIds,
         List<Long> baristaIds,
-        Long version) {}
+        Long version,
+        LocalDate startDate,
+        Boolean draft) {
+    public ProgramInput(
+            String name,
+            String description,
+            LocalDate targetDate,
+            Long assignedTrainerId,
+            List<Long> skillIds,
+            List<Long> baristaIds,
+            Long version) {
+        this(
+                name,
+                description,
+                targetDate,
+                assignedTrainerId,
+                skillIds,
+                baristaIds,
+                version,
+                null,
+                false);
+    }
+
+    public boolean isDraft() {
+        return Boolean.TRUE.equals(draft);
+    }
+}

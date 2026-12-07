@@ -370,7 +370,9 @@ class TrainingCreateIntegrationTest {
         assertThat(first.path("items").get(0).path("email").isNull()).isTrue();
         var fields = new HashSet<String>();
         first.path("items").get(0).fieldNames().forEachRemaining(fields::add);
-        assertThat(fields).containsExactlyInAnyOrder("id", "fullName", "email");
+        assertThat(fields)
+                .containsExactlyInAnyOrder("id", "fullName", "email", "activeProgramCount");
+        assertThat(first.path("items").get(0).path("activeProgramCount").asLong()).isZero();
         var second =
                 json(
                                 call(

@@ -6,8 +6,46 @@
 [Trace](../traceability/uc04-submit-practice-evidence.md) ·
 [Storage operations](../development/PRACTICE_MEDIA_STORAGE.md)
 
-This describes the implemented local contract. Full academic sequence alignment is pending.
-Skill-based scope: **BR-01 enrollment validation is not enforced** (UC-03 gap).
+## Integrated PR7 contract — 2026-12-07 (current)
+
+Baseline `41b2dd967bcbce61e5ce41ca787b843c69114c9e`, owner-authorized PR7/UC03
+integration. The current default schema is V13 Competency → immutable V14 Practice
+→ V15 Training. Earlier dated V14 Training reservations and URL-write examples are
+historical and superseded by this integration. No applied SQL history is rewritten.
+
+Practice keeps the upstream managed JPEG/MP4 multipart workflow, private media,
+Draft editing/replacement/deletion, own History and shared EvidenceMedia viewer.
+Every multipart create (`POST /api/practice/evidence`, `POST /api/practice/drafts`)
+requires scalar `programId`, `skillId`, optional `notes` and a `file`. Missing,
+noninteger or nonpositive programId returns400. Unknown/duplicated scalar fields,
+including forged participation references, return400. Draft edit accepts only
+notes/file. Final `POST /api/practice/drafts/{id}/submit?programId={id}` explicitly
+requires a valid programme; there is no JSON URL submission endpoint or fallback.
+
+TrainingParticipationFacade derives programme/link/enrollment/activation references
+from backend data in the existing transaction. New Drafts require an eligible ACTIVE
+self-assigned programme but do not freeze unsubmitted references. Final submission
+rechecks lifecycle, current enrollment activation, Skill availability and responsible
+Trainer eligibility, then protects historical associations. A bound Draft cannot
+silently change programme or activation; stale participation returns409. Legacy
+unscoped Drafts can bind only during an explicit eligible new submission, never by
+migration/inference. Owners may edit/delete their Draft after closure; cannot submit it.
+
+Locks follow Programme → Evidence. Reused NOWAIT row locks plus refresh/rechecks
+protect lifecycle and Draft mutation/submit/delete/assessment races. Only PENDING and
+ASSESSED evidence contributes to submitted progress. Valid evidence submitted while
+ACTIVE stays assessable after COMPLETED/CANCELLED/ARCHIVED by the current authorized
+Trainer; all other scope/reference/privacy checks still apply. Its assessment updates
+progress without changing lifecycle or issuing a certificate. Persisted legacy submitted
+evidence/assessments keep null participation, retain prior authorized assessment/media
+access and never contribute to programme progress. Scoped Trainer media/pending reads
+require Training scope; non-owner Barista media remains403, unrelated Trainer404.
+
+Practice reuses Training's actual paged ACTIVE self catalogue, required Skills and
+validated deep links, with an empty state when no eligible programme exists. Drafts/
+History load only when their tab is selected. Auth/transport/UI/storage/scoring remain
+the existing implementations. Details and evidence are recorded in the
+[integration verification](../../.agent/reports/uc03-enhancements-verification.md).
 
 ## Authorization and transport
 
@@ -17,7 +55,7 @@ Use the UC-01 Bearer access token. Both the security filter and the service faca
 | Capability | Allowed roles |
 |---|---|
 | `POST /practice/evidence`, `POST /practice/drafts`, `POST /practice/drafts/{id}/submit`, `PUT`/`DELETE /practice/drafts/{id}`, `GET /practice/drafts`, `GET /practice/history` | BARISTA (own records only) |
-| `GET /practice/evidence/{id}/media` | BARISTA **owner**, or TRAINER / MANAGER |
+| `GET /practice/evidence/{id}/media` | BARISTA **owner**, scoped TRAINER, or MANAGER (legacy reviewer policy retained) |
 | `GET /practice/pending`, `GET /practice/pending/{id}` | TRAINER, MANAGER |
 
 ADMIN receives 403; anonymous receives 401. Credential/onboarding CSRF chains are unchanged;
@@ -28,11 +66,11 @@ bearer resource requests follow existing UC-01 semantics. Responses use the exis
 
 | Method | Path | Input | Success |
 |---|---|---|---|
-| POST | `/practice/evidence` | multipart: `skillId`, `notes?`, `file` | 201 `PracticeEvidenceView` (`PENDING`) |
+| POST | `/practice/evidence` | multipart: `programId`, `skillId`, `notes?`, `file` | 201 `PracticeEvidenceView` (`PENDING`) |
 | POST | `/practice/drafts` | same multipart | 201 `PracticeEvidenceView` (`DRAFT`) |
 | GET | `/practice/drafts` | — | 200 `PracticeEvidenceView[]`, own drafts, `updatedDate` DESC |
 | PUT | `/practice/drafts/{id}` | multipart: `notes?`, `file?` | 200 `PracticeEvidenceView` |
-| POST | `/practice/drafts/{id}/submit` | — (no body) | 200 `PracticeEvidenceView` (`DRAFT`→`PENDING`) |
+| POST | `/practice/drafts/{id}/submit` | query: required `programId` (no body) | 200 `PracticeEvidenceView` (`DRAFT`→`PENDING`) |
 | DELETE | `/practice/drafts/{id}` | — | 200 `ApiResponse<Void>`, `data: null` |
 | GET | `/practice/history` | — | 200 own `PENDING`+`ASSESSED`, `submissionDate` DESC |
 | GET | `/practice/evidence/{id}/media` | — | 200 binary (see below) |
@@ -46,6 +84,7 @@ Legacy V11 URL rows remain readable through history/pending and render as extern
 
 | Field | Kind | Requirement |
 |---|---|---|
+| `programId` | text | Required on create and query on final Draft submit; positive eligible ACTIVE self-assigned programme; not editable on a bound Draft |
 | `skillId` | text | Required on create; positive; must exist. Omitted on draft update (skill is immutable) |
 | `notes` | text | Optional; trimmed; blank → `null`; max 2000 characters |
 | `file` | file part | Required on create; optional on draft update. `image/jpeg` or `video/mp4`, 1…52 428 800 bytes |
@@ -60,6 +99,10 @@ POST /api/practice/evidence
 Authorization: Bearer <access-token>
 Content-Type: multipart/form-data; boundary=----X
 
+------X
+Content-Disposition: form-data; name="programId"
+
+123
 ------X
 Content-Disposition: form-data; name="skillId"
 
@@ -81,12 +124,16 @@ Content-Type: image/jpeg
 ### PracticeEvidenceView
 
 `id`, `baristaId`, `skillId`, `skillName`, `fileUrl`, `mediaUrl`, `mediaType`,
-`originalFilename`, `notes`, `status`, `submissionDate`, `updatedDate`
+`originalFilename`, `notes`, `status`, `submissionDate`, `updatedDate`, `participation`
 
 ### PendingEvidenceView
 
 `id`, `baristaId`, `baristaName`, `skillId`, `skillName`, `fileUrl`, `mediaUrl`,
-`mediaType`, `originalFilename`, `notes`, `submissionDate`, `criteria` (`CriterionView[]`)
+`mediaType`, `originalFilename`, `notes`, `submissionDate`, `criteria` (`CriterionView[]`), `participation`
+
+`participation` is null for persisted unscoped legacy records, otherwise contains
+`programId`, `programSkillId`, `enrollmentId`, `activationVersion` resolved by the backend.
+These are output references; clients cannot supply the internal link/enrollment/activation fields.
 
 - `mediaUrl` is **API-relative**: `/practice/evidence/{id}/media`. Clients prepend the
   API base and send the Bearer token; it is not a public URL.
@@ -185,30 +232,28 @@ storage cap → database `media_check`.
 
 ## Persistence
 
-`V12__practice_evidence_media.sql` extends the applied, immutable V11:
+`V14__practice_evidence_media.sql` extends the applied, immutable V11–V13:
 `file_url` and `submission_date` become nullable; adds `media_key VARCHAR(48)`,
 `media_type VARCHAR(20)`, `media_size BIGINT`, `original_filename VARCHAR(255)`,
 `updated_date TIMESTAMPTZ`; backfills `updated_date` from `submission_date`; adds
 `practice_evidence_barista_status_idx (barista_id, status)`.
 
-V12 as authored declares four checks: `status_check` (DRAFT/PENDING/ASSESSED),
+Immutable V14 declares four checks: `status_check` (DRAFT/PENDING/ASSESSED),
 `source_check` (URL XOR media), `media_check` (type + 1…52 428 800 bytes + filename),
 `submission_check` (non-draft requires `submission_date`).
 
-> **Open verification item.** The live `\d practice_evidence` capture on 2026-12-04 listed
-> only `practice_evidence_media_check`. Until re-confirmed, treat `status_check`,
-> `source_check` and `submission_check` as **application-enforced only**. Resolve by
-> re-checking the applied schema and either adding a forward **V13** or narrowing this
-> section. Never edit applied V12. See the verification report.
-
-Restrictive parent FKs from V11 (`users`, `competency_skills`) are unchanged.
-Teammate `V10__training_programs.sql` is applied before V11/V12; no cross-dependency.
+Actual V13 clone → V14 → V15 verification confirms all four Practice checks exist.
+TrainingMigrationTest covers fresh installation, retained V13 rows and retained V14
+media Draft metadata. V15 reuses these media/source/status checks and excludes Drafts
+from its partial progress index. Restrictive legacy parents remain unchanged. The
+original applied Training14 is archived outside all Flyway locations; old review8094
+must not use the new default chain. See the migration ledger and integration report.
 
 ## Downstream integration and limits
 
 - UC-05 consumes `PracticeService` unchanged and renders `EvidenceMedia`; assessment sets
   `ASSESSED` and recalculates `analytics`, completing the UC-07 eligibility loop.
-- **BR-01** enrollment (UC-03) and **BR-02** Trainer scope (UC-03) are not enforced.
+- **BR-01/BR-02** are enforced for scoped Training participation as described above; persisted legacy evidence retains its original authorized reviewer policy.
 - Magic-byte validation is **not** full media decoding; a structurally valid but unplayable
   file can be accepted. No transcoding, thumbnails or antivirus scanning.
 - Playback is whole-object blob download; **NFR-04 progressive/Range streaming is partial**.

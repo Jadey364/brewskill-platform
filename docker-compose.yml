@@ -42,6 +42,7 @@ services:
       GOOGLE_OAUTH_ENABLED: ${GOOGLE_OAUTH_ENABLED:-false}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      TRAINING_DOCUMENT_DIRECTORY: /var/lib/brewskill/training-documents
       AVATAR_STORAGE_DIRECTORY: /var/lib/brewskill/avatars
       PRACTICE_MEDIA_DIRECTORY: /var/lib/brewskill/practice-media
       REGISTRATION_LIMIT_PER_MINUTE: ${REGISTRATION_LIMIT_PER_MINUTE:-30}
@@ -68,6 +69,7 @@ services:
     volumes:
       - ./private-assets/auth:/run/secrets/brewskill:ro
       - brewskill_avatar_data:/var/lib/brewskill/avatars
+      - brewskill_training_document_data:/var/lib/brewskill/training-documents
       - brewskill_practice_media_data:/var/lib/brewskill/practice-media
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8085}:8080"
@@ -127,6 +129,7 @@ services:
 volumes:
   brewskill_postgres_data:
   brewskill_avatar_data:
+  brewskill_training_document_data:
   brewskill_practice_media_data:
 networks:
   default:

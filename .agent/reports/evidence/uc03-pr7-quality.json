@@ -1,0 +1,71 @@
+{
+  "baseline": "41b2dd967bcbce61e5ce41ca787b843c69114c9e",
+  "date": "2026-12-07T11:55:30.677655+00:00",
+  "branch": "feature/uc03-manage-training-programs",
+  "status": "LOCAL_CHECKS_PASS_REVIEW_OPEN",
+  "backend": {
+    "tests": 306,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backendCommand": "Java17 mvnw.cmd spotless:apply verify",
+  "spotlessCleanFiles": 267,
+  "frontend": {
+    "files": 20,
+    "tests": 241,
+    "failures": 0,
+    "command": "npm run test:run -- --maxWorkers=2",
+    "initialUnconstrainedAttempt": {
+      "pass": 236,
+      "failedAsyncTimeouts": 5
+    },
+    "installFromLockfile": "PASS",
+    "lint": "PASS",
+    "build": "PASS"
+  },
+  "apiMain": 311,
+  "apiExtended": 78,
+  "browserObservations": 21,
+  "backupFilesReverified": 153,
+  "changedFiles": 181,
+  "trackedModifications": 92,
+  "untrackedFiles": 89,
+  "stagedFiles": 0,
+  "conflictMarkers": [],
+  "markdownLinks": {
+    "checked": 447,
+    "newBroken": [],
+    "preexistingBroken": []
+  },
+  "migrationTests": 10,
+  "newMigrationChecksum": 438649592,
+  "logSHA256": {
+    "uc03-pr7-full-backend.log": "d0fa7bb6f9f0358d999f62b96629a5e68ff11055d5ffe2b8dbace4da53c09e73",
+    "uc03-pr7-npm-ci.log": "024dbbd1658c2351d231c758fa611f288478910202ee7532375177730deaa413",
+    "uc03-pr7-lint.log": "84ddce282dfcd65b4e9fb9d59fe6875741db085f3bf085e6917e4ae871e5eced",
+    "uc03-pr7-full-frontend.log": "425dd5df4dfb74f90b8c9352a30c3853a27eaaedbfd7c95a294f0cb02116ab9c",
+    "uc03-pr7-full-frontend-2.log": "1a6fb422b067ddb9dcc14b8479a94c7bc36e01e3c2ab2f9cc39225734d4cf660",
+    "uc03-pr7-frontend-build.log": "ca53bfec9940c127f02d40a963cf310ef4152c815cb42b403d318f85d6fa2091"
+  },
+  "changedSourceManifestSHA256": "b86397b84a22f041f7b193a761f0ab54c852bcaff4e7ccb944c3cdba2c75a123",
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 1,
+    "high": 1,
+    "critical": 0,
+    "total": 2
+  },
+  "openGates": [
+    "Cuong cross-module/shared migration/storage review",
+    "hosted CI",
+    "owner-authorized publication",
+    "recorded dependency maintenance disposition"
+  ],
+  "notClaimed": [
+    "official UC DONE",
+    "full UC06 analytics/recommendation feature",
+    "human reviewer approval"
+  ]
+}

@@ -1,4 +1,4 @@
-import { Alert, Button, Card, EmptyState, LoadingSpinner, Select } from '../../components/ui/index.js'
+import { Alert, Badge, Button, Card, EmptyState, LoadingSpinner, Select } from '../../components/ui/index.js'
 
 export function ReadState({ read, children, label = 'Loading training programs' }) {
   if (read.loading) return <LoadingSpinner label={label} />
@@ -16,4 +16,10 @@ export function GroupedProgramSkills({ skills }) {
   const groups = new Map()
   for (const skill of skills) { if (!groups.has(skill.groupId)) groups.set(skill.groupId, { name: skill.groupName, skills: [] }); groups.get(skill.groupId).skills.push(skill) }
   return <div className="stack">{[...groups].map(([id, group]) => <Card key={id} title={group.name}><ul className="training-read-skills">{group.skills.map(skill => <li key={skill.skillId}><strong>{skill.name}</strong><span className="text-small text-muted">Skill ID {skill.skillId}</span></li>)}</ul></Card>)}</div>
+}
+
+export function DeadlineBadge({ deadline }) {
+  if (!deadline) return null
+  const labels = { OVERDUE: 'Overdue', DUE_SOON: 'Due soon', ON_SCHEDULE: 'On schedule', UNSCHEDULED: 'Unscheduled' }
+  return <span className="training-deadline"><Badge tone={deadline.status === 'OVERDUE' ? 'danger' : deadline.status === 'DUE_SOON' ? 'warning' : 'neutral'}>{labels[deadline.status]}</Badge>{deadline.remainingDays != null && <span className="text-small text-muted">{deadline.remainingDays < 0 ? `${Math.abs(deadline.remainingDays)} days overdue` : `${deadline.remainingDays} days remaining`}</span>}</span>
 }

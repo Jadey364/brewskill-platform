@@ -12,7 +12,11 @@ public record MyProgramView(
         long competencyCount,
         ProgramView.Person assignedTrainer,
         MyProgramSummary.OwnAssignment assignment,
-        List<RequiredSkill> skills) {
+        List<RequiredSkill> skills,
+        java.time.LocalDate startDate,
+        java.time.LocalDate actualCompletionDate,
+        DeadlineIndicator deadline,
+        boolean canSubmitEvidence) {
     public MyProgramView {
         skills = List.copyOf(skills);
     }

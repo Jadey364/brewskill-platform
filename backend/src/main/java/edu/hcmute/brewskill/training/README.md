@@ -1,5 +1,21 @@
 # Training module
 
+EN01–EN09 extend the existing aggregate, locking, authorization and notification
+implementation. Lifecycle, UTC dates/deadlines, private theory materials/PDFs,
+new-Draft duplication, scoped selectors/queries and distinct assessment-completion
+progress use the existing identity/competency facades and Training-owned progress
+ports implemented by Practice/Assessment. Every new evidence submission requires
+ACTIVE self participation; valid prior evidence remains assessable after closure.
+Legacy records stay unassigned. No scoring/analytics/certification engine is added.
+
+Current contracts and ownership authorization:
+[API](../../../../../../../../docs/api/uc03-manage-training-programs.md),
+[plan](../../../../../../../../.agent/plans/uc03-manage-training-programs-plan.md).
+
+Earlier implementation notes follow as historical context.
+
+# Training module
+
 Owner: Vo Nguyen Ngoc Bich (UC-03); required other-member PR reviewer:
 Tran Nguyen Minh Cuong. S1 implements PostgreSQL V10 foundation, aggregate/association
 invariants, safe provider contracts, internal transactional scope/reference guards

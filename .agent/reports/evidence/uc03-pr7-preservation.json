@@ -1,0 +1,131 @@
+{
+  "baseline": "41b2dd967bcbce61e5ce41ca787b843c69114c9e",
+  "canonical": {
+    "status": "PASS",
+    "tables": 25,
+    "rows": 324,
+    "allOriginalRowHashesUnchanged": true,
+    "version": 13
+  },
+  "oldReview": {
+    "version": 14,
+    "checksum": 786730326,
+    "untouchedByIntegration": true
+  },
+  "newReview": {
+    "gateway": 8096,
+    "separateVolumes": true,
+    "v13CloneOriginalColumnsAndHistoryIdenticalAfterMigration": true,
+    "migrationChecksums": {
+      "13": -1581042531,
+      "14": -334316823,
+      "15": 438649592
+    }
+  },
+  "originalTraining14ArchiveSHA256": "587be54679e14fad291983d745367b654297ab0816f17a1c851cd4c8102c72e0",
+  "upstreamPractice14ByteExact": true,
+  "mounts": {
+    "brewskill-postgres-1": {
+      "id": "7d2f23240981d209837b9fdb82639bfdc440fd01065fb7eb19826f10d61e0114",
+      "created": "2026-11-25T16:24:42.645815342Z",
+      "started": "2026-12-07T10:27:19.32377183Z",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "brewskill_brewskill_postgres_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    "brewskill-backend-1": {
+      "id": "2896cac04fadeb085ea2716af98925e7b7daee66c78515c747ad99dd2b18c5e4",
+      "created": "2026-12-05T16:16:13.661148585Z",
+      "started": "2026-12-07T10:27:19.353510147Z",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/brewskill"
+        },
+        {
+          "type": "volume",
+          "name": "brewskill_brewskill_avatar_data",
+          "destination": "/var/lib/brewskill/avatars"
+        }
+      ]
+    },
+    "brewskill-uc03-enhancements-postgres-1": {
+      "id": "72b0cdb53f4d66a9a556744495ce8628efb9ebb61d1895385a1aafab15c3695d",
+      "created": "2026-12-06T17:15:57.739147685Z",
+      "started": "2026-12-07T10:27:19.329912903Z",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "brewskill-uc03-enhancements_brewskill_postgres_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    "brewskill-uc03-enhancements-backend-1": {
+      "id": "227afb905a4e4914978b1d9a49dcd0f661f819793f6b52504c83f3767aeda2d8",
+      "created": "2026-12-06T18:38:02.207466367Z",
+      "started": "2026-12-07T10:27:19.351654926Z",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/brewskill"
+        },
+        {
+          "type": "volume",
+          "name": "brewskill-uc03-enhancements_brewskill_avatar_data",
+          "destination": "/var/lib/brewskill/avatars"
+        },
+        {
+          "type": "volume",
+          "name": "brewskill-uc03-enhancements_brewskill_training_document_data",
+          "destination": "/var/lib/brewskill/training-documents"
+        }
+      ]
+    },
+    "brewskill-uc03-upstream-postgres-1": {
+      "id": "70675a4412a87939d710d70413bda0409e57614428193096207fd93cf841e50f",
+      "created": "2026-12-07T11:22:14.161210206Z",
+      "started": "2026-12-07T11:22:14.420682381Z",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "brewskill-uc03-upstream_brewskill_postgres_data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    },
+    "brewskill-uc03-upstream-backend-1": {
+      "id": "6300c0bbfd40f40030df8c46bbfaa507ae3e0e8660cf9c5d058d6dd3484bffa4",
+      "created": "2026-12-07T11:28:41.709052813Z",
+      "started": "2026-12-07T11:28:42.540780531Z",
+      "mounts": [
+        {
+          "type": "bind",
+          "name": null,
+          "destination": "/run/secrets/brewskill"
+        },
+        {
+          "type": "volume",
+          "name": "brewskill-uc03-upstream_brewskill_avatar_data",
+          "destination": "/var/lib/brewskill/avatars"
+        },
+        {
+          "type": "volume",
+          "name": "brewskill-uc03-upstream_brewskill_training_document_data",
+          "destination": "/var/lib/brewskill/training-documents"
+        },
+        {
+          "type": "volume",
+          "name": "brewskill-uc03-upstream_brewskill_practice_media_data",
+          "destination": "/var/lib/brewskill/practice-media"
+        }
+      ]
+    }
+  }
+}

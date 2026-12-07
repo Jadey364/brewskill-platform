@@ -24,24 +24,38 @@ public class PracticeController {
         return new MediaUpload(file.getContentType(), file.getSize(), file.getInputStream());
     }
 
+    private void fields(jakarta.servlet.http.HttpServletRequest request, String... allowed) {
+        var names = java.util.Set.of(allowed);
+        for (var entry : request.getParameterMap().entrySet())
+            if (!names.contains(entry.getKey()) || entry.getValue().length != 1)
+                throw new PracticeFailure(400, "VALIDATION_ERROR", "The request is invalid.");
+    }
+
     @PostMapping(path = "/evidence", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<PracticeEvidenceView> submit(
+            @RequestParam long programId,
             @RequestParam long skillId,
             @RequestParam(required = false) String notes,
-            @RequestPart(name = "file", required = false) MultipartFile file)
+            @RequestPart(name = "file", required = false) MultipartFile file,
+            jakarta.servlet.http.HttpServletRequest request)
             throws IOException {
-        return ApiResponse.success(practice.submitEvidence(skillId, notes, upload(file)));
+        fields(request, "programId", "skillId", "notes");
+        return ApiResponse.success(
+                practice.submitEvidence(programId, skillId, notes, upload(file)));
     }
 
     @PostMapping(path = "/drafts", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<PracticeEvidenceView> saveDraft(
+            @RequestParam long programId,
             @RequestParam long skillId,
             @RequestParam(required = false) String notes,
-            @RequestPart(name = "file", required = false) MultipartFile file)
+            @RequestPart(name = "file", required = false) MultipartFile file,
+            jakarta.servlet.http.HttpServletRequest request)
             throws IOException {
-        return ApiResponse.success(practice.saveDraft(skillId, notes, upload(file)));
+        fields(request, "programId", "skillId", "notes");
+        return ApiResponse.success(practice.saveDraft(programId, skillId, notes, upload(file)));
     }
 
     @GetMapping("/drafts")
@@ -53,14 +67,20 @@ public class PracticeController {
     public ApiResponse<PracticeEvidenceView> updateDraft(
             @PathVariable long id,
             @RequestParam(required = false) String notes,
-            @RequestPart(name = "file", required = false) MultipartFile file)
+            @RequestPart(name = "file", required = false) MultipartFile file,
+            jakarta.servlet.http.HttpServletRequest request)
             throws IOException {
+        fields(request, "notes");
         return ApiResponse.success(practice.updateDraft(id, notes, upload(file)));
     }
 
     @PostMapping("/drafts/{id}/submit")
-    public ApiResponse<PracticeEvidenceView> submitDraft(@PathVariable long id) {
-        return ApiResponse.success(practice.submitDraft(id));
+    public ApiResponse<PracticeEvidenceView> submitDraft(
+            @PathVariable long id,
+            @RequestParam long programId,
+            jakarta.servlet.http.HttpServletRequest request) {
+        fields(request, "programId");
+        return ApiResponse.success(practice.submitDraft(id, programId));
     }
 
     @DeleteMapping("/drafts/{id}")

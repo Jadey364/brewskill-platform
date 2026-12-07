@@ -1,0 +1,10 @@
+{
+  "originalFile": "V14__training_enhancements.sql",
+  "sha256": "587BE54679E14FAD291983D745367B654297AB0816F17A1C851CD4C8102C72E0",
+  "flywayChecksum": 786730326,
+  "appliedEnvironment": "brewskill-uc03-enhancements / localhost:8094",
+  "appliedVersion": "14",
+  "preservation": "Immutable historical copy outside all Flyway migration locations. Never apply the default new chain to this database.",
+  "ownerAuthorization": "2026-12-07 explicit V14 Practice + V15 Training decision",
+  "newUpstream": "41b2dd967bcbce61e5ce41ca787b843c69114c9e"
+}

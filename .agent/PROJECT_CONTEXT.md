@@ -1,5 +1,73 @@
 # BrewSkill project context
 
+## Canonical8080 local deployment — 2026-12-07 (current)
+
+Explicit owner request d749e3e4 authorizes only local deployment of main41b2dd9 plus
+the unpublished integrated UC03 working tree. Canonical is now V15 after normal
+V13→V14 Practice(-334316823)→V15 Training(438649592), using the original PostgreSQL
+container/volume. All original25-table/324-row business data and V1–13 history were
+verified; only normal auth-session/rate-limit tables changed during smoke. Verified
+database/file/config/image backups and pinned-image/new-volume rollback are ignored
+under work/uc03-canonical-deploy. No review fixtures imported.8080 is healthy;8094/
+8096 business/history/containers/volumes remain intact. Existing8096 browser auto-
+refresh-token rotation is recorded separately.85 canonical API checks/14 browser
+observations passed;311+78 mutating checks passed on the same image's separate8098
+rehearsal. No app source/config/SQL/dependency change was needed. UC03 and deployment
+remain IN_REVIEW for human/CI/DoD gates; no staging/commit/push/PR/merge authorized.
+[Current verification](reports/uc03-enhancements-verification.md). Earlier canonical
+V13 statements below are historical pre-deployment snapshots.
+
+## PR7 integration — 2026-12-07 (current)
+
+Owner approves the integration from09ba50e into latest main
+`41b2dd967bcbce61e5ce41ca787b843c69114c9e` (PR7 secure Practice media/Drafts/History
+and Trainer media review). The feature branch was advanced by verified fast-forward
+without a new commit, stash/reset or working-file overwrite; all unpublished UC03
+EN01–EN09 work is preserved. No commit/push/PR/remote modification is authorized.
+
+The owner supersedes the earlier reservation: V14 Practice stays byte-exact with
+checksum-334316823; V15 Training is reserved after a fresh origin/all-ref check and
+uses checksum438649592. The immutable applied Training14 (checksum786730326) is
+archived outside Flyway locations. New isolated review8096 uses a verified V13 clone
+and separate DB/avatar/Practice-media/Training-PDF volumes. Canonical8080 and old
+review8094 remain intact. No repair/out-of-order/reset/schema-history edit.
+
+Practice/Assessment integration retains upstream managed-media/Draft/History behavior
+and all approved ACTIVE/self-enrollment/Skill/Trainer/reference checks. Drafts do not
+count as submitted progress; final submit rechecks scope under the existing shared
+locks. Legacy submitted evidence stays unassigned/assessable; valid scoped evidence
+remains assessable after closure. No scoring/criteria/analytics/certification change,
+automatic certificate or programme status change is introduced. Full UC06 is not in
+this merged PR; its unmerged branch is not imported.
+
+Local verification:306 backend tests,241 frontend tests,311 main API checks plus78
+extended checks, real PDF browser upload/download byte match, managed JPEG→Draft→MP4
+→Submit→Trainer Assessment→100% progress. Source/contracts/shared configuration and
+migrations still require Cuong review; hosted CI/merge gates remain open. UC03 remains
+IN_REVIEW. [Current plan](plans/uc03-manage-training-programs-plan.md) and
+[verification](reports/uc03-enhancements-verification.md) contain the evidence and limits.
+Earlier dated09ba50e/V14 Training records below are historical snapshots.
+
+## UC03 EN01–EN09 enhancement — 2026-12-07
+
+Owner-authorized implementation uses the existing UC03 branch, initially on
+eb34ff7 and subsequently safely fast-forwarded to latest main09ba50e (UC02 PR9)
+with verified backup/three-way preservation. UC02 dd9ac9a remains intact and its
+full upstream implementation/V13 are retained. V14 is reserved after all-ref collision
+inspection. Narrow Practice/Assessment participation/progress/navigation changes
+and private PDF configuration are explicitly authorized. The owner subsequently
+requires programId for every new UC04 submission, with no unscoped fallback;
+persisted legacy evidence remains unassigned/assessable. Existing scoring/analytics/
+certification logic remains unchanged. See the
+[current plan](plans/uc03-manage-training-programs-plan.md) and
+[contracts](../docs/api/uc03-manage-training-programs.md).
+Implementation is IN_REVIEW with291 backend/237 frontend passes,315 actual
+isolated-gateway API checks, post-format migration verify/gates, browser
+evidence and retained V13→V14 migration proof in the
+[verification report](reports/uc03-enhancements-verification.md). Final gates and
+limitations are recorded there. Canonical8080 and all25tables/324rows remain unchanged.
+No official DONE, Cuong approval, hosted CI, commit, push, PR or merge is claimed.
+
 ## UC02 competency enhancement - 2026-12-05
 
 Owner approves E01-E11, reserves V13 and explicitly authorizes narrow batch read-only

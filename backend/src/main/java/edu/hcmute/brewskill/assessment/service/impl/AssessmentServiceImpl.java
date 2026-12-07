@@ -48,7 +48,7 @@ public class AssessmentServiceImpl implements AssessmentService {
             throw new AssessmentFailure(403, "FORBIDDEN", "Access is denied.");
         Long trainerId = identity.userId();
 
-        PendingEvidenceView evidence = practice.getPendingEvidenceWithCriteria(input.evidenceId());
+        PendingEvidenceView evidence = practice.requireAssessmentEvidence(input.evidenceId());
         if (evidence == null)
             throw new AssessmentFailure(
                     404, "NOT_FOUND", "Evidence not found or already assessed.");
@@ -76,6 +76,7 @@ public class AssessmentServiceImpl implements AssessmentService {
                         trainerId,
                         input.totalScore(),
                         input.feedback());
+        assessment.assignParticipation(evidence.participation());
         assessments.saveAndFlush(assessment);
 
         for (var cs : input.criterionScores()) {

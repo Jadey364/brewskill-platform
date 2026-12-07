@@ -19,7 +19,7 @@ public class TrainingProgram {
     @Column(nullable = false, length = 2000)
     private String description;
 
-    @Column(name = "target_date", nullable = false)
+    @Column(name = "target_date")
     private LocalDate targetDate;
 
     @Column(name = "created_by_id", nullable = false, updatable = false)
@@ -28,8 +28,14 @@ public class TrainingProgram {
     @Column(name = "assigned_trainer_id", nullable = false)
     private Long assignedTrainerId;
 
-    @Column(nullable = false, length = 16, updatable = false)
+    @Column(nullable = false, length = 16)
     private String status = "ACTIVE";
+
+    @Column(name = "start_date")
+    private LocalDate startDate;
+
+    @Column(name = "actual_completion_date")
+    private LocalDate actualCompletionDate;
 
     @Version
     @Column(nullable = false)
@@ -73,6 +79,77 @@ public class TrainingProgram {
         updatedAt = now;
     }
 
+    public static TrainingProgram draft(
+            String name,
+            String description,
+            Long creator,
+            Long trainer,
+            LocalDate start,
+            LocalDate target,
+            Instant now) {
+        var program =
+                new TrainingProgram(
+                        name,
+                        description,
+                        target == null ? LocalDate.of(1970, 1, 1) : target,
+                        creator,
+                        trainer,
+                        now);
+        program.status = "DRAFT";
+        program.targetDate = target;
+        program.startDate = start;
+        edu.hcmute.brewskill.training.domain.DeadlinePolicy.dates(start, target);
+        return program;
+    }
+
+    public void setStartDate(LocalDate start, Instant now) {
+        edu.hcmute.brewskill.training.domain.DeadlinePolicy.dates(start, targetDate);
+        startDate = start;
+        touch(now);
+    }
+
+    public void transition(String action, LocalDate today, Instant now) {
+        var next =
+                edu.hcmute.brewskill.training.domain.ProgramLifecycle.valueOf(status)
+                        .transition(action);
+        if (next == edu.hcmute.brewskill.training.domain.ProgramLifecycle.ACTIVE) {
+            if (targetDate == null || startDate == null)
+                throw invalid("Start Date and Target Completion Date are required to publish.");
+            if (skills.stream().noneMatch(ProgramSkill::isActive)
+                    || enrollments.stream().noneMatch(ProgramEnrollment::isActive))
+                throw invalid("Publishing requires competency skills and Barista assignments.");
+        }
+        status = next.name();
+        if (next == edu.hcmute.brewskill.training.domain.ProgramLifecycle.COMPLETED) {
+            if (startDate != null && today.isBefore(startDate))
+                throw invalid("A program cannot complete before its Start Date.");
+            actualCompletionDate = today;
+        }
+        touch(now);
+    }
+
+    public void requireEditable() {
+        if (!status.equals("DRAFT") && !status.equals("ACTIVE"))
+            throw new edu.hcmute.brewskill.training.service.TrainingFailure(
+                    409, "PROGRAM_CLOSED", "Closed training programs cannot be edited.");
+    }
+
+    public void requireActive() {
+        if (!status.equals("ACTIVE"))
+            throw new edu.hcmute.brewskill.training.service.TrainingFailure(
+                    409,
+                    "PROGRAM_NOT_ACTIVE",
+                    "New evidence can only be submitted to an active training program.");
+    }
+
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public LocalDate getActualCompletionDate() {
+        return actualCompletionDate;
+    }
+
     private void touch(Instant now) {
         Instant minimum = updatedAt.plusMillis(1);
         updatedAt = now.isAfter(minimum) ? now : minimum;
@@ -81,7 +158,9 @@ public class TrainingProgram {
     public void updateInformation(
             String name, String description, LocalDate targetDate, Long trainer, Instant now) {
         positive(trainer);
-        if (targetDate == null) throw invalid("Target Date is required.");
+        if (targetDate == null && !status.equals("DRAFT"))
+            throw invalid("Target Date is required.");
+        requireEditable();
         if (!assignedTrainerId.equals(trainer) && downstreamReferenced) throw inUse();
         this.name = name(name);
         this.description = description(description);
@@ -92,7 +171,7 @@ public class TrainingProgram {
 
     /** Validate the final set, then retire before adding to support bounded full replacements. */
     public void synchronizeSkills(List<Long> desired, Instant now) {
-        ids(desired, "A training program must have at least one competency linked.");
+        associationIds(desired, "A training program must have at least one competency linked.");
         var wanted = new HashSet<>(desired);
         var removed =
                 skills.stream()
@@ -112,7 +191,7 @@ public class TrainingProgram {
     /** Return only new activations; retained enrollments must not produce duplicate notices. */
     public List<ProgramEnrollment> synchronizeEnrollments(
             List<Long> desired, Long assignedBy, Instant now) {
-        ids(desired, "Please assign at least one Barista.");
+        associationIds(desired, "Please assign at least one Barista.");
         positive(assignedBy);
         var wanted = new HashSet<>(desired);
         var removed =
@@ -213,9 +292,16 @@ public class TrainingProgram {
         }
     }
 
+    private void associationIds(List<Long> desired, String message) {
+        if (status.equals("DRAFT") && desired != null && desired.isEmpty()) return;
+        ids(desired, message);
+    }
+
     @PrePersist
     @PreUpdate
     public void validateActiveAssociations() {
+        edu.hcmute.brewskill.training.domain.DeadlinePolicy.dates(startDate, targetDate);
+        if (status.equals("DRAFT")) return;
         if (skills.stream().noneMatch(ProgramSkill::isActive))
             throw invalid("A training program must have at least one competency linked.");
         if (enrollments.stream().noneMatch(ProgramEnrollment::isActive))

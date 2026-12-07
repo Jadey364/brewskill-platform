@@ -17,7 +17,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
         assignableTypes = {
             TrainingProgramController.class,
             MyTrainingProgramController.class,
-            AssignmentNoticeController.class
+            AssignmentNoticeController.class,
+            TrainingMaterialController.class,
+            TrainingProgressController.class
         })
 public class TrainingExceptionHandler {
     private ResponseEntity<ErrorResponse> error(

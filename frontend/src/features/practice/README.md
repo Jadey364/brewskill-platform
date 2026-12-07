@@ -1,4 +1,16 @@
-# Practice module
+# Practice Module
+
+## Current owner-approved integration — main41b2dd9
+
+Retains Cuong's private JPEG/MP4 upload, editable/replacable/deletable Drafts, own
+History and shared authenticated EvidenceMedia. All create/final-submit writes require
+explicit eligible programme context; no URL-write fallback. Bound Draft programme/
+Skill are immutable; notes/file edits remain owner-only. Final submit rechecks ACTIVE
+participation on the server. Existing submitted evidence/legacy review remain intact.
+Reuses Training service/hooks and shared Table/Tabs/Dialog/controls rather than adding
+parallel infrastructure. PracticePage.test covers selection/deep links, empty/closed
+states, multipart create, Save Draft, notes-only edit/final submit and History viewer.
+The service sends FormData only for create/edit and programId query for Draft submit.
 
 **Owner:** Trần Nguyễn Minh Cường (UC-04 full) · **Reviewer:** Võ Nguyễn Ngọc Bích (pending)
 **Route:** `/workspace/:role/practice/submit` — BARISTA only (registered before this slice;
@@ -9,12 +21,12 @@
 | File | Responsibility |
 |---|---|
 | `PracticePage.jsx` | Three tabs (New Submission / Drafts / History), edit-draft mode, delete confirmation, media dialog |
-| `service.js` | FormData transport for every write; JSON-free reads |
+| `service.js` | FormData create/edit, explicit programme query on Draft submit, own reads and authenticated media |
 | `EvidenceMedia.jsx` | Authenticated blob fetch + object-URL lifecycle; shared with the assessment feature |
 
 ## Behaviour
 
-- **New Submission:** skill `Select` from `GET /competency/skills`; file `Input`
+- **New Submission:** programme `Select` from paged ACTIVE self assignments and Skill `Select` from the selected programme; file `Input`
   (`accept="image/jpeg,video/mp4"`, `required`); notes `Textarea`; Submit / Save Draft.
 - **Client validation:** skill required, file required on create, type allowlist and
   50 MB cap checked before any request, using the report's exact messages. The backend
@@ -23,9 +35,8 @@
   optional; choosing a file replaces it, omitting it keeps it. Delete opens a confirmation
   dialog with **Cancel focused first**.
 - **History:** own `PENDING`/`ASSESSED` rows with a status `Badge` and a **View** dialog.
-- **State shape:** `drafts` and `history` are `{ loading, data, error }`. Table bodies must
-  map `drafts.data` / `history.data`, never the wrapper.
-- `refreshKey` re-fetches the active tab after every mutation.
+- Reads reuse useTrainingRead/ReadState. Service boundaries validate Draft/History arrays before shared Table rendering.
+- The mutation revision re-fetches the selected Records tab; unselected Draft/History tabs do not load. The New form preserves typed input while switching tabs.
 
 ## Media transport
 
@@ -47,5 +58,7 @@ global style or token was added.
 
 ## Pending
 
-Automated `npm run check` observation, mobile 390/320 and keyboard evidence, screenshots.
-BR-01 enrollment / program navigation await UC-03. No Range streaming.
+Integrated lint, full241 frontend tests and production build passed; real browser
+390/320 layouts, shared video, Draft workflow and screenshots were observed.
+Full keyboard-only audit, other-member review and hosted CI remain open.
+BR-01 enrollment / programme navigation are integrated through current Training contracts. No Range streaming.

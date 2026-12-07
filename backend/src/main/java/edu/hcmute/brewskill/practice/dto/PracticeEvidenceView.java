@@ -14,4 +14,5 @@ public record PracticeEvidenceView(
         String notes,
         String status,
         Instant submissionDate,
-        Instant updatedDate) {}
+        Instant updatedDate,
+        EvidenceParticipation participation) {}

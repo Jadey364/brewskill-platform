@@ -1,5 +1,71 @@
 # UC-03 Sequence / Class to code trace
 
+## Integrated main41b2dd9 trace — 2026-12-07
+
+The owner-approved migration/contract decision supersedes the historical Training14
+allocation below: exact V14 Practice followed by adapted V15 Training. The full EN01–
+EN09 table remains applicable. Additional integration requirements map as follows:
+
+| Requirement/design | Code / preserved upstream capability | Observed verification |
+|---|---|---|
+| New scoped multipart and authoritative references | PracticeController/Service, TrainingParticipationFacade, existing shared locks | PracticeIntegrationTest; mandatory-program TrainingEnhancementIntegrationTest;311 real API checks |
+| Draft never counts; explicit final scope/activation | resolveDraftScope, assignParticipation one-time binding, TrainingEvidenceQueries, V15 partial index | Closed Draft3-state/retire-reactivate/legacy Draft tests;78 extended API checks including real row locks |
+| Submitted history survives closed programme | requireAssessmentEvidence, immutable Assessment refs and existing progress ports | Three closed statuses in backend and real API; no automatic lifecycle/certificate |
+| Preserve managed media and rollback | Upstream storage/EvidenceMedia; immediate transaction cleanup registration | Original7 Practice integration tests; invalid-notes orphan test; real JPEG/MP4 round trip |
+| Preserve legacy and scoring/analytics/certification | Null refs; unchanged assessment AVG and explicit certification threshold80 | Legacy authorized API assessment, nulls/progress unchanged, real analytics SQL and manual certificate API |
+| No migration/data overwrite | Exact V14 Practice; archived old14; forward15 |10 migration tests; actual V13 clone row hashes; preservation evidence |
+| Real UI integration | Existing Practice tabs + Training context/shared primitives | Browser JPEG Draft edit→MP4→submit→Assessment;50→100% progress;320/390/768/1440px |
+| Private theory PDFs | Existing Training document service/UI | Browser upload/download exact624bytes/SHA256; API auth/copy/validation tests |
+
+[Current verification](../../.agent/reports/uc03-enhancements-verification.md) links
+sanitized API/browser/preservation evidence. No external diagram approval, Cuong
+review, hosted CI or official DONE is inferred from this trace.
+
+## EN01–EN09 implementation extension — 2026-12-07
+
+Source: owner request 21b62ebd-b58b-4722-97d3-324abc2d6040, approved HTML design,
+explicit V14/cross-module/PDF authorization and closed-evidence policy, followed
+by intentional mandatory-program UC04 contract approval. Original report p11/p18
+and unavailable external full-resolution diagrams remain historical sources.
+[Current plan](../../.agent/plans/uc03-manage-training-programs-plan.md) and
+[API/provider contracts](../api/uc03-manage-training-programs.md).
+
+| Requirement | Code-backed UC/design extension | Implementation | Verification mapping |
+|---|---|---|---|
+| EN01 | Private Draft -> publish -> close -> archive, preserve history | ProgramLifecycle, existing aggregate/service, ProgramActions/shared form | TrainingEnhancementDomainTest; draftIsPrivateHasNoNoticesAndPublicationRevalidatesAllAssignments; validOldEvidenceRemainsAssessableAfterClosureButNewSubmissionsAreDenied; lockedProgramRejectsLifecycleAndDeadlineWithoutWritingNotices; lifecycle UI tests |
+| EN02 | Program/active Skill-link theory material; private file ownership | TrainingMaterial/Repository/Service/Controller, PrivateTrainingDocuments, TrainingMaterialsPanel | TrainingDocumentStorageTest; materialsAreScopedValidatedAndSafeAcrossDocumentDuplication; uploadedDocumentAndAggregateBothRollBackWithTheOuterTransaction; plain-text/versioned material UI tests |
+| EN03 | Distinct required link + enrollment + activation; assessment completion separate from competency | TrainingProgressServiceImpl, Training-owned ports, downstream-owned adapters/queries | Actual evidence/assessment/closure integration tests; legacyEvidenceIsNeverAttributedAndKeepsItsAssessmentWorkflow; unavailableRequiredCompetenciesNeverProduceAFalseCompletion; self progress UI tests |
+| EN04 | UTC calendar DATE, inclusive3-day Due Soon, versioned extension/actual completion | DeadlinePolicy, ProgramCommands, existing aggregate/notice transaction, DeadlineBadge | Domain date/timezone boundaries; dateExtensionNoticeSnapshotAndConcurrencyAreAtomic; noticePersistenceFailureRollsBackDeadlineAndVersion |
+| EN05 | New Draft and material/document identities; no batch/history copy | TrainingMaterialServiceImpl.duplicate, ProgramActions, original create transaction | Source/copy identity/enrollment/date/notice checks and independent PDF ownership tests |
+| EN06 | Paged selection Map, stable protected retire/reactivate, explicit change review | BaristaAssignmentDialog, shared form, batch scoped assignment counts | Existing create/edit/activation tests; selector-count/scope integration; page selection preservation UI tests |
+| EN07 | Actor scope -> database filters/order -> count/page -> ordered batch projection | ProgramFilter, original repository/list service, TrainingProgramFilters/Page | Existing TrainingReadIntegrationTest bounded queries; allResultFiltersSortAndSelectorCountsRespectTrainerScope; filter/reset UI tests |
+| EN08 | Self published history/theory/progress, actual eligible UC04 navigation | Self pages, batch listMine, TrainingProgressPanel, existing PracticePage | Self-only read/routing tests; mandatory-program HTTP/closed/legacy integration; PracticePage.test.jsx program/Skill/navigation/race/empty tests |
+| EN09 | Aggregate write + immutable recipient event in one transaction | Existing notice entity/repository/service, TrainingNotifications | Existing activation/privacy tests; publication/deadline/rollback tests; historical inaccessible destination UI test |
+
+Named backend tests above reside in TrainingEnhancementIntegrationTest unless
+another class is stated. Frontend mappings reside in existing Training tests,
+enhancement.test.jsx and the affected Practice route/feature tests. Mocked UI tests
+are not real provider acceptance. Actual commands/results/screenshots are recorded
+separately in verification evidence after execution.
+
+TrainingMigrationTest extends fresh/retained upgrade coverage and compares all
+original user/competency/program/association/notice/evidence/assessment/criterion
+fields and Flyway history, with legacy participation staying null. V1–V13 bytes
+are immutable; owner-reserved V14 is forward-only.
+
+New submission layer sequence: UC01 identity -> UC04 transaction -> Training public
+submission guard -> sorted Identity locks -> program NOWAIT/fresh revalidation ->
+linked Skill locks/protection -> evidence with server-derived refs -> commit.
+Assessment sequence: real pending evidence discovery -> Training current-Trainer/
+historical-reference guard -> evidence NOWAIT refresh/revalidation -> unchanged
+CompetencyAssessmentCatalog/scoring -> persist participation snapshot/mark evidence/
+existing analytics recalculation -> commit. Lifecycle closure changes only the new
+submission gate. No certificate is automatically issued. These are explicit
+owner-approved code-backed adaptations, not invented original academic lifelines.
+
+Official DONE still requires hosted CI, Cuong approval and an authorized reviewed
+merge. No publication or full academic-diagram alignment is claimed.
+
 Current status (S5,2026-12-03): owner b081280a manually accepted all S1-S4 behavior,
 including corrected UI and concurrent Edit checklist. Standalone implementation and
 local final verification are complete; UC03-P/I IN_REVIEW, UC03-V IN_PROGRESS, not DONE.

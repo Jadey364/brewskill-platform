@@ -69,7 +69,12 @@ it('falls back to initials when a provider image fails', async () => {
  current = { ...current, avatarUrl: 'https://lh3.googleusercontent.com/synthetic' };await openProfile();for (const image of screen.getAllByAltText("Original Name's avatar")) fireEvent.error(image);expect(screen.getAllByLabelText('Original Name initials').length).toBeGreaterThan(0)
 })
 it('dismisses the shared account disclosure on Escape and outside click', async () => {
- await signIn();const summary = screen.getByLabelText('Account menu');fireEvent.click(summary);expect(summary.closest('details').open).toBe(true);fireEvent.keyDown(document, { key: 'Escape' });expect(summary.closest('details').open).toBe(false);fireEvent.click(summary);fireEvent.pointerDown(document.body);expect(summary.closest('details').open).toBe(false)
+ await signIn();const summary = screen.getByLabelText('Account menu')
+ // Commit the routed menu's effects before dispatching document-level interactions.
+ await act(async () => { fireEvent.click(summary) })
+ expect(summary.closest('details').open).toBe(true)
+ fireEvent.keyDown(document, { key: 'Escape' });expect(summary.closest('details').open).toBe(false)
+ fireEvent.click(summary);fireEvent.pointerDown(document.body);expect(summary.closest('details').open).toBe(false)
 })
 it('signs out from the one shared user menu', async () => {
  await signIn();fireEvent.click(screen.getByLabelText('Account menu'));fireEvent.click(screen.getByRole('button', { name: 'Sign Out' }));expect(await screen.findByRole('heading', { name: 'Sign in to BrewSkill' })).toBeTruthy();expect(localStorage.length + sessionStorage.length).toBe(0)

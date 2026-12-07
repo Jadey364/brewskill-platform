@@ -56,6 +56,10 @@ public class ProgramEnrollment {
         downstreamReferenced = true;
     }
 
+    public TrainingProgram getProgram() {
+        return program;
+    }
+
     public Long getId() {
         return id;
     }

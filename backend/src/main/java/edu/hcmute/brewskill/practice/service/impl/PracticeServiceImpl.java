@@ -23,15 +23,18 @@ public class PracticeServiceImpl implements PracticeService {
     private final PracticeEvidenceRepository evidenceRepository;
     private final CurrentIdentityFacade identities;
     private final PracticeMediaStorage media;
+    private final edu.hcmute.brewskill.training.service.TrainingParticipationFacade training;
     @PersistenceContext private EntityManager entityManager;
 
     public PracticeServiceImpl(
             PracticeEvidenceRepository evidenceRepository,
             CurrentIdentityFacade identities,
-            PracticeMediaStorage media) {
+            PracticeMediaStorage media,
+            edu.hcmute.brewskill.training.service.TrainingParticipationFacade training) {
         this.evidenceRepository = evidenceRepository;
         this.identities = identities;
         this.media = media;
+        this.training = training;
     }
 
     private Long requireBarista() {
@@ -47,20 +50,6 @@ public class PracticeServiceImpl implements PracticeService {
             throw new PracticeFailure(403, "FORBIDDEN", "Access is denied.");
     }
 
-    private void requireSkill(long skillId) {
-        if (skillId <= 0)
-            throw new PracticeFailure(400, "VALIDATION_ERROR", "A positive skill ID is required.");
-        Number count =
-                (Number)
-                        entityManager
-                                .createNativeQuery(
-                                        "SELECT count(*) FROM competency_skills WHERE id = :id")
-                                .setParameter("id", skillId)
-                                .getSingleResult();
-        if (count.longValue() == 0)
-            throw new PracticeFailure(404, "NOT_FOUND", "Skill was not found.");
-    }
-
     private String notes(String value) {
         if (value == null) return null;
         if (value.length() > 2000)
@@ -69,24 +58,30 @@ public class PracticeServiceImpl implements PracticeService {
         return value.strip().isEmpty() ? null : value.strip();
     }
 
-    private PracticeEvidence create(long skillId, String value, MediaUpload file, String status) {
+    private PracticeEvidence create(
+            long programId, long skillId, String value, MediaUpload file, String status) {
         Long baristaId = requireBarista();
-        requireSkill(skillId);
+        var participation =
+                "DRAFT".equals(status)
+                        ? training.resolveDraftScope(programId, skillId)
+                        : training.requireSubmissionScope(programId, skillId);
+        String checkedNotes = notes(value);
         if (file == null)
             throw new PracticeFailure(400, "MISSING_FILE", "Please select a file to upload.");
         String key = media.store(file);
+        cleanup(key, null);
         String filename = key;
         PracticeEvidence evidence =
                 new PracticeEvidence(
                         baristaId,
                         skillId,
-                        notes(value),
+                        checkedNotes,
                         status,
                         key,
                         normalizedType(file),
                         file.size(),
                         filename);
-        cleanup(key, null);
+        evidence.assignParticipation(participation);
         return evidenceRepository.saveAndFlush(evidence);
     }
 
@@ -95,27 +90,46 @@ public class PracticeServiceImpl implements PracticeService {
     }
 
     @Override
-    public PracticeEvidenceView submitEvidence(long skillId, String value, MediaUpload file) {
-        return toView(create(skillId, value, file, "PENDING"));
+    public PracticeEvidenceView submitEvidence(
+            long programId, long skillId, String value, MediaUpload file) {
+        return toView(create(programId, skillId, value, file, "PENDING"));
     }
 
     @Override
-    public PracticeEvidenceView saveDraft(long skillId, String value, MediaUpload file) {
-        return toView(create(skillId, value, file, "DRAFT"));
+    public PracticeEvidenceView saveDraft(
+            long programId, long skillId, String value, MediaUpload file) {
+        return toView(create(programId, skillId, value, file, "DRAFT"));
     }
 
     private PracticeEvidence ownedDraft(long id) {
-        Long baristaId = requireBarista();
-        PracticeEvidence evidence =
-                evidenceRepository
-                        .findById(id)
-                        .filter(e -> e.getBaristaId().equals(baristaId))
-                        .filter(e -> "DRAFT".equals(e.getStatus()))
-                        .orElseThrow(
-                                () ->
-                                        new PracticeFailure(
-                                                404, "NOT_FOUND", "Draft was not found."));
-        return evidence;
+        Long owner = requireBarista();
+        evidenceRepository
+                .findById(id)
+                .filter(e -> owner.equals(e.getBaristaId()) && "DRAFT".equals(e.getStatus()))
+                .orElseThrow(() -> new PracticeFailure(404, "NOT_FOUND", "Draft was not found."));
+        var row = lockedEvidence(id);
+        if (!owner.equals(row.getBaristaId()) || !"DRAFT".equals(row.getStatus()))
+            throw new PracticeFailure(404, "NOT_FOUND", "Draft was not found.");
+        return row;
+    }
+
+    private PracticeEvidence lockedEvidence(Long id) {
+        try {
+            var row =
+                    evidenceRepository
+                            .lockForMutation(id)
+                            .orElseThrow(
+                                    () ->
+                                            new PracticeFailure(
+                                                    404, "NOT_FOUND", "Evidence was not found."));
+            entityManager.refresh(row);
+            return row;
+        } catch (org.springframework.dao.PessimisticLockingFailureException conflict) {
+            throw new PracticeFailure(
+                    409,
+                    "EVIDENCE_CONFLICT",
+                    "Evidence is being changed. Reload before trying again.");
+        }
     }
 
     @Override
@@ -131,25 +145,56 @@ public class PracticeServiceImpl implements PracticeService {
     @Override
     public PracticeEvidenceView updateDraft(long id, String value, MediaUpload file) {
         PracticeEvidence evidence = ownedDraft(id);
+        String checkedNotes = notes(value);
         String previous = evidence.getMediaKey();
         String key = file == null ? null : media.store(file);
+        if (key != null) cleanup(key, previous);
         evidence.updateDraft(
-                notes(value),
+                checkedNotes,
                 key,
                 key == null ? null : normalizedType(file),
                 key == null ? null : file.size(),
                 key == null ? null : key);
-        if (key != null) cleanup(key, previous);
         evidenceRepository.saveAndFlush(evidence);
         return toView(evidence);
     }
 
     @Override
-    public PracticeEvidenceView submitDraft(long id) {
-        PracticeEvidence evidence = ownedDraft(id);
-        evidence.submitDraft();
-        evidenceRepository.saveAndFlush(evidence);
-        return toView(evidence);
+    public PracticeEvidenceView submitDraft(long id, long programId) {
+        Long owner = requireBarista();
+        var hint =
+                evidenceRepository
+                        .findById(id)
+                        .filter(
+                                e ->
+                                        owner.equals(e.getBaristaId())
+                                                && "DRAFT".equals(e.getStatus()))
+                        .orElseThrow(
+                                () ->
+                                        new PracticeFailure(
+                                                404, "NOT_FOUND", "Draft was not found."));
+        var original = hint.participation();
+        if (original != null && !original.programId().equals(programId))
+            throw new PracticeFailure(
+                    409, "EVIDENCE_CONFLICT", "The Draft belongs to a different training program.");
+        var scope = training.requireSubmissionScope(programId, hint.getSkillId());
+        var row = ownedDraft(id);
+        var expected =
+                new EvidenceParticipation(
+                        scope.programId(),
+                        scope.programSkillId(),
+                        scope.enrollmentId(),
+                        scope.enrollmentActivationVersion());
+        if (!java.util.Objects.equals(original, row.participation())
+                || original != null && !original.equals(expected))
+            throw new PracticeFailure(
+                    409,
+                    "EVIDENCE_CONFLICT",
+                    "The Draft assignment changed. Create a new Draft for the current training assignment.");
+        if (original == null) row.assignParticipation(scope);
+        row.submitDraft();
+        evidenceRepository.saveAndFlush(row);
+        return toView(row);
     }
 
     @Override
@@ -198,6 +243,8 @@ public class PracticeServiceImpl implements PracticeService {
                 identity.activeRoles().contains(Role.TRAINER)
                         || identity.activeRoles().contains(Role.MANAGER);
         if (!owner && !reviewer) throw new PracticeFailure(403, "FORBIDDEN", "Access is denied.");
+        if (reviewer && !owner && evidence.getProgramId() != null)
+            training.requireProgressScope(evidence.getProgramId());
         if (evidence.getMediaKey() == null)
             throw new PracticeFailure(
                     404,
@@ -210,7 +257,8 @@ public class PracticeServiceImpl implements PracticeService {
     @Transactional(readOnly = true)
     public List<PendingEvidenceView> listPendingEvidence() {
         requireReviewer();
-        List<PracticeEvidence> pending = evidenceRepository.findPendingEvidence();
+        List<PracticeEvidence> pending =
+                evidenceRepository.scopedPendingEvidence(training.assessmentProgramIds());
         List<PendingEvidenceView> result = new ArrayList<>(pending.size());
         for (PracticeEvidence evidence : pending)
             result.add(toPendingEvidenceView(evidence, List.of()));
@@ -227,11 +275,67 @@ public class PracticeServiceImpl implements PracticeService {
                         .filter(e -> "PENDING".equals(e.getStatus()))
                         .orElse(null);
         if (evidence == null) return null;
+        if (evidence.getProgramId() != null) training.requireProgressScope(evidence.getProgramId());
         return toPendingEvidenceView(evidence, loadCriteria(evidence.getSkillId()));
     }
 
     @Override
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.MANDATORY)
+    public PendingEvidenceView requireAssessmentEvidence(Long id) {
+        var actor = identities.requireCurrentIdentity();
+        if (!actor.activeRoles().equals(java.util.Set.of(Role.TRAINER)))
+            throw new PracticeFailure(403, "FORBIDDEN", "Access is denied.");
+        var hint =
+                evidenceRepository
+                        .findById(id)
+                        .orElseThrow(
+                                () ->
+                                        new PracticeFailure(
+                                                404,
+                                                "NOT_FOUND",
+                                                "Evidence not found or already assessed."));
+        var refs = hint.participation();
+        if (refs != null)
+            training.requireAssessmentScope(
+                    refs.programId(),
+                    refs.programSkillId(),
+                    refs.enrollmentId(),
+                    refs.activationVersion());
+        PracticeEvidence row;
+        try {
+            row =
+                    evidenceRepository
+                            .lockForMutation(id)
+                            .orElseThrow(
+                                    () ->
+                                            new PracticeFailure(
+                                                    404,
+                                                    "NOT_FOUND",
+                                                    "Evidence not found or already assessed."));
+        } catch (org.springframework.dao.PessimisticLockingFailureException conflict) {
+            throw new PracticeFailure(
+                    409,
+                    "EVIDENCE_CONFLICT",
+                    "Evidence is being assessed. Reload before trying again.");
+        }
+
+        entityManager.refresh(row);
+        if (!"PENDING".equals(row.getStatus())
+                || !java.util.Objects.equals(refs, row.participation()))
+            throw new PracticeFailure(
+                    409,
+                    "EVIDENCE_CONFLICT",
+                    "Evidence changed or has already been assessed. Reload before trying again.");
+        return toPendingEvidenceView(row, loadCriteria(row.getSkillId()));
+    }
+
+    @Override
     public void markAsAssessed(Long id) {
+        if (!identities
+                .requireCurrentIdentity()
+                .activeRoles()
+                .equals(java.util.Set.of(Role.TRAINER)))
+            throw new PracticeFailure(403, "FORBIDDEN", "Access is denied.");
         evidenceRepository
                 .findById(id)
                 .ifPresent(
@@ -271,7 +375,8 @@ public class PracticeServiceImpl implements PracticeService {
                 evidence.getNotes(),
                 evidence.getStatus(),
                 evidence.getSubmissionDate(),
-                evidence.getUpdatedDate());
+                evidence.getUpdatedDate(),
+                evidence.participation());
     }
 
     private PendingEvidenceView toPendingEvidenceView(
@@ -288,7 +393,8 @@ public class PracticeServiceImpl implements PracticeService {
                 evidence.getOriginalFilename(),
                 evidence.getNotes(),
                 evidence.getSubmissionDate(),
-                criteria);
+                criteria,
+                evidence.participation());
     }
 
     private String findBaristaName(Long baristaId) {

@@ -97,6 +97,28 @@ public class SecurityConfig {
                                         .requestMatchers(
                                                 HttpMethod.PUT, "/training-programs/{id:[0-9]+}")
                                         .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/training-programs/{id:[0-9]+}/lifecycle",
+                                                "/training-programs/{id:[0-9]+}/deadline",
+                                                "/training-programs/{id:[0-9]+}/duplicate",
+                                                "/training-programs/{id:[0-9]+}/materials")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.PUT,
+                                                "/training-programs/{id:[0-9]+}/materials/{materialId:[0-9]+}",
+                                                "/training-programs/{id:[0-9]+}/materials/{materialId:[0-9]+}/document")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.DELETE,
+                                                "/training-programs/{id:[0-9]+}/materials/{materialId:[0-9]+}")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/training-programs/{id:[0-9]+}/materials",
+                                                "/training-programs/{id:[0-9]+}/materials/{materialId:[0-9]+}/document",
+                                                "/training-programs/{id:[0-9]+}/progress")
+                                        .hasAnyRole("TRAINER", "MANAGER", "BARISTA")
                                         .requestMatchers(HttpMethod.POST, "/training-programs")
                                         .hasAnyRole("TRAINER", "MANAGER")
                                         .requestMatchers(

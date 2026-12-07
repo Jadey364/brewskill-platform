@@ -19,7 +19,10 @@ public record ProgramView(
         List<LinkedSkill> skills,
         List<AssignedBarista> baristas,
         boolean canEdit,
-        boolean canReassignTrainer) {
+        boolean canReassignTrainer,
+        java.time.LocalDate startDate,
+        java.time.LocalDate actualCompletionDate,
+        DeadlineIndicator deadline) {
     public ProgramView {
         skills = List.copyOf(skills);
         baristas = List.copyOf(baristas);

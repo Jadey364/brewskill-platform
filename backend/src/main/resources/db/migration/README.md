@@ -1,5 +1,59 @@
 # Database migrations
 
+## Canonical applied V15 — 2026-12-07
+
+Owner explicitly authorized canonical local deployment. Original8080 V1–V13 full
+history remains unchanged; normal Flyway applied exact V14 Practice(-334316823) then
+V15 Training(438649592). Original PostgreSQL container/volume and business rows remain.
+Current canonical snapshot was backup/restore-verified and rehearsed first. No repair/
+reset/out-of-order/history edit or review-database replacement. Old8094 Training14
+remains separate/immutable. The earlier statement that canonical stays V13 describes
+the pre-deployment integration phase only. Evidence:
+[existing verification](../../../../../../.agent/reports/uc03-enhancements-verification.md).
+
+## Current V14/V15 reservation and applied evidence — 2026-12-07
+
+Latest fetched main41b2dd9 contains immutable V14 Practice; all16 inspected local/
+fetched refs had no V15 collision. Owner explicitly approves V15 Training after this
+schema review, superseding the earlier Training14 reservation below (historical).
+
+| Version | Current default chain | Flyway checksum | Evidence |
+|---|---|---:|---|
+| 13 | Existing Competency workspace, unchanged | -1581042531 | Retained original history and25-table V13 clone |
+| 14 | Exact main Practice media/Drafts/source checks | -334316823 | Byte comparison with main; actual four checks verified |
+| 15 | UC03 lifecycle/materials/events/participation | 438649592 | Fresh and V13/V14 upgrades; default-order8096 application |
+
+V15 does not recreate media columns, status/source checks or private Practice storage.
+Its progress partial index includes only PENDING/ASSESSED scoped evidence, excluding
+Drafts. Nullable references preserve legacy submitted records and support backend-bound
+Drafts; no inference/backfill of programme membership. Evidence/Assessment restrictive
+references and original data/checksums remain. This is a reviewed schema adaptation,
+not a bare rename of old Training14.
+
+The original Training14 SQL is retained byte-exact, SHA256
+587BE54679E14FAD291983D745367B654297AB0816F17A1C851CD4C8102C72E0, checksum786730326,
+with history in [.agent archive](../../../../../../.agent/reports/evidence/migration-history/uc03-review-v14/README.md).
+The archive is outside every Flyway resource location and is not packaged as a migration.
+Review8094 retains this applied history and its volumes; never point this new chain at
+that database. No edit of applied SQL, clean/reset, repair, out-of-order execution or
+schema-history mutation is permitted. Canonical8080 stays V13. New8096 uses separate
+volumes restored from a verified V13 dump; original25-table/324-row snapshots match
+before and after migration. Cuong migration/shared-storage review is still required.
+
+## V14 UC03 enhancements — owner allocation 2026-12-06
+
+Owner Bich reserves V14 after fresh main eb34ff7/all-ref inspection found no V14+
+and identified UC02-owned V13. Exact committed UC02 V13 is carried forward, SHA256
+CE03B34BFA282237B632C266BE11C22F64D7983894FDECC60298AB41B758B97B, checksum
+-1581042531. No applied V1–V13 SQL is edited or renumbered. V14 adds lifecycle/date
+fields, theoretical materials, typed notice uniqueness/snapshots and nullable
+server-derived evidence/assessment participation references. Legacy evidence is
+never inferred/backfilled into a program. Fresh/retained upgrades and original-row/
+checksum preservation are covered by TrainingMigrationTest. No repair/out-of-order/
+reset is authorized. See the [plan](../../../../../../.agent/plans/uc03-manage-training-programs-plan.md)
+and [contracts](../../../../../../docs/api/uc03-manage-training-programs.md).
+Owner authorization does not replace Cuong review or establish deployed migration.
+
 ## V13 competency workspace - owner allocation 2026-12-05
 
 Owner explicitly reserves V13 and authorizes limited read-only usage readers in

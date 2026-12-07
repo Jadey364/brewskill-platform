@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+@org.springframework.core.annotation.Order(-1)
 @RestControllerAdvice(assignableTypes = AssessmentController.class)
 public class AssessmentExceptionHandler {
     @ExceptionHandler(AssessmentFailure.class)

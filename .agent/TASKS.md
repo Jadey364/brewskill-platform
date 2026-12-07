@@ -1,5 +1,53 @@
 # BrewSkill actionable task register
 
+## Canonical8080 local deployment — 2026-12-07 (current)
+
+Explicit owner request d749e3e4 authorizes only local deployment of main41b2dd9 plus
+the unpublished integrated UC03 working tree. Canonical is now V15 after normal
+V13→V14 Practice(-334316823)→V15 Training(438649592), using the original PostgreSQL
+container/volume. All original25-table/324-row business data and V1–13 history were
+verified; only normal auth-session/rate-limit tables changed during smoke. Verified
+database/file/config/image backups and pinned-image/new-volume rollback are ignored
+under work/uc03-canonical-deploy. No review fixtures imported.8080 is healthy;8094/
+8096 business/history/containers/volumes remain intact. Existing8096 browser auto-
+refresh-token rotation is recorded separately.85 canonical API checks/14 browser
+observations passed;311+78 mutating checks passed on the same image's separate8098
+rehearsal. No app source/config/SQL/dependency change was needed. UC03 and deployment
+remain IN_REVIEW for human/CI/DoD gates; no staging/commit/push/PR/merge authorized.
+[Current verification](reports/uc03-enhancements-verification.md). Earlier canonical
+V13 statements below are historical pre-deployment snapshots.
+
+## PR7 integration — 2026-12-07 (current)
+
+Owner approves the integration from09ba50e into latest main
+`41b2dd967bcbce61e5ce41ca787b843c69114c9e` (PR7 secure Practice media/Drafts/History
+and Trainer media review). The feature branch was advanced by verified fast-forward
+without a new commit, stash/reset or working-file overwrite; all unpublished UC03
+EN01–EN09 work is preserved. No commit/push/PR/remote modification is authorized.
+
+The owner supersedes the earlier reservation: V14 Practice stays byte-exact with
+checksum-334316823; V15 Training is reserved after a fresh origin/all-ref check and
+uses checksum438649592. The immutable applied Training14 (checksum786730326) is
+archived outside Flyway locations. New isolated review8096 uses a verified V13 clone
+and separate DB/avatar/Practice-media/Training-PDF volumes. Canonical8080 and old
+review8094 remain intact. No repair/out-of-order/reset/schema-history edit.
+
+Practice/Assessment integration retains upstream managed-media/Draft/History behavior
+and all approved ACTIVE/self-enrollment/Skill/Trainer/reference checks. Drafts do not
+count as submitted progress; final submit rechecks scope under the existing shared
+locks. Legacy submitted evidence stays unassigned/assessable; valid scoped evidence
+remains assessable after closure. No scoring/criteria/analytics/certification change,
+automatic certificate or programme status change is introduced. Full UC06 is not in
+this merged PR; its unmerged branch is not imported.
+
+Local verification:306 backend tests,241 frontend tests,311 main API checks plus78
+extended checks, real PDF browser upload/download byte match, managed JPEG→Draft→MP4
+→Submit→Trainer Assessment→100% progress. Source/contracts/shared configuration and
+migrations still require Cuong review; hosted CI/merge gates remain open. UC03 remains
+IN_REVIEW. [Current plan](plans/uc03-manage-training-programs-plan.md) and
+[verification](reports/uc03-enhancements-verification.md) contain the evidence and limits.
+Earlier dated09ba50e/V14 Training records below are historical snapshots.
+
 Responsibility source: [official assignments](../docs/TEAM_ASSIGNMENTS.md).
 Members: **Võ Nguyễn Ngọc Bích** (Bích) and **Trần Nguyễn Minh Cường** (Cường).
 Each row has one accountable owner; the other member reviews. Assignment is forward
@@ -95,6 +143,18 @@ No pre-existing UC status is promoted to DONE. Original historical rows follow.
 | UC02-V | UC-02 | Võ Nguyễn Ngọc Bích | P1 | UC02-I | IN_PROGRESS | [Local verification](reports/uc02-competency-models-verification.md); hosted CI, other-member approval, real future assessment integration and authorized merge remain pending. Whole UC is not DONE. |
 
 ## UC-03 — Manage Training Programs
+
+### EN01–EN09 enhancement — 2026-12-07
+
+| Task | Owner | Status | Evidence / next gate |
+|---|---|---|---|
+| UC03-DEPLOY8080 | Bich | IN_REVIEW | Owner-authorized canonical deployment complete: verified backup/restore/rehearsal, original DB volume, V14/V15,85 canonical API/14 browser and311+78 isolated checks; [evidence](reports/uc03-enhancements-verification.md). No publication; Cuong/CI/DoD open |
+| UC03-UPSTREAM | Bich | IN_REVIEW | Main41b2dd9/PR7 integrated with EN01–EN09; verified153-file backup, exact V14 Practice + adapted V15 Training, isolated8096;306 backend/241 frontend/311+78 API/21 browser observations. [Current evidence](reports/uc03-enhancements-verification.md); Cuong review/hosted CI/authorized publication open |
+| UC03-ENH-P | Bich | IN_REVIEW | [Plan](plans/uc03-manage-training-programs-plan.md) records approved EN01–EN09 file/reuse/contracts/current V15 allocation/private storage and final mandatory-program decision; Cuong review remains |
+| UC03-ENH-I | Bich | IN_REVIEW | Existing Training extended through all nine enhancements and scoped Practice/Assessment integration; [implementation/evidence](reports/uc03-enhancements-verification.md) and exact changed-file inventory; no official DONE |
+| UC03-ENH-V | Bich | IN_REVIEW | Integrated main41b2dd9:306 backend/241 frontend pass; full verify/lint/build/Spotless/architecture/JaCoCo/Compose pass;311+78 actual API checks; PDF browser upload/download and real media assessment workflow passed; fresh and retained V13→V14 Practice→V15 verified. Dependency findings, Cuong review/hosted CI/merge remain; historical09ba50e results retained in report |
+
+No prior UC status is promoted to DONE; no Git publication is authorized.
 
 Existing branch `feature/uc03-manage-training-programs`, fetched baseline cd67229.
 Team coordination confirmed by the project owner on 2026-12-01.

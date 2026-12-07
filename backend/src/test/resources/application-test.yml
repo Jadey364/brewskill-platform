@@ -9,6 +9,8 @@ spring:
       ddl-auto: validate
 
 brewskill:
+  training:
+    documents-directory: target/test-training-documents
   avatar:
     directory: target/test-avatars
   practice:
