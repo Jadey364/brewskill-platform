@@ -1,6 +1,8 @@
 package edu.hcmute.brewskill.identity;
 
 import static org.assertj.core.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
@@ -382,7 +384,7 @@ class AccountSecurityIntegrationTest {
     void expiredResetAndLockAfterVerificationNeverUnlockTheAccount() throws Exception {
         verified();
         String grant = resetGrant();
-        jdbc.update("UPDATE identity_reset_grants SET expires_at=now()-interval '1 second'");
+        jdbc.update("UPDATE identity_reset_grants SET expires_at=now()-interval '1 hour'");
         var body =
                 Map.of(
                         "authorization",

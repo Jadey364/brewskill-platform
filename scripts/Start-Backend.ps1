@@ -19,7 +19,7 @@ $env:DB_PASSWORD = $settings.POSTGRES_PASSWORD
 $env:DB_PORT = $settings.POSTGRES_PORT
 $env:SERVER_PORT = $settings.BACKEND_PORT
 foreach ($settingName in $settings.Keys) {
-    if ($settingName -match '^(AUTH_|GOOGLE_|REGISTRATION_|AVATAR_)[A-Z_]+$' -or $settingName -in @('SPRING_PROFILES_ACTIVE', 'APP_PUBLIC_URL')) {
+        if ($settingName -match '^(AUTH_|GOOGLE_|REGISTRATION_|AVATAR_|PRACTICE_)[A-Z_]+$' -or $settingName -in @('SPRING_PROFILES_ACTIVE', 'APP_PUBLIC_URL')) {
         Set-Item -LiteralPath "Env:$settingName" -Value $settings[$settingName]
     }
 }

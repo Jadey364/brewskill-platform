@@ -22,7 +22,6 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
 @Configuration
 public class SecurityConfig {
-
     @Bean
     @Order(1)
     SecurityFilterChain credentialEndpoints(
@@ -32,7 +31,6 @@ public class SecurityConfig {
         csrf.setCookiePath("/api");
         csrf.setCookieCustomizer(
                 cookie -> cookie.httpOnly(true).secure(properties.cookieSecure()).sameSite("Lax"));
-
         return baseline(http, mapper)
                 .securityMatcher(
                         request -> {
@@ -161,16 +159,29 @@ public class SecurityConfig {
                                         .hasAnyRole("TRAINER", "MANAGER")
                                         .requestMatchers("/certificates/**")
                                         .authenticated()
-                                        .requestMatchers(HttpMethod.POST, "/practice/submit")
-                                        .hasRole("BARISTA") // Barista submits evidence
+                                        .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/practice/evidence",
+                                                "/practice/drafts",
+                                                "/practice/drafts/*/submit")
+                                        .hasRole("BARISTA")
+                                        .requestMatchers(HttpMethod.PUT, "/practice/drafts/*")
+                                        .hasRole("BARISTA")
+                                        .requestMatchers(HttpMethod.DELETE, "/practice/drafts/*")
+                                        .hasRole("BARISTA")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/practice/drafts",
+                                                "/practice/history")
+                                        .hasRole("BARISTA")
+                                        .requestMatchers(
+                                                HttpMethod.GET, "/practice/evidence/*/media")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER")
                                         .requestMatchers(
                                                 HttpMethod.GET,
                                                 "/practice/pending",
                                                 "/practice/pending/*")
-                                        .hasAnyRole(
-                                                "TRAINER",
-                                                "MANAGER") // Trainer/Manager review pending
-                                        // evidence
+                                        .hasAnyRole("TRAINER", "MANAGER")
                                         .requestMatchers("/assessments/**")
                                         .hasRole("TRAINER") // Only Trainer assesses
                                         .requestMatchers(HttpMethod.GET, "/analytics/my-profile")

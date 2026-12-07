@@ -11,6 +11,9 @@ public record PendingEvidenceView(
         Long skillId,
         String skillName,
         String fileUrl,
+        String mediaUrl,
+        String mediaType,
+        String originalFilename,
         String notes,
         Instant submissionDate,
         List<CriterionView> criteria) {}

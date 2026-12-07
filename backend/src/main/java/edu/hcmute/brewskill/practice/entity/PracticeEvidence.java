@@ -16,8 +16,20 @@ public class PracticeEvidence {
     @Column(name = "skill_id", nullable = false)
     private Long skillId;
 
-    @Column(name = "file_url", nullable = false, length = 1024)
+    @Column(name = "file_url", length = 1024)
     private String fileUrl;
+
+    @Column(name = "media_key", length = 48)
+    private String mediaKey;
+
+    @Column(name = "media_type", length = 20)
+    private String mediaType;
+
+    @Column(name = "media_size")
+    private Long mediaSize;
+
+    @Column(name = "original_filename", length = 255)
+    private String originalFilename;
 
     @Column(length = 2000)
     private String notes;
@@ -25,21 +37,62 @@ public class PracticeEvidence {
     @Column(nullable = false, length = 20)
     private String status = "PENDING";
 
-    @Column(name = "submission_date", nullable = false)
+    @Column(name = "submission_date")
     private Instant submissionDate;
+
+    @Column(name = "updated_date")
+    private Instant updatedDate;
 
     protected PracticeEvidence() {}
 
-    public PracticeEvidence(Long baristaId, Long skillId, String fileUrl, String notes) {
+    public PracticeEvidence(
+            Long baristaId,
+            Long skillId,
+            String notes,
+            String status,
+            String mediaKey,
+            String mediaType,
+            long mediaSize,
+            String originalFilename) {
         this.baristaId = baristaId;
         this.skillId = skillId;
-        this.fileUrl = fileUrl;
         this.notes = notes;
-        this.status = "PENDING";
-        this.submissionDate = Instant.now();
+        this.status = status;
+        this.mediaKey = mediaKey;
+        this.mediaType = mediaType;
+        this.mediaSize = mediaSize;
+        this.originalFilename = originalFilename;
+        this.updatedDate = Instant.now();
+        if (!"DRAFT".equals(status)) this.submissionDate = this.updatedDate;
     }
 
-    // Getters and setters
+    public void updateDraft(
+            String notes,
+            String mediaKey,
+            String mediaType,
+            Long mediaSize,
+            String originalFilename) {
+        this.notes = notes;
+        if (mediaKey != null) {
+            this.mediaKey = mediaKey;
+            this.mediaType = mediaType;
+            this.mediaSize = mediaSize;
+            this.originalFilename = originalFilename;
+        }
+        this.updatedDate = Instant.now();
+    }
+
+    public void submitDraft() {
+        this.status = "PENDING";
+        this.submissionDate = Instant.now();
+        this.updatedDate = this.submissionDate;
+    }
+
+    public void markAsAssessed() {
+        this.status = "ASSESSED";
+        this.updatedDate = Instant.now();
+    }
+
     public Long getId() {
         return id;
     }
@@ -56,6 +109,22 @@ public class PracticeEvidence {
         return fileUrl;
     }
 
+    public String getMediaKey() {
+        return mediaKey;
+    }
+
+    public String getMediaType() {
+        return mediaType;
+    }
+
+    public Long getMediaSize() {
+        return mediaSize;
+    }
+
+    public String getOriginalFilename() {
+        return originalFilename;
+    }
+
     public String getNotes() {
         return notes;
     }
@@ -68,7 +137,7 @@ public class PracticeEvidence {
         return submissionDate;
     }
 
-    public void markAsAssessed() {
-        this.status = "ASSESSED";
+    public Instant getUpdatedDate() {
+        return updatedDate;
     }
 }
