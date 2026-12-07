@@ -37,10 +37,13 @@ public final class CompetencyValidation {
         if (input.criteria() == null || input.criteria().isEmpty() || input.criteria().size() > 100)
             throw invalid("A skill must contain between 1 and 100 valid assessment criteria.");
         var ids = new HashSet<Long>();
+        var names = new HashSet<String>();
         for (CriterionInput criterion : input.criteria()) {
             if (criterion == null) throw invalid("Please fill out all required fields.");
             name(criterion.name(), "Please fill out all required fields.");
             description(criterion.description());
+            if (!names.add(criterion.name().strip().toLowerCase(java.util.Locale.ROOT)))
+                throw invalid("Criterion names must be unique within a skill.");
             if (criterion.id() != null && (criterion.id() <= 0 || !ids.add(criterion.id())))
                 throw invalid("Criterion IDs must be positive and unique.");
         }

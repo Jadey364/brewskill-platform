@@ -4,6 +4,7 @@ import { Alert, Button, Card, Input, PageHeader } from '../../components/ui/inde
 import PublicLayout from '../../app/layouts/PublicLayout.jsx'
 import { authService } from './service.js'
 import { validRegistrationPassword, passwordHint } from './passwordPolicy.js'
+import PasswordStrength from './PasswordStrength.jsx'
 
 export default function RegistrationPage() {
   const [values, setValues] = useState({ fullName: '', username: '', email: '', password: '', confirmPassword: '' })
@@ -15,6 +16,7 @@ export default function RegistrationPage() {
 
   function update(event) {
     setValues(current => ({ ...current, [event.target.name]: event.target.value }))
+    setErrors(current => ({ ...current, [event.target.name]: undefined, ...(event.target.name === 'password' ? { confirmPassword: undefined } : {}) }))
   }
 
   async function submit(event) {
@@ -42,12 +44,13 @@ export default function RegistrationPage() {
     <PageHeader title="Create your BrewSkill account" description="Create your account, then sign in to choose your role." />
     <>
       {message && <Alert tone="error">{message}</Alert>}
-      <Card headingLevel={2} title="Your account details" description="Email is optional. Sign in with your username if you leave it blank.">
+      <Card headingLevel={2} title="Your account details" description="Email is optional. Use your username to sign in and verify an email later in Account Security.">
         <form className="module-form" onSubmit={submit} noValidate aria-busy={busy}>
           <Input label="Full name" name="fullName" autoComplete="name" required value={values.fullName} onChange={update} error={errors.fullName} disabled={busy} />
           <Input label="Username" name="username" autoComplete="username" required value={values.username} onChange={update} error={errors.username} disabled={busy} />
           <Input label="Email (optional)" name="email" type="email" autoComplete="email" value={values.email} onChange={update} error={errors.email} disabled={busy} />
           <Input label="Password" name="password" type={showPasswords ? 'text' : 'password'} autoComplete="new-password" required value={values.password} onChange={update} error={errors.password} hint={passwordHint} disabled={busy} />
+          <PasswordStrength password={values.password} />
           <Input label="Confirm password" name="confirmPassword" type={showPasswords ? 'text' : 'password'} autoComplete="new-password" required value={values.confirmPassword} onChange={update} error={errors.confirmPassword} disabled={busy} />
           <div><Button variant="ghost" aria-pressed={showPasswords} onClick={() => setShowPasswords(current => !current)} disabled={busy}>{showPasswords ? 'Hide passwords' : 'Show passwords'}</Button></div>
           <Button type="submit" loading={busy}>{busy ? 'Creating account…' : 'Create account'}</Button>

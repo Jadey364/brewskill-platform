@@ -33,7 +33,39 @@ public class Skill {
     @OrderBy("position ASC, id ASC")
     private List<AssessmentCriterion> criteria = new ArrayList<>();
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private edu.hcmute.brewskill.competency.domain.CompetencyStatus status =
+            edu.hcmute.brewskill.competency.domain.CompetencyStatus.ACTIVE;
+
+    private java.time.Instant createdAt;
+    private java.time.Instant updatedAt;
+
     protected Skill() {}
+
+    @PrePersist
+    private void created() {
+        createdAt = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
+        updatedAt = createdAt;
+    }
+
+    public void changeStatus(edu.hcmute.brewskill.competency.domain.CompetencyStatus status) {
+        this.status = status;
+        version++;
+        updatedAt = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
+    }
+
+    public edu.hcmute.brewskill.competency.domain.CompetencyStatus getStatus() {
+        return status;
+    }
+
+    public java.time.Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public java.time.Instant getUpdatedAt() {
+        return updatedAt;
+    }
 
     public Skill(CompetencyGroup group, String name, ScoringScale scale) {
         this.group = group;
@@ -45,17 +77,25 @@ public class Skill {
         this.name = name;
         scoringScale = scale;
         version++;
+        updatedAt = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
     }
 
     public void protectForAssessment() {
         if (!assessmentProtected) {
             assessmentProtected = true;
             version++;
+            updatedAt = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
         }
     }
 
     public Long getId() {
         return id;
+    }
+
+    public boolean isEffectivelyActive() {
+        return status == edu.hcmute.brewskill.competency.domain.CompetencyStatus.ACTIVE
+                && group.getStatus()
+                        == edu.hcmute.brewskill.competency.domain.CompetencyStatus.ACTIVE;
     }
 
     public Long getGroupId() {

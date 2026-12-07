@@ -33,13 +33,28 @@ public class SecurityConfig {
                 cookie -> cookie.httpOnly(true).secure(properties.cookieSecure()).sameSite("Lax"));
         return baseline(http, mapper)
                 .securityMatcher(
-                        "/auth/csrf",
-                        "/auth/login",
-                        "/auth/register",
-                        "/auth/onboarding",
-                        "/auth/onboarding/roles",
-                        "/auth/google/config",
-                        "/auth/google/exchange")
+                        request -> {
+                            String path =
+                                    request.getRequestURI()
+                                            .substring(request.getContextPath().length());
+                            return switch (path) {
+                                case "/auth/refresh",
+                                        "/auth/logout",
+                                        "/auth/recovery/request",
+                                        "/auth/recovery/verify",
+                                        "/auth/recovery/reset" ->
+                                        "POST".equals(request.getMethod());
+                                case "/auth/csrf",
+                                        "/auth/login",
+                                        "/auth/register",
+                                        "/auth/onboarding",
+                                        "/auth/onboarding/roles",
+                                        "/auth/google/config",
+                                        "/auth/google/exchange" ->
+                                        true;
+                                default -> false;
+                            };
+                        })
                 .csrf(config -> config.csrfTokenRepository(csrf))
                 .authorizeHttpRequests(
                         auth ->
@@ -52,6 +67,11 @@ public class SecurityConfig {
                                         .requestMatchers(
                                                 HttpMethod.POST,
                                                 "/auth/login",
+                                                "/auth/refresh",
+                                                "/auth/logout",
+                                                "/auth/recovery/request",
+                                                "/auth/recovery/verify",
+                                                "/auth/recovery/reset",
                                                 "/auth/register",
                                                 "/auth/onboarding/roles",
                                                 "/auth/google/exchange")
@@ -116,6 +136,14 @@ public class SecurityConfig {
                                         .hasRole("ADMIN")
                                         .requestMatchers(
                                                 HttpMethod.GET, "/auth/me", "/auth/me/avatar")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/auth/me/email/challenges",
+                                                "/auth/me/email/resend",
+                                                "/auth/me/email/verify")
+                                        .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
+                                        .requestMatchers(HttpMethod.DELETE, "/auth/me/email")
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")
                                         .requestMatchers(HttpMethod.PATCH, "/auth/me")
                                         .hasAnyRole("BARISTA", "TRAINER", "MANAGER", "ADMIN")

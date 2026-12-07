@@ -1,5 +1,32 @@
 # UC-01 development assistance log
 
+## Remembered identifier refinement — 2026-12-05
+
+Authority: owner attachment "UC01 — Manual Acceptance Results and Remember Me
+Refinement". Read current LoginPage/AuthProvider/service/menu/logout/restoration/tests,
+workflow/team/context/design/rules and prior evidence. Owner-reported manual40 PASS/
+1 NOT VERIFIED/0 FAIL is attributed to the owner, including real Google and UI checks;
+no independent Codex browser restart or live Google claim. Planned before coding.
+
+Implemented only LoginPage + feature-local preference adapter, existing checkbox,
+successful save/failed preservation/immediate clear and safe storage errors. No
+credential storage, backend/API/DDL/config/dependency/auth lifecycle/Google changes.
+Added17 meaningful route/provider behavior cases and updated obsolete zero-storage
+Remember assertion; full212 frontend tests/lint/build pass. Source ownership and
+canonical hash/container checks prove only frontend recreated and all245 rows/25
+tables unchanged. No Cuong module or infrastructure file edited in this refinement.
+
+Rejected: storing auth/response/password/OTP/reset data, reading preference as proof,
+new settings/checkbox/dependency/backend migration, editing V12, changing Google,
+extra stack/branch/worktree and unsupported restart acceptance. npm ci initially
+hits sandbox EPERM; approved retry succeeds with inherited6 advisories. Initial
+sandbox Maven run fails Docker initialization and stalls; verified own Surefire
+fork stopped, real PostgreSQL rerun outcome recorded in current report. Human review,
+CI/merge, external SMTP and real browser restart remain gates; UC01 not DONE.
+Final Maven retry:248 tests,0 failures/errors/skips, BUILD SUCCESS, Spotless and
+JaCoCo pass. Served frontend bundle contains the refinement; health/Login/Mailpit
+HTTP checks pass and all5 services healthy. Existing branch/uncommitted work retained.
+
 Date: 2026-11-24. Feature: UC-01 Authenticate User, Slice 0.
 Responsible human owner: Bich. Required human reviewer: Cuong; review pending.
 
@@ -166,3 +193,35 @@ Rejected immutable SQL edits/checksum changes, skipping migrations/assertions, f
 context isolation or persistent database resets. Diagnostic pool-size1 trial exhausted
 Flyway's connection needs and was discarded; no datasource/config change retained.
 No other business/module changes or hosted CI success claimed; no commit/push.
+
+## UC01 account-security enhancement — 2026-12-04
+
+Sources: current owner attachment, explicit shared-contract/V12 approval and explicit
+Mailpit local authorization; latest main921c55f; AGENTS/team/rules/plans/source/API/
+trace and historical verification. Generated/edited: scoped identity session/OTP/
+email/recovery/provider proof, auth/profile UI, tests, approved shared wiring and
+forward V12, SMTP environment/local-only catcher, design/trace/setup/evidence.
+
+Review: source ownership/security/locking/version/cookie/CSRF/OTP/privacy/legacy
+compatibility and stale-response behavior were examined. Required human/Cuong review
+remains pending. Rejected: mandatory registration verification, automatic Google
+linking/local-password creation, device/session UI, business-module edits, destructive
+Git/database/migration repair, second application stack and unrelated dependency fixes.
+
+Observed baseline224 backend/185 frontend pass. Corrected full verification248 backend
+and195 frontend pass, lint/build/Spotless/JaCoCo pass. Initial failures and corrections
+are recorded honestly in the current report; no test was skipped or hidden. Final
+focused security21 and frontend195 pass after targeted refinements. Restore-verified
+canonical backup18 tables/156 rows matches all original hashes; Mailpit starts in
+existing brewskill. New application rollout/runtime/browser acceptance is recorded
+separately when observed. No live Google/external SMTP/hosted CI/approval/publication
+is inferred, no branch/worktree/commit/push/PR is created, and whole UC is not DONE.
+
+Final local checkpoint: canonical8080 upgraded to V12; original156 rows/18 tables,
+old checksums and PostgreSQL container/mounts preserved. Actual Mailpit/API run
+passes49 functional checks (70 including CSRF exchanges),0 failed. Actual browser
+registration/login/onboarding/reload/email-link OTP/name update pass. Computer Use
+then stopped because Windows browser URL confidence was insufficient for policy;
+no full responsive/browser-reset/avatar/restart acceptance is claimed. Latest
+Profile spacing/heading refinement passes lint/build and26 targeted frontend tests.
+See the current report for open review/CI/external-provider/academic gates.

@@ -1,5 +1,25 @@
 # Design boundary
 
+UC02 owner-approved2026-12-05 E01-E11 extends existing competency aggregate with
+effective parent/child lifecycle, batch safe usage, atomic definition duplication,
+optional Criterion JSONB guides and stable ordering. Owner reserves V13 and authorizes
+only read-only dependency readers in Training/Practice/Assessment. No consumer writer,
+scoring or identity redesign. See [extension design](../docs/design/uc02-competency-workspace.md)
+and [file plan](plans/uc02-enhancement-plan.md); Cuong review/academic alignment pending.
+
+2026-12-04 owner-approved UC01 enhancement extends the existing identity architecture:
+JWT adds session binding and authoritative family checks; hash-only rotation commits
+replay revocation before failure. One keyed, purpose/account/recipient/version-bound
+OTP mechanism serves optional verified email and restricted recovery. Current-state
+locks, BCrypt, Single Role and facade/BIGINT contracts remain. Existing email login
+compatibility is separate from verified recovery trust; Google subject is preserved.
+See [current implementation design](../docs/design/uc01-account-security.md) and
+[plan/authorization](plans/uc01-account-enhancement-plan.md). Original academic diagrams
+are unchanged and full external Sequence alignment is still pending. No UC04-07
+business changes or device/Google-linking/user-administration expansion.
+
+## Earlier design checkpoints
+
 Root package `edu.hcmute.brewskill`; modules identity, competency, training, practice,
 assessment, analytics, recommendation, certification and technical common.
 Business flow: Controller → Service interface/facade → ServiceImpl → Domain/DAO → DB.

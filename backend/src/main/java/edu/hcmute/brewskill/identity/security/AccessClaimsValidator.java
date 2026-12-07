@@ -27,6 +27,7 @@ final class AccessClaimsValidator implements OAuth2TokenValidator<Jwt> {
                     || !jwt.getAudience().contains(properties.audience())
                     || jwt.getId() == null
                     || jwt.getId().isBlank()
+                    || jwt.getClaimAsString("sid") == null
                     || jwt.getSubject() == null
                     || !jwt.getSubject().matches("[1-9][0-9]*")
                     || Long.parseLong(jwt.getSubject()) <= 0
@@ -43,6 +44,7 @@ final class AccessClaimsValidator implements OAuth2TokenValidator<Jwt> {
                 return invalid();
             }
             Object rawRoles = jwt.getClaim("roles");
+            java.util.UUID.fromString(jwt.getClaimAsString("sid"));
             if (!(rawRoles instanceof List<?> list)
                     || list.size() != 1
                     || list.stream().anyMatch(role -> !(role instanceof String))) {

@@ -1,5 +1,11 @@
 # UC-02 implementation trace
 
+Current2026-12-05 E01-E11 extension: [enhancement trace](uc02-enhancement.md),
+[design](../design/uc02-competency-workspace.md),
+[verification](../../.agent/reports/uc02-enhancement-verification.md).
+The original implementation trace below remains historical evidence; downstream
+modules now exist and current extension contracts supersede incompatible statements.
+
 Sources: owner UC-02 attachment; FR-02; report pages 9-10 (main, alternate and
 exception flows); conceptual Class Diagram page 18; BR-03; UI_DESIGN_SYSTEM.
 Full external Sequence/Class sources remain unavailable. The following maps

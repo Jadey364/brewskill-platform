@@ -17,17 +17,38 @@ public class GoogleIdentityServiceImpl implements GoogleIdentityService {
     private final UserRepository users;
     private final IdentityContexts contexts;
     private final JdbcTemplate jdbc;
+    private final java.time.Clock clock;
 
     public GoogleIdentityServiceImpl(
-            UserRepository users, IdentityContexts contexts, JdbcTemplate jdbc) {
+            UserRepository users,
+            IdentityContexts contexts,
+            JdbcTemplate jdbc,
+            java.time.Clock clock) {
         this.users = users;
         this.contexts = contexts;
         this.jdbc = jdbc;
+        this.clock = clock;
     }
 
     @Override
     @Transactional
     public String handoff(OidcUser identity) {
+        return authenticate(identity, false, false);
+    }
+
+    @Override
+    @Transactional
+    public String reauthenticate(OidcUser identity) {
+        return authenticate(identity, true, false);
+    }
+
+    @Override
+    @Transactional
+    public String handoff(OidcUser identity, boolean remember) {
+        return authenticate(identity, false, remember);
+    }
+
+    private String authenticate(OidcUser identity, boolean reauthentication, boolean remember) {
         if (identity == null
                 || identity.getIdToken() == null
                 || identity.getIdToken().getIssuer() == null
@@ -42,12 +63,19 @@ public class GoogleIdentityServiceImpl implements GoogleIdentityService {
                 || email == null
                 || email.length() > 254
                 || !email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")) throw invalid();
-        email = email.toLowerCase(Locale.ROOT);
+        email = email.strip().toLowerCase(Locale.ROOT);
+        if (reauthentication) {
+            java.time.Instant authenticated = identity.getIdToken().getClaimAsInstant("auth_time");
+            if (authenticated == null
+                    || authenticated.isAfter(clock.instant())
+                    || authenticated.isBefore(clock.instant().minusSeconds(300))) throw invalid();
+        }
         // Serialize lookup/create, including different Google subjects claiming one email.
         jdbc.queryForObject("select 1 from pg_advisory_xact_lock(72431002)", Integer.class);
         Long id = users.findIdByGoogleSubject(sub).orElse(null);
         User user;
         if (id == null) {
+            if (reauthentication) throw invalid();
             if (users.findIdByEmail(email).isPresent())
                 throw new AuthenticationFailure(
                         409,
@@ -59,6 +87,7 @@ public class GoogleIdentityServiceImpl implements GoogleIdentityService {
                     users.saveAndFlush(
                             User.googleRegistration(
                                     sub, email, name.substring(0, Math.min(200, name.length()))));
+            user.verifyEmail(email, clock.instant());
         } else {
             users.lockIdentity(id).orElseThrow(this::invalid);
             user = users.findById(id).orElseThrow(this::invalid);
@@ -68,9 +97,15 @@ public class GoogleIdentityServiceImpl implements GoogleIdentityService {
                     403,
                     "ACCOUNT_UNAVAILABLE",
                     "Your account is locked or inactive. Please contact the administrator.");
+        if (reauthentication) {
+            if (user.getOnboardingStatus()
+                    != edu.hcmute.brewskill.identity.domain.OnboardingStatus.COMPLETED)
+                throw invalid();
+            return contexts.issue(user, "GOOGLE_REAUTH", Duration.ofMinutes(5));
+        }
         user.updateGooglePicture(trustedPicture(identity.getPicture()));
         users.saveAndFlush(user);
-        return contexts.issue(user, "GOOGLE_HANDOFF", Duration.ofSeconds(60));
+        return contexts.issue(user, "GOOGLE_HANDOFF", Duration.ofSeconds(60), remember);
     }
 
     private String trustedPicture(String picture) {

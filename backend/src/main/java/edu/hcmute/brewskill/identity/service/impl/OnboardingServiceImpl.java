@@ -35,16 +35,22 @@ public class OnboardingServiceImpl implements OnboardingService, AuthenticationC
 
     @Override
     public LoginResult complete(Long id, long expectedVersion) {
+        return complete(id, expectedVersion, false);
+    }
+
+    @Override
+    public LoginResult complete(Long id, long expectedVersion, boolean remember) {
         User user = lock(id);
         if (user.getAuthorizationVersion() != expectedVersion) throw IdentityContexts.invalid();
-        return result(user);
+        return result(user, remember, "PASSWORD");
     }
 
     @Override
     public LoginResult exchangeGoogle(String raw) {
         User user = lock(contexts.identify(raw, "GOOGLE_HANDOFF"));
+        boolean remember = contexts.remember(raw);
         contexts.validate(raw, user, "GOOGLE_HANDOFF", true);
-        return result(user);
+        return result(user, remember, "GOOGLE");
     }
 
     @Override
@@ -55,6 +61,7 @@ public class OnboardingServiceImpl implements OnboardingService, AuthenticationC
 
     @Override
     public LoginResult select(String raw, RoleSelection selection) {
+        boolean remember = contexts.remember(raw);
         User user = restricted(raw, true);
         if (user.getOnboardingStatus() != OnboardingStatus.NOT_SELECTED) throw conflict();
         Set<Role> roles = selection.roles();
@@ -72,7 +79,7 @@ public class OnboardingServiceImpl implements OnboardingService, AuthenticationC
                     "Choose exactly one role: Barista, Trainer, or Manager.");
         }
         users.saveAndFlush(user);
-        return result(user);
+        return result(user, remember, user.hasLocalPassword() ? "PASSWORD" : "GOOGLE");
     }
 
     private User restricted(String raw, boolean consume) {
@@ -94,7 +101,7 @@ public class OnboardingServiceImpl implements OnboardingService, AuthenticationC
         return user;
     }
 
-    private LoginResult result(User user) {
+    private LoginResult result(User user, boolean remember, String method) {
         if (user.getOnboardingStatus() == OnboardingStatus.COMPLETED) {
             Set<Role> active;
             try {
@@ -107,10 +114,12 @@ public class OnboardingServiceImpl implements OnboardingService, AuthenticationC
             }
             return tokens.issue(
                     edu.hcmute.brewskill.identity.mapper.IdentityMapper.current(user, active),
-                    user.getAuthorizationVersion());
+                    user.getAuthorizationVersion(),
+                    remember,
+                    method);
         }
         if (!user.getRoles().isEmpty() || !user.getDefaultActiveRoles().isEmpty()) throw conflict();
-        String raw = contexts.issue(user, "ONBOARDING", Duration.ofMinutes(5));
+        String raw = contexts.issue(user, "ONBOARDING", Duration.ofMinutes(5), remember);
         return new LoginResult(
                 null, null, 300, null, raw, user.getOnboardingStatus(), latest(user));
     }

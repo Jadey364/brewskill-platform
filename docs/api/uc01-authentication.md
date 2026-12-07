@@ -1,4 +1,12 @@
-# UC-01 authentication - current owner revision
+# UC-01 authentication
+
+Current 2026-12-04 session/email/recovery contract: [Account security](uc01-account-security.md).
+It adds session-bound JWTs, rotating HttpOnly refresh, Remember Me, server logout,
+verified optional email and restricted OTP recovery. Existing facade/role/onboarding
+contracts remain. The access-only descriptions below are preserved historical context;
+they no longer describe reload/logout or newly added account-security behavior.
+
+## Earlier access-only owner revision (historical)
 
 Current policy:2026-11-25, exactly one role; optional password-registration email. [Plan](../../.agent/plans/uc01-workflow-revision-plan.md).
 [Historical Slice1 evidence](../../.agent/reports/uc01-slice1-verification.md) and

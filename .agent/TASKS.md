@@ -59,7 +59,34 @@ do not implement UC-08 administration as part of UC-01 bootstrap.
 | UC01-I | UC-01 | Bich | P1 | UC01-P, FND-06 | IN_PROGRESS | [Shared Profile/ADMIN evidence](reports/uc01-profile-admin-verification.md); real shared Profile/password/avatar and local ADMIN, preserves password/Google/Manager flows and historical reports. No role switching. [CI Flyway lifecycle diagnosis](reports/uc01-ci-flyway-verification.md) records owner-directed test isolation repair. Full UC acceptance and future session-management slice remain incomplete. |
 | UC01-V | UC-01 | Võ Nguyễn Ngọc Bích | P1 | UC01-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
 
+### UC01 account-security enhancement — 2026-12-04
+
+Owner approves the [file plan](plans/uc01-account-enhancement-plan.md), shared paths,
+session/email/recovery contracts, V12 allocation and local-only Mailpit in existing
+brewskill. Latest-main baseline921c55f is fast-forwarded onto existing
+feature/uc01-authentication; no new branch/worktree/commit/push/PR. Earlier session
+deferrals and pre-coding gates are superseded for this explicitly approved scope.
+
+| Task ID | Owner | Status | Actual evidence / remaining gate |
+|---|---|---|---|
+| UC01-ENH-P | Bich | IN_REVIEW | Source audit/classification, approved product/file plan and implementation design recorded; Cuong review remains |
+| UC01-ENH-I | Bich | IN_REVIEW | Session/OTP/email/recovery/profile implementation deployed; full248 backend/195 frontend pass, final21 backend/26 frontend targeted checks pass; Cuong review pending |
+| UC01-ENH-V | Bich | IN_PROGRESS | [Verification](reports/uc01-account-enhancement-verification.md);49 actual Mailpit/API checks pass; owner reports40/41 manual PASS including UI/live Google,1 restart NOT VERIFIED; external SMTP/review/CI/merge remain |
+| UC01-REMEMBER | Bich | IN_REVIEW | [Scoped plan](plans/uc01-remembered-login-plan.md); frontend-only identifier preference deployed8080;212 frontend/248 backend tests, lint/build/verify pass; all245 rows/25tables unchanged; real restart/review/CI remain |
+
+No UC is DONE and no existing other-UC status is changed by this enhancement.
+
 ## UC-02 — Manage Competency Models
+
+### UC02 enhancement - 2026-12-05
+
+| Task | Owner | Status | Evidence / next gate |
+|---|---|---|---|
+| UC02-ENH-P | Bich | IN_REVIEW | [Audit/file plan](plans/uc02-enhancement-plan.md); owner V13/read-only scope approved; Cuong review pending |
+| UC02-ENH-I | Bich | IN_REVIEW | E01-E11 implemented on existing UC02 branch at main eb34ff7; owner-authorized V13/readers; [current verification](reports/uc02-enhancement-verification.md) |
+| UC02-ENH-V | Bich | IN_PROGRESS | Backend261, frontend224 with15s runner timeout,114 actual gateway API/contract checks pass; actual Trainer responsive browser flows pass; Cuong review/hosted CI/authorized PR/merge remain |
+
+No pre-existing UC status is promoted to DONE. Original historical rows follow.
 
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|

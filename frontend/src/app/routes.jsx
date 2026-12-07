@@ -9,6 +9,7 @@ import { pageRoles } from './workspace/navigation.js'
 import FeatureModulePage from '../features/shared/FeatureModulePage.jsx'
 import LoginPage from '../features/auth/LoginPage.jsx'
 import RegistrationPage from '../features/auth/RegistrationPage.jsx'
+import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.jsx'
 import OnboardingPage from '../features/auth/OnboardingPage.jsx'
 import GoogleCompletePage from '../features/auth/GoogleCompletePage.jsx'
 import ProfilePage from '../features/auth/ProfilePage.jsx'
@@ -26,6 +27,7 @@ export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, child
   { path: '/', element: <Navigate to="/login" replace /> },
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegistrationPage /> },
+  { path: '/forgot-password', element: <ForgotPasswordPage /> },
   { path: '/onboarding', element: <OnboardingPage /> },
   { path: '/auth/google/complete', element: <GoogleCompletePage /> },
   { element: <ProtectedRoute />, children: [{ path: '/profile', element: <WorkspaceLayout />, children: [{ index: true, element: <ProfilePage /> }] }, {

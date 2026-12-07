@@ -6,7 +6,7 @@ $settings = @{}
 foreach ($line in [IO.File]::ReadAllLines($environmentPath)) {
     if ($line -match '^([A-Z_]+)=(.*)$') {
         $settingName = $matches[1]
-        $settings[$settingName] = if ($settingName -in @('AUTH_BOOTSTRAP_PASSWORD', 'GOOGLE_CLIENT_SECRET')) { $matches[2] } else { $matches[2].Trim() }
+        $settings[$settingName] = if ($settingName -in @('AUTH_BOOTSTRAP_PASSWORD', 'GOOGLE_CLIENT_SECRET', 'AUTH_SMTP_PASSWORD', 'AUTH_OTP_KEY')) { $matches[2] } else { $matches[2].Trim() }
     }
 }
 foreach ($key in @('POSTGRES_DB', 'POSTGRES_USER', 'POSTGRES_PASSWORD', 'POSTGRES_PORT', 'BACKEND_PORT')) {

@@ -30,7 +30,7 @@ export default function OnboardingPage() {
   }
   return <PublicLayout><PageHeader title={pending ? 'Manager Approval Pending' : 'Choose Your Role'} description={pending ? 'An administrator must approve your Manager request before you can enter the workspace.' : 'Choose one role: Barista, Trainer, or Manager. Your approved role will be saved for future sign-ins.'} />
     {message && <Alert tone="error">{message}</Alert>}
-    {onboarding.approval?.status === 'REJECTED' && <Alert tone="warning" title="Manager request rejected">{onboarding.approval.reason || 'You may choose your roles again.'}</Alert>}
+    {onboarding.approval?.status === 'REJECTED' && <Alert tone="warning" title="Manager request rejected">{onboarding.approval.reason || 'Choose one role or submit a new Manager request.'}</Alert>}
     <Card title={pending ? 'Current request' : 'Workspace roles'}>
       {pending ? <div className="stack"><p>Status: {onboarding.approval?.status ?? 'PENDING'}. Sign in again after an administrator reviews your request.</p><Button loading={busy} onClick={refresh}>Refresh status</Button></div> : <form className="module-form" onSubmit={submit} aria-busy={busy}>
         <fieldset className="auth-role-options" disabled={busy}>

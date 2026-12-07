@@ -1,5 +1,10 @@
 # Approved use-case index
 
+Current UC02 owner-approved E01-E11 extension is specified in
+[UC02 enhancement](uc02-enhancement.md), with
+[integrity rules](../business-rules/uc02-competency-workspace.md).
+Historical planned-state text below does not supersede current TASKS/evidence.
+
 All rows are **planned, not implemented**. Report page references point to the
 [source PDF](../sources/POSE%20Report_Group%2006.pdf).
 

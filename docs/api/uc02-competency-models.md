@@ -1,5 +1,62 @@
 # UC-02 competency model API
 
+## Current enhancement contract - 2026-12-05
+
+This section supersedes incompatible historical lifecycle/consumer statements below.
+UC03/04/05 now exist. Owner authorization, exact cross-module scope and V13 allocation
+are recorded in [plan](../../.agent/plans/uc02-enhancement-plan.md). Cuong review pending.
+Existing identity/current-account/Trainer-or-Manager checks and response envelopes
+protect every new management endpoint. GET /competency/skills keeps its approved
+Barista dictionary access. No CSRF/session/security policy is changed.
+
+| Method | Path after /api | Input | Result |
+|---|---|---|---|
+| GET | /competency/workspace | None | groups, skills, usage arrays; all lifecycle states |
+| PUT | /competency/groups/{id}/status | status ACTIVE/ARCHIVED, version | GroupView |
+| PUT | /competency/skills/{id}/status | status ACTIVE/ARCHIVED, version | SkillView |
+| DELETE | /competency/groups/{id}?version=n | None | null |
+| POST | /competency/groups/{id}/duplicate | new name, source version | GroupView /201 |
+| POST | /competency/skills/{id}/duplicate | new name, source version | SkillView /201 |
+
+GroupView adds status, nullable createdAt/updatedAt. SkillView adds status,
+effectivelyActive, nullable createdAt/updatedAt. CriterionView adds position and
+scoringGuide array. CriterionInput optionally accepts scoringGuide; omitted guides
+on edit preserve existing bands; explicit [] removes configured bands when allowed.
+Legacy3-argument Criterion DTO constructors remain for existing consumers; their
+unknown position is null, never a fabricated 0. UC02 mapper responses carry actual
+persisted positions and deterministic list order.
+Existing GET groups/group-skills/all-skills dictionary routes return eligible Active
+definitions; management uses workspace to access archived definitions. Historical
+TrainingSkillCatalog.readReferences and assessment protection retain old access.
+
+Each RubricBand has numeric minimum/maximum, required level<=200 and description<=2000.
+Configured1-5 guides cover exactly integer scores1..5 as singleton bands.
+Configured0-100 ranges are contiguous lower-inclusive/upper-exclusive, with100
+included in the last range. Empty guides remain valid for old data. Guides do not
+compute scores, passing thresholds or analytics. Form order persists Criterion
+position without replacing retained IDs. Assessed definitions remain immutable.
+
+Usage entry: skillId, criteriaCount, trainingPrograms (distinct including historical
+links), activeTrainingPrograms (nonremoved ACTIVE links), evidenceCount,
+pendingEvidence, assessments (distinct across criteria), assessmentProtected,
+archiveBlockers[], deleteBlockers[]. No Barista identities, scores, program names,
+evidence contents or URLs. Counts are batched through module-owned public readers.
+Archive blocks current active program links/pending Evidence. Skill restore requires
+active parent; Group restore never restores independently archived Skills.
+Group duplication excludes independently archived Skills and never copies usage.
+
+New409 codes: DUPLICATE_NAME, ACTIVE_DEPENDENCY, ARCHIVED_GROUP, GROUP_NOT_EMPTY.
+Existing STALE_VERSION, SKILL_IN_USE, REFERENCED_RECORD remain. Unsupported lifecycle,
+guide gaps/overlaps/bounds and duplicate Criterion names return400 VALIDATION_ERROR.
+All mutations recheck authoritative state inside their transaction; client counts
+are explanatory only. No unrelated consumer writer is changed.
+
+V13 is forward-only; existing IDs/descriptions/order/FKs and V1-V12 checksums remain.
+Old creation dates stay unknown. New timestamps use actual UTC microsecond precision.
+See [design and integration limitations](../design/uc02-competency-workspace.md).
+
+## Historical original implementation contract
+
 Owner: Vo Nguyen Ngoc Bich; reviewer: Tran Nguyen Minh Cuong (pending).
 Authority: owner UC-02 request, FR-02, report pages 9-10 and conceptual page-18
 Group/Skill/AssessmentCriteria. [Plan](../../.agent/plans/uc02-competency-models-plan.md).

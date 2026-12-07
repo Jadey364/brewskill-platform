@@ -24,6 +24,12 @@ public class User {
     @Column(length = 254, unique = true)
     private String email;
 
+    @Column(name = "email_verified_at")
+    private Instant emailVerifiedAt;
+
+    @Column(name = "legacy_email_login", nullable = false)
+    private boolean legacyEmailLogin;
+
     @Column(name = "password_hash", length = 100)
     private String passwordHash;
 
@@ -78,6 +84,8 @@ public class User {
         user.username = username.toLowerCase(Locale.ROOT);
         user.email =
                 email == null || email.isBlank() ? null : email.strip().toLowerCase(Locale.ROOT);
+        // Controlled provisioning preserves historical login compatibility, not recovery trust.
+        user.legacyEmailLogin = true;
         user.fullName = Objects.requireNonNull(fullName).strip();
         user.passwordHash = Objects.requireNonNull(passwordHash);
         user.status = AccountStatus.ACTIVE;
@@ -158,6 +166,26 @@ public class User {
 
     public String getEmail() {
         return email;
+    }
+
+    public Instant getEmailVerifiedAt() {
+        return emailVerifiedAt;
+    }
+
+    public boolean canSignInWithEmail() {
+        return legacyEmailLogin || emailVerifiedAt != null;
+    }
+
+    public void verifyEmail(String address, Instant now) {
+        email = Objects.requireNonNull(address);
+        emailVerifiedAt = Objects.requireNonNull(now);
+        legacyEmailLogin = false;
+    }
+
+    public void removeEmail() {
+        email = null;
+        emailVerifiedAt = null;
+        legacyEmailLogin = false;
     }
 
     public String getPasswordHash() {
