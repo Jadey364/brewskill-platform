@@ -75,6 +75,6 @@ it('allows ADMIN to review requests and displays the persisted outcome', async (
   .mockResolvedValueOnce({ ok: true, json: async () => ({ success: true, data: { status: 'APPROVED' } }) })
   .mockResolvedValueOnce({ ok: true, json: async () => ({ success: true, data: [] }) })
  vi.stubGlobal('fetch', fetch);await login();fireEvent.click(screen.getByRole('link', { name: 'Review Manager requests' }))
- fireEvent.click(await screen.findByRole('button', { name: 'Approve Candidate' }));expect(await screen.findByText('Request approved. The user must sign in again.')).toBeTruthy()
+ fireEvent.click(await screen.findByRole('button', { name: 'Approve Candidate' }));fireEvent.change(screen.getByLabelText(/Decision reason/), { target: { value: 'Business approval' } });fireEvent.click(screen.getByRole('button', { name: 'Confirm decision' }));expect(await screen.findByText('Request approved. The user must sign in again.')).toBeTruthy()
  expect(fetch.mock.calls[1][0]).toBe('/api/auth/manager-requests/3/approve');expect(fetch.mock.calls[1][1].headers.Authorization).toBe('Bearer test-access')
 })

@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "url": "http://localhost:8099",
+  "checks": [
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/29 HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/deactivate HTTP (200, 409)",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/role HTTP (200, 409)",
+      "status": "PASS"
+    },
+    {
+      "check": "Concurrent role/status mutations have exactly one winner",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Exactly one concurrent audit append commits",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Audit persists across backend restart",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/29 HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Identity version persists across restart",
+      "status": "PASS"
+    }
+  ],
+  "count": 17,
+  "raceOutcomes": [
+    409,
+    200
+  ],
+  "restartPersistenceVerified": true
+}

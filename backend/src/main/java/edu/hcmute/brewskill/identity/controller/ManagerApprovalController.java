@@ -19,13 +19,18 @@ public class ManagerApprovalController {
 
     @GetMapping
     public ApiResponse<List<ManagerRequestView>> pending(
-            @RequestParam(defaultValue = "0") int page) {
-        return ApiResponse.success(approvals.pending(page));
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "PENDING") String status) {
+        return ApiResponse.success(
+                "PENDING".equals(status)
+                        ? approvals.pending(page)
+                        : approvals.history(page, status));
     }
 
     @PostMapping("/{id}/approve")
-    public ApiResponse<ManagerRequestView> approve(@PathVariable Long id) {
-        return ApiResponse.success(approvals.review(id, true, null));
+    public ApiResponse<ManagerRequestView> approve(
+            @PathVariable Long id, @Valid @RequestBody ReviewReason input) {
+        return ApiResponse.success(approvals.review(id, true, input.reason()));
     }
 
     @PostMapping("/{id}/reject")
@@ -34,5 +39,6 @@ public class ManagerApprovalController {
         return ApiResponse.success(approvals.review(id, false, input.reason()));
     }
 
-    public record ReviewReason(@Size(max = 500) String reason) {}
+    public record ReviewReason(
+            @jakarta.validation.constraints.NotBlank @Size(max = 500) String reason) {}
 }

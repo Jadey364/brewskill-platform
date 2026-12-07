@@ -8,7 +8,8 @@ import jakarta.validation.constraints.*;
 import java.io.IOException;
 
 public record AccountStatusChange(
-        @NotNull @PositiveOrZero @JsonDeserialize(using = VersionDeserializer.class) Long version) {
+        @NotNull @PositiveOrZero @JsonDeserialize(using = VersionDeserializer.class) Long version,
+        @NotBlank @Size(max = 500) String reason) {
     public static final class VersionDeserializer extends JsonDeserializer<Long> {
         @Override
         public Long deserialize(JsonParser parser, DeserializationContext context)

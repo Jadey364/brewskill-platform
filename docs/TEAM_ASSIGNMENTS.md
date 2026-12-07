@@ -1,5 +1,20 @@
 # BrewSkill — Official Team Assignments
 
+## UC08 enhancement allocation - 2026-12-07 (current)
+
+The owner explicitly approves V16__user_administration.sql before SQL creation:
+nullable actual last-login time and append-only administrative audit. Fresh fetch
+main is 8f0217c; all inspected local/fetched refs contain no V16+; authenticated
+unfetched open PRs remain unverified. Preserve V1-V15 byte-for-byte.
+
+The owner also approves UC08 shared contracts in identity, users UI and narrow
+SecurityConfig/routes/navigation, plus read-only dependency providers (DAO query,
+facade and tests) in training/practice/assessment/certification. Providers reject
+unsafe role changes under the identity lock; no downstream business/data rewrite.
+Authority: explicit owner replies in the current UC08 chat. Bich owns UC08; Cuong
+remains required reviewer. This approval is not Cuong review, CI or merge approval.
+See the [current plan](../.agent/plans/uc08-manage-users-plan.md).
+
 ## PR7 integration — 2026-12-07 (current)
 
 Owner approves the integration from09ba50e into latest main

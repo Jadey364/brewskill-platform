@@ -1,5 +1,22 @@
 # Design boundary
 
+## UC08 implementation design - 2026-12-07
+
+Owner a8382771 approves UC08.01-UC08.10, then explicitly reserves V16 and authorizes
+shared identity/users/security/route contracts and read-only role-dependency
+providers in Training/Practice/Assessment/Certification. Existing UC08 branch is
+fast-forwarded to fetched main8f0217c. Reuse singleton roles, ordered NOWAIT identity
+locks, aggregate authorization version and Manager onboarding. Reasoned mutations
+and immutable safe audit commit together; actual nullable login telemetry does not
+advance authorization. Historical business references conservatively block role
+changes. No downstream writer or applied migration changes. See
+[plan](plans/uc08-manage-users-plan.md), [API](../docs/api/uc08-manage-users.md),
+[trace](../docs/traceability/uc08-manage-users.md) and current UC08 verification.
+Implementation/verification IN_REVIEW:313 backend/249 frontend tests and real
+clone/canonical API/UI/persistence checks pass. Canonical8080 is on V16 with original
+data/history preserved. Cuong review, CI and authorized merge remain.
+
+
 ## PR7 integration — 2026-12-07 (current)
 
 Owner approves the integration from09ba50e into latest main

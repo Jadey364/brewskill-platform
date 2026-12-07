@@ -223,6 +223,19 @@ commit/push/PR/merge remain unauthorized. Stop for explicit S4 approval.
 
 ## UC-08 — Manage Users
 
+### Current enhancement - 2026-12-07
+
+UC08.01-UC08.10 IN_REVIEW: owner approves the complete enhancement scope, V16 and
+narrow shared contracts/read-only dependency providers. Existing UC08 branch is
+safely fast-forwarded to main8f0217c. New scope supersedes the historical no-role/
+no-migration wording below. Local implementation and verification complete:313 backend/249 frontend tests,
+91 clone API+17 race/restart+89 canonical smoke checks and real UI pass. V16 is
+applied on canonical8080 with all original business data/history preserved. No DONE/CI/human
+review/publication claim. See the current plan, API/trace and verification report.
+
+
+### Historical 2026-11-27 delivery (prior scope)
+
 Current owner request (2026-11-27) supersedes the historical Manager/create/edit/
 temporary-password scope: ADMIN-only directory, statistics, search/filter,
 read-only details and lock/unlock. Existing feature/uc08-manage-users equals fetched

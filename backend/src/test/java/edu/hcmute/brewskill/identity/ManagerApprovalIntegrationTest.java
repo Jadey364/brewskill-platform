@@ -106,7 +106,10 @@ class ManagerApprovalIntegrationTest {
                 .andExpect(jsonPath("$.data[0].status").value("PENDING"));
         var result =
                 http.post(
-                        "/auth/manager-requests/" + requestId + "/approve", Map.of(), admin, null);
+                        "/auth/manager-requests/" + requestId + "/approve",
+                        Map.of("reason", "Approved business request"),
+                        admin,
+                        null);
         assertThat(result.getResponse().getStatus()).isEqualTo(200);
         assertThat(http.data(result).path("reviewerId").asLong()).isPositive();
         assertThatThrownBy(() -> onboarding.state(pending))
@@ -117,7 +120,7 @@ class ManagerApprovalIntegrationTest {
         assertThat(
                         http.post(
                                         "/auth/manager-requests/" + requestId + "/approve",
-                                        Map.of(),
+                                        Map.of("reason", "Approved business request"),
                                         admin,
                                         null)
                                 .getResponse()
@@ -205,7 +208,7 @@ class ManagerApprovalIntegrationTest {
                                                             + requestId
                                                             + "/"
                                                             + action,
-                                                    Map.of(),
+                                                    Map.of("reason", "Business decision"),
                                                     admin,
                                                     null)
                                             .getResponse()
@@ -233,7 +236,7 @@ class ManagerApprovalIntegrationTest {
         assertThat(
                         http.post(
                                         "/auth/manager-requests/" + requestId + "/approve",
-                                        Map.of(),
+                                        Map.of("reason", "Approved business request"),
                                         admin,
                                         null)
                                 .getResponse()
@@ -245,5 +248,53 @@ class ManagerApprovalIntegrationTest {
                                 .user()
                                 .activeRoles())
                 .containsExactly(Role.ADMIN);
+    }
+
+    @Test
+    void decisionReasonsAreMandatoryAndProcessedHistoryIsRecordedWithoutReplayingReview()
+            throws Exception {
+        assertThat(
+                        http.post(
+                                        "/auth/manager-requests/" + requestId + "/approve",
+                                        Map.of(),
+                                        admin,
+                                        null)
+                                .getResponse()
+                                .getStatus())
+                .isEqualTo(400);
+        assertThat(
+                        http.post(
+                                        "/auth/manager-requests/" + requestId + "/approve",
+                                        Map.of("reason", "Business approval"),
+                                        admin,
+                                        null)
+                                .getResponse()
+                                .getStatus())
+                .isEqualTo(200);
+        mvc.perform(
+                        get("/api/auth/manager-requests")
+                                .contextPath("/api")
+                                .servletPath("/auth/manager-requests")
+                                .param("status", "APPROVED")
+                                .header("Authorization", "Bearer " + admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].reason").value("Business approval"))
+                .andExpect(jsonPath("$.data[0].reviewerId").isNumber())
+                .andExpect(jsonPath("$.data[0].reviewedAt").isString());
+        assertThat(
+                        jdbc.queryForObject(
+                                "select count(*) from administrative_audit_log where action='APPROVE_MANAGER' and target_id=(select user_id from manager_role_requests where id=?)",
+                                Long.class,
+                                requestId))
+                .isEqualTo(1);
+        assertThat(
+                        http.post(
+                                        "/auth/manager-requests/" + requestId + "/reject",
+                                        Map.of("reason", "Repeated decision"),
+                                        admin,
+                                        null)
+                                .getResponse()
+                                .getStatus())
+                .isEqualTo(409);
     }
 }

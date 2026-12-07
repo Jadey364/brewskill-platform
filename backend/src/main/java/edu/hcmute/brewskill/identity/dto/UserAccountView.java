@@ -14,4 +14,6 @@ public record UserAccountView(
         AccountStatus status,
         OnboardingStatus onboardingStatus,
         Instant createdAt,
-        long version) {}
+        long version,
+        java.util.Set<String> signInMethods,
+        Instant lastLoginAt) {}

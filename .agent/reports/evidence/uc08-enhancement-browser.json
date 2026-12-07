@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "url": "http://localhost:8099",
+  "observations": [
+    "ADMIN sign-in and three-area navigation",
+    "Literal search and name sorting",
+    "Actual auth/registration/login metadata",
+    "Fixed-target account activity",
+    "Deactivation confirmation requires reason and focuses Cancel",
+    "Processed Manager history shows reviewer/time/reason",
+    "Standalone audit filters target and action"
+  ],
+  "responsive": [
+    {
+      "pageWidth": 768,
+      "viewport": 768
+    },
+    {
+      "pageWidth": 375,
+      "viewport": 390
+    },
+    {
+      "pageWidth": 320,
+      "viewport": 320
+    }
+  ],
+  "mutationsSavedThroughBrowser": false
+}

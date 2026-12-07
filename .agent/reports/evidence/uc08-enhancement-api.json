@@ -1,0 +1,372 @@
+{
+  "status": "PASS",
+  "url": "http://localhost:8099",
+  "checks": [
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Authoritative ADMIN singleton",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /health HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/statistics HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/register HTTP 201",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/onboarding/roles HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/register HTTP 201",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/onboarding/roles HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/register HTTP 201",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/onboarding/roles HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/29 HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Optional email preserved",
+      "status": "PASS"
+    },
+    {
+      "check": "Safe authentication methods",
+      "status": "PASS"
+    },
+    {
+      "check": "Actual login recorded",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users HTTP 400",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/deactivate HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/deactivate HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 401",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/lock HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 401",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/unlock HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 401",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/deactivate HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 401",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/reactivate HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 401",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/role HTTP 409",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/28 HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/28/deactivate HTTP 409",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/role HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 401",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Role persisted after new sign-in",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/manager-requests HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/manager-requests/7/approve HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/manager-requests HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Manager reviewer/time/reason recorded",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /auth/login HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users HTTP 403",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Every successful account mutation audited",
+      "status": "PASS"
+    },
+    {
+      "check": "Audit records exclude secrets",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/lock HTTP 409",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /users/audit-logs HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "Failed mutation does not append audit",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/csrf HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /users/29/lock HTTP 400",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /auth/me HTTP 200",
+      "status": "PASS"
+    }
+  ],
+  "count": 91,
+  "syntheticFixturesOnlyInClone": true
+}

@@ -42,7 +42,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
                 or lower(u.email) like :pattern escape '!')
             and (:role is null or :role member of u.roles)
             and (:status is null or u.status = :status)
-            order by u.id
             """)
     Page<Long> findDirectoryIds(String pattern, Role role, AccountStatus status, Pageable pageable);
 
@@ -59,6 +58,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
             from User u
             """)
     AccountStatistics accountStatistics();
+
+    @org.springframework.data.jpa.repository.Modifying
+    @Query(value = "update users set last_login_at=:now where id=:id", nativeQuery = true)
+    void recordLogin(Long id, java.time.Instant now);
+
+    @Query("select r, count(u) from User u left join u.roles r group by r")
+    List<Object[]> directoryRoleCounts();
 
     @Query("select (count(u) > 0) from User u where u.username = :username or u.email = :email")
     boolean existsByUsernameOrEmail(String username, String email);

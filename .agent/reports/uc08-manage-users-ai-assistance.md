@@ -77,3 +77,31 @@ only a final review/manual-acceptance/commit-scope record and this log entry; no
 staging/commit/push/PR/merge, runtime mutation or new screenshot. Other-member review,
 hosted CI and merge are still pending; no Cuong acceptance inferred. See
 [final review](uc08-final-review.md).
+
+## Enhancement assistance - 2026-12-07
+
+Sources: current owner attachment a8382771, explicit V16/shared-contract/provider
+approvals, repository instructions/assignment/Git/design rules, current UC08/UC01
+contracts/source/tests/evidence and downstream owned schema. Existing branch safely
+fast-forwarded after fresh fetch; no new branch/worktree/publication.
+
+AI-assisted edits cover the approved ten functions, exact read-only dependency
+provider DAOs/adapters, V16, meaningful identity/UI tests and English plan/requirements/
+API/trace/task/verification records. The owner approved scope and coordination before
+dependent edits/SQL; Cuong has not reviewed generated code. No review is invented.
+
+Reviewed/accepted: existing Single Role/version/session/Manager workflow and UI
+primitives, mandatory reason/version, current actor/target locks, immutable safe
+audit snapshots, conservative dependency protection, nullable real login telemetry.
+Rejected: downstream writer changes, new auth/session architecture, invented historic
+login/activity, applied SQL edits, dependency upgrades and Git publication. Corrected
+an N+1 mapper finding and request-specific asynchronous UI-test race. Deployment
+checks caught path-spelling/list-order differences, safely restored old app images,
+then verified semantic mount/key equality before completing the unchanged V16 rollout.
+
+Actual validation:313 backend tests/Spotless/architecture/package/JaCoCo;249 frontend
+tests/lint/build/npm ci;Compose;restored V15->V16;91 clone API+17 race/restart checks;
+89 canonical smoke checks;real browser/responsive/canonical UI and original-row/hash
+preservation. See the current verification and machine-readable evidence. npm's six
+existing vulnerabilities and Vite chunk warning remain. Hosted CI/Cuong approval/
+authenticated open-PR review/academic alignment/authorized merge are not observed.

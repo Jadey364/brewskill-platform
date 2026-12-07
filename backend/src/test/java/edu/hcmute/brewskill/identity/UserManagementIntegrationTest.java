@@ -125,7 +125,7 @@ class UserManagementIntegrationTest {
                                             "/auth/manager-requests/"
                                                     + pending.approval().id()
                                                     + "/approve",
-                                            Map.of(),
+                                            Map.of("reason", "Approved business request"),
                                             lateAdmin,
                                             null)
                                     .getResponse()
@@ -192,6 +192,9 @@ class UserManagementIntegrationTest {
         assertThat(counts.path("totalUsers").asInt()).isEqualTo(5);
         assertThat(counts.path("activeUsers").asInt()).isEqualTo(3);
         assertThat(counts.path("lockedUsers").asInt()).isEqualTo(1);
+        assertThat(counts.path("inactiveUsers").asInt()).isEqualTo(1);
+        for (String role : List.of("ADMIN", "TRAINER", "MANAGER", "BARISTA", "UNASSIGNED"))
+            assertThat(counts.path("usersByRole").path(role).asInt()).isEqualTo(1);
     }
 
     @Test
@@ -220,6 +223,9 @@ class UserManagementIntegrationTest {
                         "size=101",
                         "role=OWNER",
                         "status=PENDING",
+                        "sort=passwordHash:asc",
+                        "sort=fullName:sideways",
+                        "sort=id",
                         "search=" + "x".repeat(255))) {
             var result = getApi("/users?" + query, admin);
             assertThat(result.getResponse().getStatus()).as(query).isEqualTo(400);
@@ -262,7 +268,9 @@ class UserManagementIntegrationTest {
                         "status",
                         "onboardingStatus",
                         "createdAt",
-                        "version");
+                        "version",
+                        "signInMethods",
+                        "lastLoginAt");
         assertThat(data.path("email").isNull()).isTrue();
         assertThat(data.path("createdAt").isNull()).isTrue();
         assertThat(data.path("role").asText()).isEqualTo("BARISTA");
@@ -283,10 +291,20 @@ class UserManagementIntegrationTest {
                                             org.springframework.security.test.web.servlet.request
                                                     .SecurityMockMvcRequestPostProcessors.csrf())
                                     .contentType("application/json")
-                                    .content(mapper.writeValueAsString(Map.of("version", version))))
+                                    .content(
+                                            mapper.writeValueAsString(
+                                                    Map.of(
+                                                            "version",
+                                                            version,
+                                                            "reason",
+                                                            "Account access review"))))
                     .andReturn();
         }
-        return http.post("/users/" + id + "/" + action, Map.of("version", version), bearer, null);
+        return http.post(
+                "/users/" + id + "/" + action,
+                Map.of("version", version, "reason", "Account access review"),
+                bearer,
+                null);
     }
 
     @Test
@@ -398,7 +416,7 @@ class UserManagementIntegrationTest {
                                         "/auth/manager-requests/"
                                                 + pending.approval().id()
                                                 + "/approve",
-                                        Map.of(),
+                                        Map.of("reason", "Approved business request"),
                                         admin,
                                         null)
                                 .getResponse()
@@ -418,7 +436,7 @@ class UserManagementIntegrationTest {
                                         "/auth/manager-requests/"
                                                 + pending.approval().id()
                                                 + "/approve",
-                                        Map.of(),
+                                        Map.of("reason", "Approved business request"),
                                         admin,
                                         null)
                                 .getResponse()
@@ -455,42 +473,12 @@ class UserManagementIntegrationTest {
     }
 
     @Test
-    void twoAdminsLockingEachOtherUseConsistentLockOrderAndRevalidateActor() throws Exception {
-        Long secondId =
+    void protectsOtherAdminAccountsWithoutRevokingEitherAdmin() throws Exception {
+        Long other =
                 account("second.admin", "Second Admin", Role.ADMIN, AccountStatus.ACTIVE).getId();
-        String secondToken = token("second.admin");
-        var pool = Executors.newFixedThreadPool(2);
-        try {
-            var gate = new CountDownLatch(1);
-            var first =
-                    pool.submit(
-                            () -> {
-                                gate.await();
-                                return action(secondId, "lock", 0, admin).getResponse().getStatus();
-                            });
-            var second =
-                    pool.submit(
-                            () -> {
-                                gate.await();
-                                return action(adminId, "lock", 0, secondToken)
-                                        .getResponse()
-                                        .getStatus();
-                            });
-            gate.countDown();
-            var results =
-                    List.of(first.get(30, TimeUnit.SECONDS), second.get(30, TimeUnit.SECONDS));
-            assertThat(Collections.frequency(results, 200)).isEqualTo(1);
-            assertThat(results).allMatch(code -> code == 200 || code == 401 || code == 409);
-            boolean firstLocked =
-                    users.findById(adminId).orElseThrow().getStatus() == AccountStatus.LOCKED;
-            assertThat(
-                            getApi("/users", firstLocked ? admin : secondToken)
-                                    .getResponse()
-                                    .getStatus())
-                    .isEqualTo(401);
-        } finally {
-            pool.shutdownNow();
-        }
+        assertThat(action(other, "lock", 0, admin).getResponse().getStatus()).isEqualTo(403);
+        assertThat(users.findById(other).orElseThrow().getStatus()).isEqualTo(AccountStatus.ACTIVE);
+        assertThat(getApi("/users", admin).getResponse().getStatus()).isEqualTo(200);
     }
 
     @Test
@@ -506,7 +494,14 @@ class UserManagementIntegrationTest {
             new TransactionTemplate(transactions)
                     .executeWithoutResult(
                             state -> {
-                                assertThat(management.changeStatus(targetId, 0, true).status())
+                                assertThat(
+                                                management
+                                                        .changeStatus(
+                                                                targetId,
+                                                                0,
+                                                                "lock",
+                                                                "Account access review")
+                                                        .status())
                                         .isEqualTo(AccountStatus.LOCKED);
                                 state.setRollbackOnly();
                             });
@@ -517,7 +512,10 @@ class UserManagementIntegrationTest {
             SecurityContextHolder.getContext()
                     .setAuthentication(
                             new UsernamePasswordAuthenticationToken(principal, null, List.of()));
-            assertThatThrownBy(() -> management.changeStatus(targetId, 0, true))
+            assertThatThrownBy(
+                            () ->
+                                    management.changeStatus(
+                                            targetId, 0, "lock", "Account access review"))
                     .isInstanceOf(UserManagementFailure.class)
                     .extracting(error -> ((UserManagementFailure) error).status())
                     .isEqualTo(401);
@@ -526,5 +524,239 @@ class UserManagementIntegrationTest {
         }
         assertThat(users.findById(targetId).orElseThrow().getStatus())
                 .isEqualTo(AccountStatus.ACTIVE);
+    }
+
+    @Test
+    void directorySortIsAllowlistedStableAndAuthenticationMetadataIsSafe() throws Exception {
+        account("sort.a", "Same Name", Role.TRAINER, AccountStatus.ACTIVE);
+        account("sort.b", "Same Name", Role.TRAINER, AccountStatus.ACTIVE);
+        var rows = directory("search=Same&sort=fullName:desc&size=1");
+        var next = directory("search=Same&sort=fullName:desc&size=1&page=1");
+        assertThat(rows.path("items").get(0).path("id").asLong())
+                .isLessThan(next.path("items").get(0).path("id").asLong());
+        var target = http.data(getApi("/users/" + targetId, admin));
+        assertThat(target.path("signInMethods").get(0).asText()).isEqualTo("PASSWORD");
+        assertThat(target.path("lastLoginAt").isNull()).isTrue();
+        token("barista.user");
+        assertThat(http.data(getApi("/users/" + targetId, admin)).path("lastLoginAt").isTextual())
+                .isTrue();
+        assertThat(users.findById(targetId).orElseThrow().getAuthorizationVersion()).isZero();
+        User google =
+                users.saveAndFlush(
+                        User.googleRegistration(
+                                "private-provider-subject", null, "Google Account"));
+        var safe = http.data(getApi("/users/" + google.getId(), admin));
+        assertThat(safe.path("signInMethods").get(0).asText()).isEqualTo("GOOGLE");
+        assertThat(safe.toString())
+                .doesNotContain("private-provider-subject")
+                .doesNotContain("passwordHash");
+    }
+
+    @Test
+    void deactivationReactivationRevokesAccessAndRecordsImmutableFilteredHistory()
+            throws Exception {
+        String previous = token("barista.user");
+        assertThat(action(targetId, "deactivate", 0, admin).getResponse().getStatus())
+                .isEqualTo(200);
+        assertThat(users.findById(targetId).orElseThrow().getStatus())
+                .isEqualTo(AccountStatus.INACTIVE);
+        assertThat(getApi("/auth/me", previous).getResponse().getStatus()).isEqualTo(401);
+        assertThatThrownBy(() -> token("barista.user")).isInstanceOf(AuthenticationFailure.class);
+        assertThat(action(targetId, "reactivate", 1, admin).getResponse().getStatus())
+                .isEqualTo(200);
+        assertThat(getApi("/auth/me", previous).getResponse().getStatus()).isEqualTo(401);
+        assertThat(getApi("/auth/me", token("barista.user")).getResponse().getStatus())
+                .isEqualTo(200);
+        var log =
+                http.data(
+                        getApi(
+                                "/users/audit-logs?target="
+                                        + targetId
+                                        + "&action=DEACTIVATE&search=access",
+                                admin));
+        assertThat(log.path("totalElements").asInt()).isEqualTo(1);
+        var record = log.path("items").get(0);
+        assertThat(record.path("beforeValue").asText()).isEqualTo("ACTIVE");
+        assertThat(record.path("afterValue").asText()).isEqualTo("INACTIVE");
+        assertThat(record.path("actorId").asLong()).isEqualTo(adminId);
+        assertThat(record.path("reason").asText()).isEqualTo("Account access review");
+        assertThatThrownBy(
+                        () ->
+                                jdbc.update(
+                                        "update administrative_audit_log set reason='changed' where id=?",
+                                        record.path("id").asLong()))
+                .isInstanceOf(org.springframework.dao.DataAccessException.class);
+        assertThatThrownBy(
+                        () ->
+                                jdbc.update(
+                                        "delete from administrative_audit_log where id=?",
+                                        record.path("id").asLong()))
+                .isInstanceOf(org.springframework.dao.DataAccessException.class);
+        assertThat(
+                        http.data(
+                                        getApi(
+                                                "/users/audit-logs?target="
+                                                        + targetId
+                                                        + "&search=%25",
+                                                admin))
+                                .path("items"))
+                .isEmpty();
+        for (String query :
+                List.of(
+                        "size=101",
+                        "action=UNKNOWN",
+                        "actor=0",
+                        "target=-1",
+                        "from=invalid",
+                        "from=2026-12-08T00:00:00Z&to=2026-12-01T00:00:00Z"))
+            assertThat(getApi("/users/audit-logs?" + query, admin).getResponse().getStatus())
+                    .as(query)
+                    .isEqualTo(400);
+    }
+
+    private MvcResult changeRole(Long id, long version, String role) throws Exception {
+        return http.post(
+                "/users/" + id + "/role",
+                Map.of("version", version, "role", role, "reason", "Role review"),
+                admin,
+                null);
+    }
+
+    @Test
+    void safeRoleChangeInvalidatesAuthorizationAndCannotBypassControlledRoles() throws Exception {
+        String previous = token("barista.user");
+        for (String role : List.of("ADMIN", "MANAGER"))
+            assertThat(changeRole(targetId, 0, role).getResponse().getStatus()).isEqualTo(409);
+        assertThat(changeRole(adminId, 0, "TRAINER").getResponse().getStatus()).isEqualTo(409);
+        assertThat(changeRole(targetId, 1, "TRAINER").getResponse().getStatus()).isEqualTo(409);
+        var changed = changeRole(targetId, 0, "TRAINER");
+        assertThat(changed.getResponse().getStatus()).isEqualTo(200);
+        assertThat(http.data(changed).path("role").asText()).isEqualTo("TRAINER");
+        assertThat(users.findById(targetId).orElseThrow().getDefaultActiveRoles())
+                .containsExactly(Role.TRAINER);
+        assertThat(getApi("/auth/me", previous).getResponse().getStatus()).isEqualTo(401);
+        assertThat(
+                        http.data(
+                                        getApi(
+                                                "/users/audit-logs?target="
+                                                        + targetId
+                                                        + "&action=CHANGE_ROLE",
+                                                admin))
+                                .path("totalElements")
+                                .asInt())
+                .isEqualTo(1);
+        assertThat(changeRole(targetId, 1, "TRAINER").getResponse().getStatus()).isEqualTo(409);
+    }
+
+    @Test
+    void dependencyGuardRejectsHistoricalReferencesWithoutChangingOtherBusinessData()
+            throws Exception {
+        Long group =
+                jdbc.queryForObject(
+                        "insert into competency_groups(name) values ('UC08 dependency fixture') returning id",
+                        Long.class);
+        Long skill =
+                jdbc.queryForObject(
+                        "insert into competency_skills(group_id,name,scoring_scale) values (?,'Dependency skill','ONE_TO_FIVE') returning id",
+                        Long.class,
+                        group);
+        Long evidence = null, assessment = null, certificate = null, program = null;
+        Long trainer =
+                account(
+                                "dependency.trainer",
+                                "Dependency Trainer",
+                                Role.TRAINER,
+                                AccountStatus.ACTIVE)
+                        .getId();
+        try {
+            evidence =
+                    jdbc.queryForObject(
+                            "insert into practice_evidence(barista_id,skill_id,file_url) values (?,?,'https://example.test/legacy.jpg') returning id",
+                            Long.class,
+                            targetId,
+                            skill);
+            assertThat(changeRole(targetId, 0, "TRAINER").getResponse().getStatus()).isEqualTo(409);
+            assessment =
+                    jdbc.queryForObject(
+                            "insert into assessments(evidence_id,barista_id,trainer_id,total_score) values (?,?,?,1) returning id",
+                            Long.class,
+                            evidence,
+                            targetId,
+                            trainer);
+            assertThat(changeRole(trainer, 0, "BARISTA").getResponse().getStatus()).isEqualTo(409);
+            jdbc.update("delete from assessments where id=?", assessment);
+            assessment = null;
+            certificate =
+                    jdbc.queryForObject(
+                            "insert into certificates(barista_id,issued_by_id) values (?,?) returning id",
+                            Long.class,
+                            targetId,
+                            trainer);
+            assertThat(changeRole(trainer, 0, "BARISTA").getResponse().getStatus()).isEqualTo(409);
+            jdbc.update("delete from certificates where id=?", certificate);
+            certificate = null;
+            program =
+                    jdbc.queryForObject(
+                            "insert into training_programs(name,target_date,created_by_id,assigned_trainer_id,created_at,updated_at) values ('Dependency programme',current_date,?,?,now(),now()) returning id",
+                            Long.class,
+                            trainer,
+                            trainer);
+            assertThat(changeRole(trainer, 0, "BARISTA").getResponse().getStatus()).isEqualTo(409);
+            assertThat(
+                            jdbc.queryForObject(
+                                    "select count(*) from practice_evidence where id=?",
+                                    Long.class,
+                                    evidence))
+                    .isEqualTo(1);
+            assertThat(users.findById(trainer).orElseThrow().getRoles())
+                    .containsExactly(Role.TRAINER);
+            assertThat(
+                            http.data(getApi("/users/audit-logs?target=" + trainer, admin))
+                                    .path("items"))
+                    .isEmpty();
+        } finally {
+            if (program != null) jdbc.update("delete from training_programs where id=?", program);
+            if (certificate != null)
+                jdbc.update("delete from certificates where id=?", certificate);
+            if (assessment != null) jdbc.update("delete from assessments where id=?", assessment);
+            if (evidence != null) jdbc.update("delete from practice_evidence where id=?", evidence);
+            jdbc.update("delete from competency_skills where id=?", skill);
+            jdbc.update("delete from competency_groups where id=?", group);
+        }
+    }
+
+    @Test
+    void allNewAdministrativeEndpointsDenyOtherRolesAndRejectMissingReasons() throws Exception {
+        for (Role role : List.of(Role.BARISTA, Role.TRAINER, Role.MANAGER)) {
+            String name = "security." + role.name().toLowerCase(Locale.ROOT);
+            account(name, "Security Fixture", role, AccountStatus.ACTIVE);
+            String bearer = token(name);
+            assertThat(getApi("/users/audit-logs", bearer).getResponse().getStatus())
+                    .isEqualTo(403);
+            for (String action : List.of("deactivate", "reactivate", "role"))
+                assertThat(
+                                http.post(
+                                                "/users/" + targetId + "/" + action,
+                                                Map.of(
+                                                        "version", 0, "reason", "Review", "role",
+                                                        "TRAINER"),
+                                                bearer,
+                                                null)
+                                        .getResponse()
+                                        .getStatus())
+                        .isEqualTo(403);
+        }
+        for (String action : List.of("lock", "unlock", "deactivate", "reactivate"))
+            assertThat(
+                            http.post(
+                                            "/users/" + targetId + "/" + action,
+                                            Map.of("version", 0),
+                                            admin,
+                                            null)
+                                    .getResponse()
+                                    .getStatus())
+                    .isEqualTo(400);
+        assertThat(getApi("/users/audit-logs", null).getResponse().getStatus()).isEqualTo(401);
+        assertThat(users.findById(targetId).orElseThrow().getAuthorizationVersion()).isZero();
     }
 }

@@ -144,12 +144,16 @@ public class SecurityConfig {
                                                 HttpMethod.GET,
                                                 "/users",
                                                 "/users/statistics",
+                                                "/users/audit-logs",
                                                 "/users/{id}")
                                         .hasRole("ADMIN")
                                         .requestMatchers(
                                                 HttpMethod.POST,
                                                 "/users/{id}/lock",
-                                                "/users/{id}/unlock")
+                                                "/users/{id}/unlock",
+                                                "/users/{id}/deactivate",
+                                                "/users/{id}/reactivate",
+                                                "/users/{id}/role")
                                         .hasRole("ADMIN")
                                         .requestMatchers(
                                                 "/auth/manager-requests",
