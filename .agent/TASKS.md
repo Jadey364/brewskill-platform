@@ -1,5 +1,16 @@
 # BrewSkill actionable task register
 
+## Cross-UC user identification — 2026-12-08
+
+UC-ID / Bich / IN_REVIEW: owner exception permits existing UC08 branch and allocates
+V17 only for missing Google usernames. Shared avatar/name/@username, existing
+Identity/Training/Manager DTO/search and ID-based actions; no UC04–07 edits.
+[Concise scope/trace/verification](plans/user-identification-plan.md). Review/CI/DoD remain.
+Local verification:319 backend/258 frontend tests pass, lint/build/verify pass;
+17 actual8080 API checks and real same-name Training selection/confirmation/save UI
+pass. V17 backfills one Google username;27-table/353-row original data/history match
+except that approved field. No protected-module/infrastructure edit or publication.
+
 ## Canonical8080 local deployment — 2026-12-07 (current)
 
 Explicit owner request d749e3e4 authorizes only local deployment of main41b2dd9 plus

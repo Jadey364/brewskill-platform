@@ -1,5 +1,17 @@
 # UC-03 training programs - API and integration contracts
 
+## User identification extension — 2026-12-08
+
+Owner-approved cross-UC standardization adds nullable `username` to assignment
+options, creator/Trainer references, assigned Baristas and progress rows. Existing
+fields remain compatible; the frontend validates/forwards the additive field.
+Identity's existing facade supplies it, with the same eligibility/scoped locks.
+Candidate search now supports full name and username (legacy email search retained).
+Selections/writes still use IDs; UI labels use Avatar + Full Name + @username and
+omit emails. Native options use Full Name (@username) with selected-avatar display.
+No new avatar permission or direct access to Identity persistence from Training.
+See [scope, trace and evidence](../../.agent/plans/user-identification-plan.md).
+
 ## Integrated PR7 contract — 2026-12-07 (current)
 
 Baseline `41b2dd967bcbce61e5ce41ca787b843c69114c9e`, owner-authorized PR7/UC03

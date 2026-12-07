@@ -20,11 +20,12 @@ public class ManagerApprovalController {
     @GetMapping
     public ApiResponse<List<ManagerRequestView>> pending(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "PENDING") String status) {
+            @RequestParam(defaultValue = "PENDING") String status,
+            @RequestParam(defaultValue = "") String search) {
         return ApiResponse.success(
                 "PENDING".equals(status)
-                        ? approvals.pending(page)
-                        : approvals.history(page, status));
+                        ? approvals.pending(page, search)
+                        : approvals.history(page, status, search));
     }
 
     @PostMapping("/{id}/approve")

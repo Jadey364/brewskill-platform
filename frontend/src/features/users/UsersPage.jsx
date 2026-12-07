@@ -1,8 +1,9 @@
+import UserIdentity from '../../components/UserIdentity.jsx'
+import { userIdentityLabel } from '../../components/userIdentityLabel.js'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Alert, Badge, Button, Card, EmptyState, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
 import { useAuth } from '../auth/useAuth.js'
-import UserAvatar from '../auth/UserAvatar.jsx'
 import { createUserService } from './service.js'
 import './users.css'
 
@@ -48,7 +49,7 @@ export default function UsersPage() {
     <Card title="All Users" headingLevel={2}>
       <div className="stack">
         <form key={`${search}:${role}:${status}:${sort}:${revision}`} onSubmit={apply} className="users-filters">
-          <Input label="Search users" name="search" defaultValue={search} maxLength={254} placeholder="Name, username or email" />
+          <Input label="Search users" name="search" defaultValue={search} maxLength={254} placeholder="Full name or username" />
           <Select label="Role" name="role" defaultValue={role}><option value="">All roles</option>{['ADMIN', 'BARISTA', 'TRAINER', 'MANAGER'].map(value => <option key={value}>{value}</option>)}</Select>
           <Select label="Account status" name="status" defaultValue={status}><option value="">All statuses</option>{['ACTIVE', 'LOCKED', 'INACTIVE'].map(value => <option key={value}>{value}</option>)}</Select>
           <Select label="Sort users" name="sort" defaultValue={sort}>{[['id:asc', 'Registration order'], ['fullName:asc', 'Name A-Z'], ['fullName:desc', 'Name Z-A'], ['username:asc', 'Username A-Z'], ['createdAt:desc', 'Newest registered'], ['createdAt:asc', 'Oldest registered']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</Select>
@@ -56,13 +57,13 @@ export default function UsersPage() {
         </form>
         {current && !current.error && <>
           {current.directory.items.length === 0 ? <EmptyState title={filtered ? 'No matching users' : page > 0 ? 'No users on this page' : 'No registered users'} description={filtered ? 'Try another search or reset the filters.' : page > 0 ? 'Return to an earlier page to view users.' : 'Registered accounts will appear here.'} /> : <Table caption="User directory" rows={current.directory.items} columns={[
-            { key: 'user', header: 'User', rowHeader: true, render: account => <div className="users-identity"><UserAvatar user={{ fullName: account.fullName, username: account.username }} /><span><strong>{account.fullName}</strong><span className="users-secondary">{account.username || 'Username not provided'}</span><span className="users-secondary">{account.email || 'Email not provided'}</span></span></div> },
+            { key: 'user', header: 'User', rowHeader: true, render: account => <UserIdentity user={account} /> },
             { key: 'role', header: 'Role', render: account => <Badge>{account.role || 'Not assigned'}</Badge> },
             { key: 'status', header: 'Status', render: account => <Badge tone={account.status === 'ACTIVE' ? 'success' : account.status === 'LOCKED' ? 'error' : 'neutral'}>{account.status}</Badge> },
             { key: 'authentication', header: 'Authentication', render: account => account.signInMethods?.join(', ') || 'Not recorded' },
             { key: 'createdAt', header: 'Registered', render: account => account.createdAt ? new Date(account.createdAt).toLocaleDateString() : 'Not recorded' },
             { key: 'lastLoginAt', header: 'Last login', render: account => account.lastLoginAt ? new Date(account.lastLoginAt).toLocaleString() : 'Not recorded' },
-            { key: 'actions', header: 'Actions', render: account => <Button variant="ghost" to={`/workspace/admin/users/${account.id}?${params}`} aria-label={`View ${account.fullName}`}>View details</Button> },
+            { key: 'actions', header: 'Actions', render: account => <Button variant="ghost" to={`/workspace/admin/users/${account.id}?${params}`} aria-label={`View ${userIdentityLabel(account)}`}>View details</Button> },
           ]} />}
           <div className="row users-pagination" aria-label="User directory pagination"><p>{current.directory.totalElements} users · Page {page + 1} of {Math.max(1, current.directory.totalPages)}</p><div className="row"><Button variant="secondary" disabled={page === 0} onClick={() => changePage(page - 1)}>Previous page</Button><Button variant="secondary" disabled={page + 1 >= current.directory.totalPages} onClick={() => changePage(page + 1)}>Next page</Button></div></div>
         </>}

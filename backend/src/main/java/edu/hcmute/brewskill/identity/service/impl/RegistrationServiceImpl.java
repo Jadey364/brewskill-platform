@@ -43,13 +43,15 @@ public class RegistrationServiceImpl implements RegistrationService {
         String hash = passwords.encode(request.password());
         try {
             transactions.executeWithoutResult(
-                    status ->
-                            users.saveAndFlush(
-                                    User.publicRegistration(
-                                            request.username(),
-                                            request.email(),
-                                            request.fullName(),
-                                            hash)));
+                    status -> {
+                        users.lockUsername(request.username());
+                        users.saveAndFlush(
+                                User.publicRegistration(
+                                        request.username(),
+                                        request.email(),
+                                        request.fullName(),
+                                        hash));
+                    });
         } catch (DataIntegrityViolationException error) {
             for (Throwable cause = error; cause != null; cause = cause.getCause())
                 if (cause instanceof SQLException sql && "23505".equals(sql.getSQLState()))

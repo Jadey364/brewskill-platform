@@ -540,7 +540,8 @@ public class TrainingProgramServiceImpl
                                                 ref.id(),
                                                 ref.fullName(),
                                                 ref.email(),
-                                                counts.getOrDefault(ref.id(), 0L)))
+                                                counts.getOrDefault(ref.id(), 0L),
+                                                ref.username()))
                         .toList(),
                 page,
                 size,

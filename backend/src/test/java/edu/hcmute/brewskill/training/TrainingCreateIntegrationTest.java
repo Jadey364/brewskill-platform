@@ -371,7 +371,10 @@ class TrainingCreateIntegrationTest {
         var fields = new HashSet<String>();
         first.path("items").get(0).fieldNames().forEachRemaining(fields::add);
         assertThat(fields)
-                .containsExactlyInAnyOrder("id", "fullName", "email", "activeProgramCount");
+                .containsExactlyInAnyOrder(
+                        "id", "fullName", "email", "activeProgramCount", "username");
+        assertThat(first.path("items").get(0).path("username").asText())
+                .isEqualTo(users.findById(barista).orElseThrow().getUsername());
         assertThat(first.path("items").get(0).path("activeProgramCount").asLong()).isZero();
         var second =
                 json(

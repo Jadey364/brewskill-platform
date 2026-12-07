@@ -8,7 +8,7 @@ export function safeId(value) {
 function invalidResponse() { return new ApiError('The server returned an invalid program response.', { code: 'INVALID_RESPONSE' }) }
 function option(value) {
   if (!value || typeof value.fullName !== 'string' || value.email != null && typeof value.email !== 'string') throw invalidResponse()
-  safeId(value.id); return { id: value.id, fullName: value.fullName, email: value.email ?? null, ...(value.activeProgramCount == null ? {} : { activeProgramCount: count(value.activeProgramCount) }) }
+  safeId(value.id); return { id: value.id, fullName: value.fullName, ...identification(value), email: value.email ?? null, ...(value.activeProgramCount == null ? {} : { activeProgramCount: count(value.activeProgramCount) }) }
 }
 function page(value, project = option) {
   if (!value || !Array.isArray(value.items)) throw invalidResponse()
@@ -28,7 +28,8 @@ function count(value) { if (!Number.isSafeInteger(value) || value < 0) throw inv
 function flag(value) { if (typeof value !== 'boolean') throw invalidResponse(); return value }
 function date(value) { if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(text(value))) throw invalidResponse(); return value }
 function instant(value) { if (!Number.isFinite(Date.parse(text(value)))) throw invalidResponse(); return value }
-function person(value) { if (!value) throw invalidResponse(); return { id: safeId(value.id), fullName: text(value.fullName) } }
+function identification(value) { return value.username == null ? {} : { username: text(value.username) } }
+function person(value) { if (!value) throw invalidResponse(); return { id: safeId(value.id), fullName: text(value.fullName), ...identification(value) } }
 function percentage(value) {
   if (value == null) return null
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100) throw invalidResponse()
@@ -54,7 +55,7 @@ function detail(value) {
   if (base.status !== 'DRAFT' && (base.competencyCount < 1 || base.assignedBaristaCount < 1) || !Array.isArray(value.skills) || !Array.isArray(value.baristas) || value.skills.length !== base.competencyCount || value.baristas.length !== base.assignedBaristaCount) throw invalidResponse()
   return { ...base, createdBy: person(value.createdBy), createdAt: instant(value.createdAt), updatedAt: instant(value.updatedAt), canReassignTrainer: flag(value.canReassignTrainer),
     skills: value.skills.map(link => ({ ...requiredSkill(link), linkId: safeId(link.linkId), referenced: flag(link.referenced) })),
-    baristas: value.baristas.map(row => ({ ...option({ id: row.userId, fullName: row.fullName, email: row.email }), userId: safeId(row.userId), enrollmentId: safeId(row.enrollmentId), assignedAt: instant(row.assignedAt), available: flag(row.available), referenced: flag(row.referenced) })) }
+    baristas: value.baristas.map(row => ({ ...option({ id: row.userId, fullName: row.fullName, email: row.email, username: row.username }), userId: safeId(row.userId), enrollmentId: safeId(row.enrollmentId), assignedAt: instant(row.assignedAt), available: flag(row.available), referenced: flag(row.referenced) })) }
 }
 function myDetail(value) {
   const base = mySummary(value)
@@ -76,7 +77,7 @@ function material(value) {
 }
 function progress(value) {
   if (!value || !Array.isArray(value.baristas)) throw invalidResponse()
-  return { programId: safeId(value.programId), totalBaristas: count(value.totalBaristas), completedBaristas: count(value.completedBaristas), inProgressBaristas: count(value.inProgressBaristas), notStartedBaristas: count(value.notStartedBaristas), overallPercentage: percentage(value.overallPercentage), available: flag(value.available), baristas: value.baristas.map(row => ({ userId: safeId(row.userId), fullName: text(row.fullName), assessedSkills: count(row.assessedSkills), pendingSkills: count(row.pendingSkills), remainingSkills: count(row.remainingSkills), percentage: percentage(row.percentage), skills: row.skills.map(skill => ({ skillId: safeId(skill.skillId), programSkillId: safeId(skill.programSkillId), name: text(skill.name), status: text(skill.status), assessed: flag(skill.assessed) })) })) }
+  return { programId: safeId(value.programId), totalBaristas: count(value.totalBaristas), completedBaristas: count(value.completedBaristas), inProgressBaristas: count(value.inProgressBaristas), notStartedBaristas: count(value.notStartedBaristas), overallPercentage: percentage(value.overallPercentage), available: flag(value.available), baristas: value.baristas.map(row => ({ userId: safeId(row.userId), fullName: text(row.fullName), ...identification(row), assessedSkills: count(row.assessedSkills), pendingSkills: count(row.pendingSkills), remainingSkills: count(row.remainingSkills), percentage: percentage(row.percentage), skills: row.skills.map(skill => ({ skillId: safeId(skill.skillId), programSkillId: safeId(skill.programSkillId), name: text(skill.name), status: text(skill.status), assessed: flag(skill.assessed) })) })) }
 }
 export function createTrainingService(request) {
   const competency = createCompetencyService(request)

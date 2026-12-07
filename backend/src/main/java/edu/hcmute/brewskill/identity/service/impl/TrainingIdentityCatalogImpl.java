@@ -52,7 +52,12 @@ public class TrainingIdentityCatalogImpl implements TrainingIdentityCatalog {
                         && role != null
                         && Objects.equals(row[5], row[6]);
         return new TrainingIdentityRef(
-                ((Number) row[0]).longValue(), (String) row[1], (String) row[2], role, eligible);
+                ((Number) row[0]).longValue(),
+                (String) row[1],
+                (String) row[2],
+                role,
+                eligible,
+                (String) row[8]);
     }
 
     @Override

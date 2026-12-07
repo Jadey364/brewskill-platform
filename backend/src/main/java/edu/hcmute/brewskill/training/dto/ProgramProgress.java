@@ -21,5 +21,25 @@ public record ProgramProgress(
             int pendingSkills,
             int remainingSkills,
             Double percentage,
-            List<SkillProgress> skills) {}
+            List<SkillProgress> skills,
+            String username) {
+        public BaristaProgress(
+                Long userId,
+                String fullName,
+                int assessedSkills,
+                int pendingSkills,
+                int remainingSkills,
+                Double percentage,
+                List<SkillProgress> skills) {
+            this(
+                    userId,
+                    fullName,
+                    assessedSkills,
+                    pendingSkills,
+                    remainingSkills,
+                    percentage,
+                    skills,
+                    null);
+        }
+    }
 }

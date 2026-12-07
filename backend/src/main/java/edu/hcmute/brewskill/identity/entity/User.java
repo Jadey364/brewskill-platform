@@ -114,7 +114,18 @@ public class User {
     }
 
     public static User googleRegistration(String subject, String email, String fullName) {
-        User user = publicRegistration(null, email, fullName, null);
+        return googleRegistration(
+                subject,
+                email,
+                fullName,
+                "google." + java.util.UUID.randomUUID().toString().replace("-", ""));
+    }
+
+    public static User googleRegistration(
+            String subject, String email, String fullName, String username) {
+        if (username == null || !username.matches("[a-z0-9._-]{3,100}"))
+            throw new IllegalArgumentException("A valid username is required.");
+        User user = publicRegistration(username, email, fullName, null);
         user.googleSubject = Objects.requireNonNull(subject);
         return user;
     }

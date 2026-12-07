@@ -18,16 +18,19 @@ public class GoogleIdentityServiceImpl implements GoogleIdentityService {
     private final IdentityContexts contexts;
     private final JdbcTemplate jdbc;
     private final java.time.Clock clock;
+    private final GoogleUsernameAllocator usernames;
 
     public GoogleIdentityServiceImpl(
             UserRepository users,
             IdentityContexts contexts,
             JdbcTemplate jdbc,
-            java.time.Clock clock) {
+            java.time.Clock clock,
+            GoogleUsernameAllocator usernames) {
         this.users = users;
         this.contexts = contexts;
         this.jdbc = jdbc;
         this.clock = clock;
+        this.usernames = usernames;
     }
 
     @Override
@@ -86,7 +89,10 @@ public class GoogleIdentityServiceImpl implements GoogleIdentityService {
             user =
                     users.saveAndFlush(
                             User.googleRegistration(
-                                    sub, email, name.substring(0, Math.min(200, name.length()))));
+                                    sub,
+                                    email,
+                                    name.substring(0, Math.min(200, name.length())),
+                                    usernames.allocate()));
             user.verifyEmail(email, clock.instant());
         } else {
             users.lockIdentity(id).orElseThrow(this::invalid);

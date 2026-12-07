@@ -36,16 +36,17 @@ function nextRequest(matches, handler) {
 }
 const nextMutation = handler => nextRequest((path, options) => options?.method === 'POST', handler)
 const button = name => screen.getByRole('button', { name })
-async function ready() { await screen.findByRole('link', { name: 'View An Nguyen' }) }
+async function ready() { await screen.findByRole('link', { name: 'View An Nguyen (@an.user)' }) }
 function details(role = 'ADMIN') {
   return render(<MemoryRouter initialEntries={['/workspace/admin/users/2?role=BARISTA']}><AuthContext.Provider value={{ user: { userId: 1, activeRoles: [role] }, request }}><ModuleAccess roles={['ADMIN']}><Routes><Route path="/workspace/admin/users/:recordId" element={<UserDetailsPage />} /><Route path="/workspace/admin/users" element={<UsersPage />} /></Routes></ModuleAccess></AuthContext.Provider></MemoryRouter>)
 }
 it('renders API counts and nullable identity data without account editing controls', async () => {
   show(); expect(screen.getByRole('status').textContent).toContain('Loading user directory'); await ready()
   expect(screen.getByText('57')).toBeTruthy(); expect(screen.getByText('54')).toBeTruthy(); expect(screen.getByText('2')).toBeTruthy()
-  expect(screen.getByText('Email not provided')).toBeTruthy()
+  expect(screen.queryByText('Email not provided')).toBeNull()
+  expect(screen.getByText('@an.user')).toBeTruthy()
   expect(screen.queryByRole('button', { name: /add user/i })).toBeNull()
-  expect(screen.getByRole('link', { name: 'View An Nguyen' }).getAttribute('href')).toContain('/users/2')
+  expect(screen.getByRole('link', { name: 'View An Nguyen (@an.user)' }).getAttribute('href')).toContain('/users/2')
 })
 it.each(['MANAGER', 'TRAINER', 'BARISTA'])('denies %s without issuing UC-08 requests', role => {
   show(role); expect(screen.getByRole('heading', { name: 'Access denied' })).toBeTruthy(); expect(request).not.toHaveBeenCalled()
@@ -88,7 +89,7 @@ it('ignores late directory responses after changing filters', async () => {
   request.mockImplementationOnce(() => new Promise(resolve => { resolveFirst = resolve }))
   show(); fireEvent.click(button('Reset filters')); await ready()
   await act(async () => { resolveFirst({ items: [], totalElements: 0, totalPages: 0 }) })
-  expect(screen.getByRole('link', { name: 'View An Nguyen' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'View An Nguyen (@an.user)' })).toBeTruthy()
 })
 it('shows safe read-only details and returns to the directory with filters', async () => {
   details(); await screen.findByRole('heading', { name: 'Account Information' })

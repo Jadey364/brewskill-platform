@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react'
-import { useAuth } from './useAuth.js'
+import { useContext, useEffect, useState } from 'react'
+import { AuthContext } from './authContext.js'
 export default function UserAvatar({ user, large = false }) {
- const { request } = useAuth()
+ const { request } = useContext(AuthContext) ?? {}
  const [picture, setPicture] = useState(null); const [failed, setFailed] = useState(null)
  const url = user.avatarUrl
  useEffect(() => {
   let active = true; let objectUrl
-  if (url !== '/api/auth/me/avatar') return undefined
+  if (url !== '/api/auth/me/avatar' || !request) return undefined
   request('/auth/me/avatar', { responseType: 'blob' }).then(blob => {
    if (!active) return
    objectUrl = URL.createObjectURL(blob); setPicture({ url: objectUrl, source: url })

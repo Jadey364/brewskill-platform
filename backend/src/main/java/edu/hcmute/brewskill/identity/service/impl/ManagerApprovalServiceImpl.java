@@ -48,27 +48,50 @@ public class ManagerApprovalServiceImpl implements ManagerApprovalService {
 
     @Override
     public List<ManagerRequestView> pending(int page) {
+        return pending(page, "");
+    }
+
+    @Override
+    public List<ManagerRequestView> pending(int page, String search) {
         requireAdmin();
         if (page < 0 || page > Integer.MAX_VALUE / 50)
             throw new AuthenticationFailure(400, "VALIDATION_ERROR", "Page must be nonnegative.");
-        return requests
-                .findByStatusOrderByCreatedAtAscIdAsc("PENDING", PageRequest.of(page, 50))
-                .stream()
+        return requests.searchPending(searchPattern(search), PageRequest.of(page, 50)).stream()
                 .map(r -> ManagerRequestViews.of(r, users.findById(r.getUserId()).orElseThrow()))
                 .toList();
     }
 
     @Override
     public List<ManagerRequestView> history(int page, String status) {
+        return history(page, status, "");
+    }
+
+    @Override
+    public List<ManagerRequestView> history(int page, String status, String search) {
         requireAdmin();
         if (page < 0
                 || page > Integer.MAX_VALUE / 50
                 || !java.util.Set.of("PROCESSED", "APPROVED", "REJECTED").contains(status))
             throw new AuthenticationFailure(
                     400, "VALIDATION_ERROR", "The request history query is invalid.");
-        return requests.findHistory(status, PageRequest.of(page, 50)).stream()
+        return requests
+                .searchHistory(status, searchPattern(search), PageRequest.of(page, 50))
+                .stream()
                 .map(r -> ManagerRequestViews.of(r, users.findById(r.getUserId()).orElseThrow()))
                 .toList();
+    }
+
+    private String searchPattern(String search) {
+        if (search == null || search.length() > 254)
+            throw new AuthenticationFailure(
+                    400, "VALIDATION_ERROR", "Search must not exceed 254 characters.");
+        return "%"
+                + search.strip()
+                        .toLowerCase(java.util.Locale.ROOT)
+                        .replace("!", "!!")
+                        .replace("%", "!%")
+                        .replace("_", "!_")
+                + "%";
     }
 
     @Override

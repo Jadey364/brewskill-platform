@@ -1,3 +1,4 @@
+import UserIdentity from '../../components/UserIdentity.jsx'
 import { useEffect, useState } from 'react'
 import { Alert, Button, Card, EmptyState, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
 import { useAuth } from '../auth/useAuth.js'
@@ -40,8 +41,8 @@ export default function AuditLogsPage({ targetId }) {
         {!current ? <LoadingSpinner label="Loading administrative activity" /> : current.error ? <Alert tone="error"><p>{current.error}</p><Button variant="secondary" onClick={() => setRevision(value => value + 1)}>Retry audit log</Button></Alert> : <>
           {current.data.items.length === 0 ? <EmptyState title="No recorded administrative activity" description="Historical actions before audit recording are unavailable." /> : <Table caption="Administrative activity" rows={current.data.items} columns={[
             { key: 'action', header: 'Action', rowHeader: true },
-            { key: 'actorName', header: 'Actor', render: row => `${row.actorName} (#${row.actorId})` },
-            { key: 'targetName', header: 'Target', render: row => `${row.targetName} (#${row.targetId})` },
+            { key: 'actorName', header: 'Actor', render: row => <UserIdentity user={{ fullName: row.actorName, username: row.actorUsername }} compact /> },
+            { key: 'targetName', header: 'Target', render: row => <UserIdentity user={{ fullName: row.targetName, username: row.targetUsername }} compact /> },
             { key: 'occurredAt', header: 'Time', render: row => new Date(row.occurredAt).toLocaleString() },
             { key: 'reason', header: 'Reason' },
             { key: 'change', header: 'Before / After', render: row => `${row.beforeValue ?? 'Not recorded'} / ${row.afterValue ?? 'Not recorded'}` },
