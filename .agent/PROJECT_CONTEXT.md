@@ -126,6 +126,14 @@ only inside existing brewskill, inbox loopback8025/internal SMTP; canonical stay
 No other-member business module/test is changed and full UC DONE is not claimed.
 Cuong review/hosted CI/merge/external SMTP/live Google remain separate acceptance gates.
 
+## UC-06 implementation — 2026-12-07
+Cường's analytics/recommendation slice implemented on feature/uc06-competency-analytics
+with UC-04 merged in. Post-merge gates: backend 285/0/0/0, frontend 224/224+lint+build
+(after shared setup.js storage repair), fresh V1–V14 following an owner-executed
+destructive dev reset. Manual light pass reproduced 76.3→82.5 / history 79.0 /
+program 81.7 / scope+denials / draft exclusion. Open: invalid-range repeat, Manager
+browser, UC-05 stale-notice fix, V12→V14 doc drift, merge conclusion, Bích review/CI/merge.
+
 ## Earlier project context (historical checkpoints)
 
 Current UC-02 implementation: the owner request dated 2026-11-26 authorizes the

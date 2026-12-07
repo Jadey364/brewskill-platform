@@ -1,3 +1,5 @@
 # Recommendation module
-
-Owner: Trần Nguyễn Minh Cường (UC-06 support). Routes prepare sample recommendation lists, details, related skills, reasons and statuses. The recommendation engine is not implemented.
+**Owner: Cường (UC-06 support).** RecommendationsPanel renders inside analytics
+pages; RecommendationsEntryPage redirects /recommendations to the role's analytics
+view (BARISTA-only page role). Strict response validation; unfiltered notice when
+profile filters are active. fixtures.js is dead scaffold pending removal.

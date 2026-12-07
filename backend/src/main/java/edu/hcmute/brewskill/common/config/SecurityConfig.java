@@ -209,7 +209,23 @@ public class SecurityConfig {
                                                 "/practice/pending/*")
                                         .hasAnyRole("TRAINER", "MANAGER")
                                         .requestMatchers("/assessments/**")
-                                        .hasRole("TRAINER")
+                                        .hasRole("TRAINER") // Only Trainer assesses
+                                        .requestMatchers(HttpMethod.GET, "/analytics/my-profile")
+                                        .hasRole("BARISTA")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/analytics/baristas",
+                                                "/analytics/baristas/{id:[0-9]+}",
+                                                "/analytics/overview")
+                                        .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/recommendations/my-recommendations")
+                                        .hasRole("BARISTA")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/recommendations/baristas/{id:[0-9]+}")
+                                        .hasAnyRole("TRAINER", "MANAGER")
                                         .anyRequest()
                                         .denyAll())
                 .csrf(Customizer.withDefaults())

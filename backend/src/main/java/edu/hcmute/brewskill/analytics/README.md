@@ -1,11 +1,16 @@
 # Analytics boundary
+Competency analytics and threshold-based skill gaps. **UC-06 · Owner: Cường.**
+Status: implemented read-side; review/CI/merge pending.
 
-Competency analytics and threshold-based skill gaps. Requirement mapping: UC-06.
+Controller → AnalyticsService → AnalyticsServiceImpl → AnalyticsQueries → PostgreSQL.
+Module-owned read-only SQL projections (NamedParameterJdbcTemplate) over assessment/
+evidence/competency/training/identity tables; display names via the public
+TrainingIdentityCatalog facade. No foreign entity/DAO/ServiceImpl imports; no writes.
 
-Status: planned; no use case implemented. Review approved requirements and related
-Class/Sequence Diagrams before defining classes, persistence or API contracts.
+Locked policy: equal weights, normalized 0–100, latest completed assessment per
+skill, unassessed excluded, threshold 80, HALF_UP 2dp; overall = mean of group means;
+history = monthly UTC means of all matching assessments (≤24 months).
+Does NOT modify the UC-05 analytics.competency_score write path (documented divergence).
 
-Add `controller`, `service`, `service/impl`, `dto`, `entity`, `dao`, `mapper`, and
-`domain` packages only when needed by an approved implementation slice.
-Controllers call a service interface/facade; implementations orchestrate domain and
-DAO collaborators. Other modules use the public facade, never internal persistence.
+Contracts: docs/api/uc06-view-competency-analytics.md.
+Tests: CompetencyScoringTest, AnalyticsValidationTest, AnalyticsIntegrationTest.

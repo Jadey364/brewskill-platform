@@ -220,9 +220,9 @@ commit/push/PR/merge remain unauthorized. Stop for explicit S4 approval.
 
 | Task ID | Use case / scope | Assigned member | Priority | Dependencies | Status | Expected deliverables |
 |---|---|---|---|---|---|---|
-| UC06-P | UC-06 | Trần Nguyễn Minh Cường | P1 | FND-08, UC05-P | TODO | Approved feature plan, complete flow inventory, diagrams/affected files, contracts/authorization and migration review. |
-| UC06-I | UC-06 | Trần Nguyễn Minh Cường | P1 | UC06-P, FND-08, UC05-V | TODO | Complete frontend `analytics, recommendation` + backend `analytics, recommendation` + required versioned data/tests/docs. Authorized competency analytics, gaps and training recommendations under UC-06; no-data and filter flows. |
-| UC06-V | UC-06 | Trần Nguyễn Minh Cường | P1 | UC06-I | TODO | Success/alternate/exception/authorization and relevant real integration tests pass; API + sequence/class-to-code trace + evidence/screenshots updated; other-member approval and merged PR; full UC DoD. |
+| UC06-P | UC-06 | Trần Nguyễn Minh Cường | P1 | FND-08, UC05-P | IN_REVIEW | [Feature plan](plans/uc06-view-competency-analytics-plan.md); locked scoring policy applied read-side; academic alignment/Bích review pending. |
+| UC06-I | UC-06 | Trần Nguyễn Minh Cường | P1 | UC06-P, FND-08, UC05-V | IN_REVIEW | Full analytics+recommendation vertical slice; no migration (read-only model); 17 backend tests; [API](../docs/api/uc06-view-competency-analytics.md), [trace](../docs/traceability/uc06-view-competency-analytics.md). UC-05 write path untouched (divergence documented). |
+| UC06-V | UC-06 | Trần Nguyễn Minh Cường | P1 | UC06-I | IN_PROGRESS | [Verification](reports/uc06-view-competency-analytics-verification.md): post-merge 285 backend / 224 frontend green; manual light pass reproduced locked policy. Open: invalid-range repeat, Manager browser, UC-05 notice fix (O-3), frontend tests, screenshots; Bích review/CI/merge pending. |
 
 ## UC-07 — Manage Certifications
 

@@ -38,3 +38,5 @@ Current [Profile/ADMIN verification](../../.agent/reports/uc01-profile-admin-ver
 records the 2026-11-26 build, backend88/frontend68 tests and real localhost8080 checks.
 [Manual Profile/ADMIN steps](../development/LOCAL_ADMIN_PROFILE.md) reuse the existing
 ignored local environment and preserve database/keys/volumes.
+
+UC-06 manual procedure: [uc06-view-competency-analytics-manual.md](uc06-view-competency-analytics-manual.md).
