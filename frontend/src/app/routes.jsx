@@ -6,7 +6,6 @@ import AuthProvider from '../features/auth/AuthProvider.jsx'
 import ProtectedRoute from '../features/auth/ProtectedRoute.jsx'
 import ModuleAccess from '../features/auth/ModuleAccess.jsx'
 import { pageRoles } from './workspace/navigation.js'
-import FeatureModulePage from '../features/shared/FeatureModulePage.jsx'
 import LoginPage from '../features/auth/LoginPage.jsx'
 import RegistrationPage from '../features/auth/RegistrationPage.jsx'
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.jsx'
@@ -22,9 +21,20 @@ import CertificationsPage from '../features/certification/CertificationsPage.jsx
 import TrainingProgramsEntryPage from '../features/training/TrainingProgramsEntryPage.jsx'
 import PracticePage from '../features/practice/PracticePage.jsx'
 import AssessmentPage from '../features/assessment/AssessmentPage.jsx'
-import AnalyticsEntryPage from "../features/analytics/AnalyticsEntryPage.jsx";
-import RecommendationsEntryPage from "../features/recommendation/RecommendationsEntryPage.jsx";
+import AnalyticsEntryPage from '../features/analytics/AnalyticsEntryPage.jsx'
+import RecommendationsEntryPage from '../features/recommendation/RecommendationsEntryPage.jsx'
 import { modulePages } from '../features/moduleRegistry.js'
+
+const moduleComponents = {
+  training: TrainingProgramsEntryPage,
+  users: UsersPage,
+  competency: CompetencyModelsPage,
+  certification: CertificationsPage,
+  practice: PracticePage,
+  assessment: AssessmentPage,
+  analytics: AnalyticsEntryPage,
+  recommendation: RecommendationsEntryPage,
+}
 
 export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, children: [
   { path: '/', element: <Navigate to="/login" replace /> },
@@ -41,7 +51,13 @@ export const routes = [{ element: <AuthProvider><Outlet /></AuthProvider>, child
       { path: 'profile', element: <Navigate to="/profile" replace /> },
       { path: 'audit-logs', element: <ModuleAccess roles={['ADMIN']}><AuditLogsPage /></ModuleAccess> },
       { path: 'manager-requests', element: <ModuleAccess roles={['ADMIN']}><ManagerRequestsPage /></ModuleAccess> },
-      ...modulePages.map(({ feature, page }) => ({ path: page.path, element: <ModuleAccess roles={pageRoles(feature, page)}>{feature.id === 'training' ? <TrainingProgramsEntryPage pageKey={page.key} /> : feature.id === 'users' ? page.kind === 'detail' ? <UserDetailsPage /> : <UsersPage /> : feature.id === 'competency' ? <CompetencyModelsPage /> : feature.id === 'certification' ? <CertificationsPage /> : feature.id === 'practice' ? <PracticePage /> : feature.id === 'assessment' ? <AssessmentPage /> : feature.id === 'analytics' ? <AnalyticsEntryPage pageKey={page.key} /> : feature.id === 'recommendation' ? <RecommendationsEntryPage /> : <FeatureModulePage pageKey={page.key} />}</ModuleAccess> })),
+      ...modulePages.map(({ feature, page }) => {
+        const Page = feature.id === 'users' && page.kind === 'detail' ? UserDetailsPage : moduleComponents[feature.id]
+        return {
+          path: page.path,
+          element: <ModuleAccess roles={pageRoles(feature, page)}><Page pageKey={page.key} /></ModuleAccess>,
+        }
+      }),
     ],
   }] },
   { path: '*', element: <NotFound /> },

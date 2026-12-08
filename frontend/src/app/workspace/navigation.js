@@ -1,4 +1,4 @@
-import { featureModules } from '../../features/moduleRegistry.js'
+import { modulePages } from '../../features/moduleRegistry.js'
 
 export const roles = {
   barista: { id: 'BARISTA', label: 'Barista' },
@@ -32,8 +32,7 @@ const icons = { users: 'users', competency: 'layers', training: 'book', practice
 const navigationGroup = (role, moduleId) => role === 'ADMIN' ? 'Administration' : ['competency', 'training', 'assessment', 'practice'].includes(moduleId) ? role === 'BARISTA' ? 'Learning' : 'Training management' : role === 'BARISTA' ? 'My development' : 'Performance'
 
 export function workspaceNavigation(role) {
-  const entries = featureModules.flatMap(feature => feature.pages.map(page => ({ feature, page })))
-  const pageByKey = new Map(entries.map(item => [item.page.key, item]))
+  const pageByKey = new Map(modulePages.map(item => [item.page.key, item]))
   return [
     { to: `/workspace/${role.toLowerCase()}`, label: 'Dashboard', icon: 'grid', end: true, group: 'Workspace' },
     ...(role === 'ADMIN' ? [{ to: '/workspace/admin/manager-requests', label: 'Manager Role Requests', icon: 'clipboard', end: false, group: 'Administration' }, { to: '/workspace/admin/audit-logs', label: 'Audit Logs', icon: 'history', end: false, group: 'Administration' }] : []),
