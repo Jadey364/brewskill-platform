@@ -12,6 +12,15 @@ const paths = {
   info: 'M12 16v-4m0-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
   box: 'm12 3 9 5v9l-9 5-9-5V8l9-5Zm0 10v9M3 8l9 5 9-5',
   panel: 'M3 4h18v16H3V4Zm6 0v16',
+  book: 'M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1V5Zm8 1v14',
+  upload: 'M4 16v4h16v-4M12 16V3m-5 5 5-5 5 5',
+  chart: 'M4 19V5m0 14h16M8 15l4-5 4 3 4-7',
+  target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-4 0a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
+  award: 'M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM8 14l-2 7 6-3 6 3-2-7',
+  users: 'M12 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM3 20v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6m1 3c3 1 3 3 3 6',
+  profile: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
+  clipboard: 'M9 5V3h6v2M9 5H5v16h14V5h-4m-6 8 2 2 4-4',
+  history: 'M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2',
 }
 
 export default function Icon({ name, className = '' }) {

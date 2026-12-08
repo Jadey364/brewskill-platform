@@ -21,6 +21,11 @@ section[id] { scroll-margin-top: calc(var(--layout-header) + var(--space-6)); }
 .section-block { display: grid; gap: var(--space-6); }
 .section-heading { display: flex; gap: var(--space-4); justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
 .section-heading p { margin-top: var(--space-2); color: var(--color-text-secondary); }
+main, .stack > *, .row > * { min-width: 0; }
+h1, h2, h3, p { overflow-wrap: break-word; word-break: normal; }
+video { display: block; max-width: 100%; height: auto; border-radius: var(--radius-control); }
+progress { accent-color: var(--color-primary); }
+::selection { background: var(--color-surface-alt); color: var(--color-primary); }
 .grid-two, .grid-three { display: grid; gap: var(--space-6); min-width: 0; }
 @media (min-width: 640px) { .grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

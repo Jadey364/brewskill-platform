@@ -1,3 +1,4 @@
+import TruncatedText from '../../components/ui/TruncatedText.jsx'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LoadingSpinner, Alert, Badge, Button, Card, Input, PageHeader } from '../../components/ui/index.js'
@@ -30,14 +31,14 @@ export default function ProfilePage() {
  }
  if (loading) return <LoadingSpinner label="Loading your profile" />
  return <><PageHeader title="My Profile" description="Manage your personal information and account security." />
-  <Card><div className="profile-heading"><UserAvatar user={user} large /><div className="stack"><h2>{user.fullName}</h2><p>{user.username ? `@${user.username}` : 'Google account'}</p><div className="row"><Badge>{role}</Badge><Badge tone="success">{user.status}</Badge></div><p className="muted">Member since {user.createdAt ? new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(new Date(user.createdAt)) : 'Not recorded'}</p></div></div></Card>
+  <Card><div className="profile-heading"><UserAvatar user={user} large /><div className="stack"><h2>{user.fullName}</h2><TruncatedText value={user.username ? `@${user.username}` : 'Google account'} /><div className="row"><Badge>{role}</Badge><Badge tone="success">{user.status}</Badge></div><p className="muted">Member since {user.createdAt ? new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(new Date(user.createdAt)) : 'Not recorded'}</p></div></div></Card>
   {message && <Alert tone="error">{message}</Alert>}{notice && <Alert tone="success">{notice}</Alert>}
   <Card title="Personal Information" headingLevel={2} actions={!editing && <Button onClick={edit}>Edit Profile</Button>}><div className="stack">
    {editing ? <form className="module-form" onSubmit={save} noValidate aria-busy={busy}>
     <Input label="Full Name" required autoComplete="name" value={draft.fullName} onChange={event => setDraft(current => ({ ...current, fullName: event.target.value }))} error={errors.fullName} disabled={busy} />
     <p className="field-hint">Manage and verify your email in Account Security.</p>
     <div className="row"><Button type="submit" loading={busy}>Save Changes</Button><Button variant="secondary" disabled={busy} onClick={() => { setEditing(false);setDraft(null);setErrors({});setMessage('') }}>Cancel</Button></div>
-   </form> : <dl className="module-detail-list"><div><dt>Full Name</dt><dd>{user.fullName}</dd></div><div><dt>Username</dt><dd>{user.username || 'Not set (Google account)'}</dd></div><div><dt>Email</dt><dd>{user.email || 'Not provided'}</dd></div><div><dt>Assigned Role</dt><dd>{role}</dd></div></dl>}
+   </form> : <dl className="module-detail-list"><div><dt>Full Name</dt><dd>{user.fullName}</dd></div><div><dt>Username</dt><dd><TruncatedText value={user.username || 'Not set (Google account)'} /></dd></div><div><dt>Email</dt><dd><TruncatedText value={user.email || 'Not provided'} /></dd></div><div><dt>Assigned Role</dt><dd>{role}</dd></div></dl>}
    <section className="stack" aria-label="Profile photo"><h3>Profile Photo</h3><p className="field-hint">Use a JPEG, PNG or WebP image up to 2 MB. Images are validated and processed securely.</p><AvatarUploader /></section>
   </div></Card>
   <Card title="Account Security" headingLevel={2}><div className="stack"><dl className="module-detail-list"><div><dt>Sign-in methods</dt><dd>{user.signInMethods?.map(method => method === 'GOOGLE' ? 'Google' : 'Password').join(', ') || 'Not available'}</dd></div><div><dt>Account Status</dt><dd>{user.status}</dd></div><div><dt>Assigned Role</dt><dd>{role}</dd></div><div><dt>User ID</dt><dd>{user.userId}</dd></div></dl>

@@ -1,6 +1,7 @@
+import { DateTime, Alert, Badge, Button, Card, Dialog, EmptyState, Input, PageHeader, Select, Table, Tabs, Textarea } from '../../components/ui/index.js'
 import { useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Alert, Badge, Button, Card, Dialog, EmptyState, Input, PageHeader, Select, Table, Tabs, Textarea } from '../../components/ui/index.js'
+
 import { useAuth } from '../auth/useAuth.js'
 import { createPracticeService } from './service.js'
 import EvidenceMedia from './EvidenceMedia.jsx'
@@ -68,11 +69,11 @@ function SubmissionForm({ training, service, initialProgram, initialSkill, draft
 function PracticeRecords({ service, kind, pending, onEdit, onSubmit, onDelete, onView }) {
   const read = useTrainingRead(service, kind === 'drafts' ? 'listDrafts' : 'listHistory', [])
   const columns = [
-    { key: 'skill', header: 'Skill', rowHeader: true, render: item => <>{item.skillName}{boundProgram(item) && <p><Button variant="ghost" to={`/workspace/barista/training/assigned-programs/${boundProgram(item)}`}>View Training Program</Button></p>}</> },
-    { key: 'file', header: 'File', render: item => item.mediaType === 'video/mp4' ? 'MP4 video' : item.mediaType === 'image/jpeg' ? 'JPG image' : 'External link' },
-    { key: 'date', header: kind === 'drafts' ? 'Updated' : 'Submitted', render: item => (kind === 'drafts' ? item.updatedDate : item.submissionDate) ? new Date(kind === 'drafts' ? item.updatedDate : item.submissionDate).toLocaleString() : '—' },
-    { key: 'status', header: 'Status', render: item => <Badge tone={item.status === 'ASSESSED' ? 'success' : 'warning'}>{item.status}</Badge> },
-    { key: 'actions', header: 'Actions', render: item => <div className="row training-material-actions"><Button variant="secondary" onClick={() => onView(item)}>View</Button>{kind === 'drafts' && <><Button disabled={pending} onClick={() => onSubmit(item)}>Submit</Button><Button variant="secondary" disabled={pending} onClick={() => onEdit(item)}>Edit</Button><Button variant="danger" disabled={pending} onClick={() => onDelete(item)}>Delete</Button></>}</div> },
+    { key: 'skill', layout: 'text', header: 'Skill', rowHeader: true, render: item => <>{item.skillName}{boundProgram(item) && <p><Button variant="ghost" to={`/workspace/barista/training/assigned-programs/${boundProgram(item)}`}>View Training Program</Button></p>}</> },
+    { key: 'file', layout: 'nowrap', header: 'File', render: item => item.mediaType === 'video/mp4' ? 'MP4 video' : item.mediaType === 'image/jpeg' ? 'JPG image' : 'External link' },
+    { key: 'date', layout: 'timestamp', header: kind === 'drafts' ? 'Updated' : 'Submitted', render: item => <DateTime value={kind === 'drafts' ? item.updatedDate : item.submissionDate} withTime /> },
+    { key: 'status', layout: 'nowrap', header: 'Status', render: item => <Badge tone={item.status === 'ASSESSED' ? 'success' : 'warning'}>{item.status}</Badge> },
+    { key: 'actions', layout: 'actions', header: 'Actions', render: item => <div className="row training-material-actions"><Button variant="secondary" onClick={() => onView(item)}>View</Button>{kind === 'drafts' && <><Button disabled={pending} onClick={() => onSubmit(item)}>Submit</Button><Button variant="secondary" disabled={pending} onClick={() => onEdit(item)}>Edit</Button><Button variant="danger" disabled={pending} onClick={() => onDelete(item)}>Delete</Button></>}</div> },
   ]
   return <Card title={kind === 'drafts' ? 'Saved Drafts' : 'Submission History'}><ReadState read={read} label={kind === 'drafts' ? 'Loading drafts' : 'Loading submission history'}>{read.data && (read.data.length === 0 ? <EmptyState title={kind === 'drafts' ? 'No drafts' : 'No submissions yet'} description={kind === 'drafts' ? 'Save a submission as a draft to continue later.' : 'Submitted evidence appears here.'} /> : <Table caption={kind === 'drafts' ? 'Saved practice drafts' : 'Practice submission history'} columns={columns} rows={read.data} />)}</ReadState></Card>
 }

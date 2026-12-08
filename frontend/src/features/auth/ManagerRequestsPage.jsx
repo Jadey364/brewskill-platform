@@ -1,7 +1,8 @@
+import { DateTime, Alert, Button, Card, Dialog, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
 import { userIdentityLabel } from '../../components/userIdentityLabel.js'
 import UserIdentity from '../../components/UserIdentity.jsx'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Button, Card, Dialog, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
+
 import { useAuth } from './useAuth.js'
 export default function ManagerRequestsPage() {
  const { request } = useAuth()
@@ -31,11 +32,11 @@ export default function ManagerRequestsPage() {
   <Card title="Requests"><div className="stack"><Input label="Search applicants" placeholder="Full name or username" maxLength={254} value={search} disabled={busy} onChange={event => { setSearch(event.target.value); setPage(0) }} /><Select label="Request status" value={status} disabled={busy} onChange={event => { setStatus(event.target.value); setPage(0) }}>{[['PENDING', 'Pending requests'], ['PROCESSED', 'Request history'], ['APPROVED', 'Approved'], ['REJECTED', 'Rejected']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</Select></div></Card>
   {!current ? <LoadingSpinner label="Loading Manager requests" /> : current.error ? <Alert tone="error"><p>{current.error}</p><Button onClick={() => setRevision(value => value + 1)}>Retry Manager requests</Button></Alert> : <>
    {current.rows.length === 0 && <Card title={status === 'PENDING' ? 'No pending requests' : 'No processed requests'}><p>No requests on this page.</p></Card>}
-   {status === 'PENDING' ? current.rows.map(row => <Card key={row.id} title={<UserIdentity user={row} />}><div className="stack"><p>Requested role: MANAGER · Requested: {new Date(row.createdAt).toLocaleString()} · {row.status}</p><div className="row"><Button aria-label={row.username ? `Approve ${userIdentityLabel(row)}` : undefined} disabled={busy} onClick={() => { setSelected({ row, approved: true }); setMessage(''); setReason('') }}>Approve {row.fullName}</Button><Button aria-label={row.username ? `Reject ${userIdentityLabel(row)}` : undefined} variant="danger" disabled={busy} onClick={() => { setSelected({ row, approved: false }); setMessage(''); setReason('') }}>Reject {row.fullName}</Button></div></div></Card>) : current.rows.length > 0 && <Card title="Request history"><Table caption="Processed Manager requests" rows={current.rows} columns={[
-    { key: 'fullName', header: 'Applicant', rowHeader: true, render: row => <UserIdentity user={row} compact /> }, { key: 'status', header: 'Outcome' },
-    { key: 'reviewerId', header: 'Reviewer ID' }, { key: 'createdAt', header: 'Requested', render: row => new Date(row.createdAt).toLocaleString() },
-    { key: 'reviewedAt', header: 'Processed', render: row => row.reviewedAt ? new Date(row.reviewedAt).toLocaleString() : 'Not recorded' },
-    { key: 'reason', header: 'Decision reason', render: row => row.reason || 'Not recorded' },
+   {status === 'PENDING' ? current.rows.map(row => <Card key={row.id} title={<UserIdentity user={row} />}><div className="stack"><p>Requested role: MANAGER · Requested: {<DateTime value={row.createdAt} withTime />} · {row.status}</p><div className="row"><Button aria-label={row.username ? `Approve ${userIdentityLabel(row)}` : undefined} disabled={busy} onClick={() => { setSelected({ row, approved: true }); setMessage(''); setReason('') }}>Approve {row.fullName}</Button><Button aria-label={row.username ? `Reject ${userIdentityLabel(row)}` : undefined} variant="danger" disabled={busy} onClick={() => { setSelected({ row, approved: false }); setMessage(''); setReason('') }}>Reject {row.fullName}</Button></div></div></Card>) : current.rows.length > 0 && <Card title="Request history"><Table caption="Processed Manager requests" rows={current.rows} columns={[
+    { key: 'fullName', layout: 'identity', header: 'Applicant', rowHeader: true, render: row => <UserIdentity user={row} compact /> }, { key: 'status', layout: 'nowrap', header: 'Outcome' },
+    { key: 'reviewerId', layout: 'identifier', header: 'Reviewer ID' }, { key: 'createdAt', layout: 'timestamp', header: 'Requested', render: row => <DateTime value={row.createdAt} withTime /> },
+    { key: 'reviewedAt', layout: 'timestamp', header: 'Processed', render: row => <DateTime value={row.reviewedAt} withTime empty="Not recorded" /> },
+    { key: 'reason', layout: 'text', header: 'Decision reason', render: row => row.reason || 'Not recorded' },
    ]} /></Card>}
    <div className="row"><Button variant="secondary" disabled={busy || page === 0} onClick={() => setPage(value => value - 1)}>Previous page</Button><Button variant="secondary" disabled={busy || current.rows.length < 50} onClick={() => setPage(value => value + 1)}>Next page</Button></div>
   </>}

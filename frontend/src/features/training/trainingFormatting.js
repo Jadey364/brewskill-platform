@@ -1,1 +1,3 @@
-export function formatAssignmentTime(value) { return new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) }
+import { formatDisplayDate } from '../../shared/utils/displayDate.js'
+
+export function formatAssignmentTime(value) { return formatDisplayDate(value, { withTime: true }) }

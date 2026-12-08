@@ -21,5 +21,5 @@ export function GroupedProgramSkills({ skills }) {
 export function DeadlineBadge({ deadline }) {
   if (!deadline) return null
   const labels = { OVERDUE: 'Overdue', DUE_SOON: 'Due soon', ON_SCHEDULE: 'On schedule', UNSCHEDULED: 'Unscheduled' }
-  return <span className="training-deadline"><Badge tone={deadline.status === 'OVERDUE' ? 'danger' : deadline.status === 'DUE_SOON' ? 'warning' : 'neutral'}>{labels[deadline.status]}</Badge>{deadline.remainingDays != null && <span className="text-small text-muted">{deadline.remainingDays < 0 ? `${Math.abs(deadline.remainingDays)} days overdue` : `${deadline.remainingDays} days remaining`}</span>}</span>
+  return <span className="training-deadline"><Badge tone={deadline.status === 'OVERDUE' ? 'error' : deadline.status === 'DUE_SOON' ? 'warning' : deadline.status === 'ON_SCHEDULE' ? 'success' : 'neutral'}>{labels[deadline.status]}</Badge>{deadline.remainingDays != null && <span className="text-small text-muted">{deadline.remainingDays < 0 ? `${Math.abs(deadline.remainingDays)} days overdue` : `${deadline.remainingDays} days remaining`}</span>}</span>
 }

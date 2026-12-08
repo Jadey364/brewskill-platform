@@ -1,15 +1,6 @@
+import { DateTime, Alert, Button, Card, Dialog, EmptyState, Input, LoadingSpinner, PageHeader, Textarea } from '../../components/ui/index.js'
 import { useEffect, useMemo, useState } from "react";
-import {
-  Alert,
-  Button,
-  Card,
-  Dialog,
-  EmptyState,
-  Input,
-  LoadingSpinner,
-  PageHeader,
-  Textarea,
-} from "../../components/ui/index.js";
+
 import { useAuth } from "../auth/useAuth.js";
 import { createAssessmentService } from "./service.js";
 import EvidenceMedia from "../practice/EvidenceMedia.jsx";
@@ -119,7 +110,7 @@ export default function AssessmentPage() {
           />
         )}
         {pending.data.length > 0 && (
-          <table className="table">
+          <div className="table-region" role="region" aria-label="Practice submissions" tabIndex={0}><table className="table">
             <thead>
               <tr>
                 <th>Barista</th>
@@ -131,10 +122,10 @@ export default function AssessmentPage() {
             <tbody>
               {pending.data.map((e) => (
                 <tr key={e.id}>
-                  <td>{e.baristaName}</td>
-                  <td>{e.skillName}</td>
-                  <td>{new Date(e.submissionDate).toLocaleDateString()}</td>
-                  <td>
+                  <td className="table-cell--text">{e.baristaName}</td>
+                  <td className="table-cell--text">{e.skillName}</td>
+                  <td className="table-cell--date"><DateTime value={e.submissionDate} /></td>
+                  <td className="table-cell--actions">
                     <Button onClick={() => openAssessDialog(e.id)}>
                       Assess
                     </Button>
@@ -142,7 +133,7 @@ export default function AssessmentPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
       {assessDialog && (

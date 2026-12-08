@@ -1,5 +1,63 @@
 # BrewSkill UI/UX Design System
 
+## Table and typography readability — 2026-12-08
+
+Use intrinsic table sizing with nonbreaking headers, badges, dates and actions.
+Shared Table columns accept `layout`: `text`, `identity`, `number`, `nowrap`,
+`date`, `timestamp`, `identifier` or `actions`. Text/name cells wrap at word
+boundaries; identity and identifier cells constrain secondary values. Tables scroll
+inside their labeled focusable region when content cannot fit. Cell padding is
+10px vertically and 12px horizontally; table actions are 36px (44px on coarse
+pointers). Keep avatars and status dots from shrinking. Do not apply `anywhere`
+word breaking to table cells, headings or navigation; reserve it for actual long
+unbroken reference text such as code, theory URLs and full-value tooltips.
+
+Use `TruncatedText` for bounded usernames, identifiers and secondary text. Its
+full value stays in the DOM and in a keyboard/hover tooltip, which is portaled
+outside scroll clipping (or inside an active native modal). Keep names and prose
+fully visible with natural wrapping. Compact action labels retain their full
+accessible names and native title, even when visually shortened.
+
+Use `DateTime` / `formatDisplayDate` only for display: `DD Mon YYYY` and
+`DD Mon YYYY, HH:mm`. Date-only strings retain their original calendar day;
+instants retain browser-local time unless the existing view explicitly uses UTC.
+Inputs, stored values, filters and API payloads remain unchanged. `StatusBadge`
+maps existing lifecycle states to semantic colors without changing their values.
+Shared `metric-grid` layouts compact summaries and avoid unbalanced tablet grids.
+
+## Owner-approved visual refresh — 2026-12-08
+
+The owner approves `BrewSkill_Design_Review_v1.1.html` as the presentation reference
+for the entire frontend. Brand: **BrewSkill — The Art of Mastery**. Reuse the
+Bean × Growth SVG mark in `components/BrandMark.jsx` and the matching standalone
+favicon. The four-color Google mark uses its own semantic brand tokens, separate
+from the unchanged coffee palette. Existing routes, guards, forms and API contracts
+remain authoritative; reference mockup records and demo scripts are not app data.
+
+Shared surfaces use warm cream, white cards with 14px corners, quiet borders and
+subtle shadows. The sidebar and mobile drawer use Dark Roast with cream text,
+caramel active indicators and grouped navigation. Breadcrumbs display the current
+module. Authentication pages share the split editorial layout, stacking below
+768px; all existing fields, hints, validation and account flows remain available.
+Role dashboards retain the original explicitly labeled sample fixtures; no new
+sample metrics, charts or business data are introduced to imitate the mockup.
+
+Manrope (headings/wordmark) and Fraunces (editorial hero accents) are variable fonts
+self-hosted under `public/fonts/`, alongside their OFL licenses. Inter continues
+to provide application text through the existing pinned package. No runtime
+third-party font request or package dependency was added. Coffee photographs in
+`public/images/` are extracted byte-for-byte from the owner-supplied v1.1 mockup;
+their source is recorded here without claiming separate stock-image licensing.
+
+Native dialog focus, Escape, drawer dismissal, reduced motion, visible labels and
+44px control targets remain required. Wide tables scroll in labeled, focusable
+regions. Use semantic tokens for all feature styling and the shared primitives for
+forms, cards, tables, badges, alerts, loading and empty states.
+
+The sections below retain the original foundation context; they do not establish
+current business implementation or acceptance status. Consult current code and
+the UC plans for authoritative functionality.
+
 Status: implemented foundation, v0.1, 2026-11-04. Applies to all future frontend
 work unless the project owner explicitly approves a design change. Business
 features remain planned except UC-01 Slice 1 authentication. Full UC-01 is incomplete.
@@ -89,6 +147,8 @@ Inter is self-hosted through pinned `@fontsource-variable/inter` 5.3.0; the wght
 CSS supplies Unicode-subset variable font files with font-display swap. The font
 stack is `'Inter Variable', Inter, system-ui, sans-serif`. There are no runtime
 requests to a third-party font service. The package includes its OFL-1.1 license.
+Headings use the self-hosted Manrope variable font; editorial hero copy uses
+Fraunces. Both use `font-display: swap` with local system fallbacks.
 
 | Role | Desktop size | Weight | Line height |
 |---|---|---|---|
@@ -107,14 +167,14 @@ order, readable line lengths and left-aligned page headings.
 ## Spacing, dimensions and grid
 
 `--space-1/2/3/4/6/8/12/16` = **4/8/12/16/24/32/48/64px**.
-Cards: 24px padding, 12px radius. Controls: 44px minimum height, 8px radius.
+Cards: 24px padding (20px on mobile), 14px radius. Controls: 44px minimum height, 8px radius.
 Form fields: 16px gap. Sections: 24ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“32px within a page; larger public section
 separation may use 48px. Use grid-two/grid-three with minmax(0,1fr) to avoid overflow.
 
 | Layout dimension | Value |
 |---|---|
-| Desktop Sidebar | 256px |
-| Topbar | 64px |
+| Desktop Sidebar | 248px |
+| Topbar | 72px |
 | Dashboard content maximum | 1440px |
 | Public content maximum | 1120px |
 | Desktop / tablet / mobile padding | 32px / 24px / 16px |

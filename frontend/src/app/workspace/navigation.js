@@ -28,14 +28,15 @@ const navigationByRole = {
   ADMIN: [['users', 'users-list']],
 }
 
-const icons = { users: 'info', competency: 'layers', training: 'cup', practice: 'box', assessment: 'check', analytics: 'panel', recommendation: 'layers', certification: 'award' }
+const icons = { users: 'users', competency: 'layers', training: 'book', practice: 'upload', assessment: 'clipboard', analytics: 'chart', recommendation: 'target', certification: 'award' }
+const navigationGroup = (role, moduleId) => role === 'ADMIN' ? 'Administration' : ['competency', 'training', 'assessment', 'practice'].includes(moduleId) ? role === 'BARISTA' ? 'Learning' : 'Training management' : role === 'BARISTA' ? 'My development' : 'Performance'
 
 export function workspaceNavigation(role) {
   const entries = featureModules.flatMap(feature => feature.pages.map(page => ({ feature, page })))
   const pageByKey = new Map(entries.map(item => [item.page.key, item]))
   return [
-    { to: `/workspace/${role.toLowerCase()}`, label: 'Dashboard', icon: 'grid', end: true },
-    ...(role === 'ADMIN' ? [{ to: '/workspace/admin/manager-requests', label: 'Manager Role Requests', icon: 'check', end: false }, { to: '/workspace/admin/audit-logs', label: 'Audit Logs', icon: 'info', end: false }] : []),
+    { to: `/workspace/${role.toLowerCase()}`, label: 'Dashboard', icon: 'grid', end: true, group: 'Workspace' },
+    ...(role === 'ADMIN' ? [{ to: '/workspace/admin/manager-requests', label: 'Manager Role Requests', icon: 'clipboard', end: false, group: 'Administration' }, { to: '/workspace/admin/audit-logs', label: 'Audit Logs', icon: 'history', end: false, group: 'Administration' }] : []),
     ...(navigationByRole[role] ?? []).map(([moduleId, pageKey]) => {
       const entry = pageByKey.get(pageKey)
       if (!entry) {
@@ -43,7 +44,7 @@ export function workspaceNavigation(role) {
         return null
       }
       const { page } = entry
-      return { to: `/workspace/${role.toLowerCase()}/${page.path}`, label: page.title, icon: icons[moduleId], end: false }
+      return { to: `/workspace/${role.toLowerCase()}/${page.path}`, label: page.title, icon: icons[moduleId], end: false, group: navigationGroup(role, moduleId) }
     }).filter(Boolean),
   ]
 }

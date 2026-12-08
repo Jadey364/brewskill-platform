@@ -1,6 +1,8 @@
+@font-face { font-family: Manrope; src: url('/fonts/manrope-variable.ttf') format('truetype'); font-style: normal; font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Fraunces; src: url('/fonts/fraunces-variable.ttf') format('truetype'); font-style: normal; font-weight: 100 900; font-display: swap; }
 body { font-family: var(--font-family-sans); font-size: var(--font-size-body); font-weight: var(--font-weight-normal); line-height: var(--line-height-body); }
 h1, h2, h3, h4, p { margin: 0; }
-h1, h2, h3, h4 { line-height: var(--line-height-heading); color: var(--color-text-primary); }
+h1, h2, h3, h4 { font-family: var(--font-family-heading); line-height: var(--line-height-heading); color: var(--color-text-primary); }
 h1, .text-page { font-size: var(--font-size-page); font-weight: var(--font-weight-bold); letter-spacing: -.035em; }
 h2, .text-section { font-size: var(--font-size-section); font-weight: var(--font-weight-semibold); letter-spacing: -.025em; }
 h3, .text-card { font-size: var(--font-size-card); font-weight: var(--font-weight-semibold); letter-spacing: -.015em; }

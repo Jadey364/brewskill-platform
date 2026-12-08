@@ -1,15 +1,7 @@
+import TruncatedText from '../../components/ui/TruncatedText.jsx'
+import { DateTime, Alert, Badge, Button, Card, EmptyState, LoadingSpinner, PageHeader, Dialog, Textarea } from '../../components/ui/index.js'
 import { useEffect, useMemo, useState } from "react";
-import {
-  Alert,
-  Badge,
-  Button,
-  Card,
-  EmptyState,
-  LoadingSpinner,
-  PageHeader,
-  Dialog,
-  Textarea,
-} from "../../components/ui/index.js";
+
 import { useAuth } from "../auth/useAuth.js";
 import { createCertificationService } from "./service.js";
 
@@ -137,7 +129,7 @@ export default function CertificationsPage() {
               />
             )}
           {eligible.data.length > 0 && (
-            <table className="table">
+            <div className="table-region" role="region" aria-label="Certification records" tabIndex={0}><table className="table">
               <thead>
                 <tr>
                   <th>Name</th>
@@ -149,12 +141,12 @@ export default function CertificationsPage() {
               <tbody>
                 {eligible.data.map((b) => (
                   <tr key={b.userId}>
-                    <td>{b.fullName}</td>
-                    <td>{b.email}</td>
-                    <td>
+                    <td className="table-cell--text">{b.fullName}</td>
+                    <td className="table-cell--identity"><TruncatedText value={b.email} /></td>
+                    <td className="table-cell--number">
                       <Badge>{b.competencyScore.toFixed(1)}</Badge>
                     </td>
-                    <td>
+                    <td className="table-cell--actions">
                       <Button onClick={() => setIssueDialog(b)}>
                         Issue Certificate
                       </Button>
@@ -162,7 +154,7 @@ export default function CertificationsPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </Card>
       )}
@@ -178,7 +170,7 @@ export default function CertificationsPage() {
             />
           )}
           {issued.data.length > 0 && (
-            <table className="table">
+            <div className="table-region" role="region" aria-label="Certification records" tabIndex={0}><table className="table">
               <thead>
                 <tr>
                   <th>Barista</th>
@@ -190,17 +182,17 @@ export default function CertificationsPage() {
               <tbody>
                 {issued.data.map((c) => (
                   <tr key={c.id}>
-                    <td>
+                    <td className="table-cell--identity">
                       {c.baristaName}{" "}
-                      <span className="text-muted">({c.baristaEmail})</span>
+                      <TruncatedText className="text-muted" value={c.baristaEmail ? `(${c.baristaEmail})` : ''} />
                     </td>
-                    <td>{c.issuedByName}</td>
-                    <td>{new Date(c.issueDate).toLocaleDateString()}</td>
-                    <td>{c.comments || "-"}</td>
+                    <td className="table-cell--text">{c.issuedByName}</td>
+                    <td className="table-cell--date"><DateTime value={c.issueDate} /></td>
+                    <td className="table-cell--text">{c.comments || "-"}</td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </Card>
       )}

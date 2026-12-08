@@ -8,6 +8,7 @@ import { authService } from './service.js'
 import { trainingReturnPath } from '../training/trainingNavigation.js'
 import { authenticationPath } from './authNavigation.js'
 import { clearRememberedLogin, readRememberedLogin, saveRememberedLogin } from './rememberedLogin.js'
+import GoogleMark from '../../components/GoogleMark.jsx'
 
 export default function LoginPage() {
   const { user, onboarding, signIn, authNotice, restoring } = useAuth()
@@ -51,7 +52,7 @@ export default function LoginPage() {
     } finally { setBusy(false) }
   }
   return <PublicLayout>
-    <PageHeader title={loginFeature.title} description={loginFeature.description} />
+    <PageHeader title={loginFeature.title} eyebrow="Your workspace" description={loginFeature.description} />
     {(location.state?.passwordChanged || authNotice === 'PASSWORD_CHANGED') && <Alert tone="success">Password changed. Please sign in with your new password.</Alert>}
     {location.state?.passwordReset && <Alert tone="success">Password reset. Sign in with your new password.</Alert>}
     {authNotice === 'SESSION_EXPIRED' && <Alert tone="info">Your session has expired. Please sign in again.</Alert>}
@@ -67,7 +68,8 @@ export default function LoginPage() {
         <Checkbox label="Remember me" hint="Remember your username or email and stay signed in on this browser for up to 30 days. Use only on a trusted device." checked={rememberMe} onChange={event=>{ setRememberMe(event.target.checked);if (!event.target.checked) clearRememberedLogin() }} disabled={busy} />
         <Button type="submit" loading={busy}>{busy ? 'Signing in…' : 'Sign in'}</Button>
         <p>Don't have an account? <Link to="/register">Sign up</Link></p>
-        <Button disabled={!googleEnabled || busy} onClick={googleEnabled ? () => { window.location.assign(`/api/oauth2/authorization/google${rememberMe ? '?remember=true' : ''}`) } : undefined} variant="secondary">Continue with Google</Button>
+        <div className="auth-divider"><span>or</span></div>
+        <Button className="google-button" disabled={!googleEnabled || busy} onClick={googleEnabled ? () => { window.location.assign(`/api/oauth2/authorization/google${rememberMe ? '?remember=true' : ''}`) } : undefined} variant="secondary"><GoogleMark />Continue with Google</Button>
         {!googleEnabled && <p>Google sign-in is not configured in this environment.</p>}
       </form>
     </Card>
