@@ -1,8 +1,9 @@
+import { DateTime, Alert, Badge, Button, Card, EmptyState, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
 import UserIdentity from '../../components/UserIdentity.jsx'
 import { userIdentityLabel } from '../../components/userIdentityLabel.js'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Alert, Badge, Button, Card, EmptyState, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
+
 import { useAuth } from '../auth/useAuth.js'
 import { createUserService } from './service.js'
 import './users.css'
@@ -42,7 +43,7 @@ export default function UsersPage() {
   function changePage(next) { const updated = new URLSearchParams(params); updated.set('page', next); setParams(updated) }
   return <div className="stack stack-lg">
     <PageHeader title="User Management" description="Manage users and account access." />
-    {!current ? <LoadingSpinner label="Loading user directory" /> : current.error ? <Alert tone="error"><div className="stack"><p>{current.error}</p><Button variant="secondary" onClick={() => setRevision(value => value + 1)}>Retry loading users</Button></div></Alert> : <div className="grid-three">
+    {!current ? <LoadingSpinner label="Loading user directory" /> : current.error ? <Alert tone="error"><div className="stack"><p>{current.error}</p><Button variant="secondary" onClick={() => setRevision(value => value + 1)}>Retry loading users</Button></div></Alert> : <div className="metric-grid metric-grid--three">
       {[['Total Users', current.statistics.totalUsers], ['Active Users', current.statistics.activeUsers], ['Locked Users', current.statistics.lockedUsers]].map(([title, value]) => <Card key={title} title={title}><p className="users-stat">{value.toLocaleString()}</p></Card>)}
     </div>}
     {current?.statistics && <Card title="Account breakdown"><div className="row"><span>Inactive: {current.statistics.inactiveUsers ?? 0}</span>{Object.entries(current.statistics.usersByRole ?? {}).map(([role, count]) => <span key={role}>{role}: {count}</span>)}</div></Card>}
@@ -57,13 +58,13 @@ export default function UsersPage() {
         </form>
         {current && !current.error && <>
           {current.directory.items.length === 0 ? <EmptyState title={filtered ? 'No matching users' : page > 0 ? 'No users on this page' : 'No registered users'} description={filtered ? 'Try another search or reset the filters.' : page > 0 ? 'Return to an earlier page to view users.' : 'Registered accounts will appear here.'} /> : <Table caption="User directory" rows={current.directory.items} columns={[
-            { key: 'user', header: 'User', rowHeader: true, render: account => <UserIdentity user={account} /> },
-            { key: 'role', header: 'Role', render: account => <Badge>{account.role || 'Not assigned'}</Badge> },
-            { key: 'status', header: 'Status', render: account => <Badge tone={account.status === 'ACTIVE' ? 'success' : account.status === 'LOCKED' ? 'error' : 'neutral'}>{account.status}</Badge> },
-            { key: 'authentication', header: 'Authentication', render: account => account.signInMethods?.join(', ') || 'Not recorded' },
-            { key: 'createdAt', header: 'Registered', render: account => account.createdAt ? new Date(account.createdAt).toLocaleDateString() : 'Not recorded' },
-            { key: 'lastLoginAt', header: 'Last login', render: account => account.lastLoginAt ? new Date(account.lastLoginAt).toLocaleString() : 'Not recorded' },
-            { key: 'actions', header: 'Actions', render: account => <Button variant="ghost" to={`/workspace/admin/users/${account.id}?${params}`} aria-label={`View ${userIdentityLabel(account)}`}>View details</Button> },
+            { key: 'user', layout: 'identity', header: 'User', rowHeader: true, render: account => <UserIdentity user={account} /> },
+            { key: 'role', layout: 'nowrap', header: 'Role', render: account => <Badge>{account.role || 'Not assigned'}</Badge> },
+            { key: 'status', layout: 'nowrap', header: 'Status', render: account => <Badge tone={account.status === 'ACTIVE' ? 'success' : account.status === 'LOCKED' ? 'error' : 'neutral'}>{account.status}</Badge> },
+            { key: 'authentication', layout: 'nowrap', header: 'Authentication', render: account => account.signInMethods?.join(', ') || 'Not recorded' },
+            { key: 'createdAt', layout: 'date', header: 'Registered', render: account => <DateTime value={account.createdAt} empty="Not recorded" /> },
+            { key: 'lastLoginAt', layout: 'timestamp', header: 'Last login', render: account => <DateTime value={account.lastLoginAt} withTime empty="Not recorded" /> },
+            { key: 'actions', layout: 'actions', header: 'Actions', render: account => <Button variant="ghost" to={`/workspace/admin/users/${account.id}?${params}`} aria-label={`View ${userIdentityLabel(account)}`}>View details</Button> },
           ]} />}
           <div className="row users-pagination" aria-label="User directory pagination"><p>{current.directory.totalElements} users · Page {page + 1} of {Math.max(1, current.directory.totalPages)}</p><div className="row"><Button variant="secondary" disabled={page === 0} onClick={() => changePage(page - 1)}>Previous page</Button><Button variant="secondary" disabled={page + 1 >= current.directory.totalPages} onClick={() => changePage(page + 1)}>Next page</Button></div></div>
         </>}

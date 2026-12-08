@@ -1,3 +1,4 @@
+import DateTime from '../../components/ui/DateTime.jsx'
 import {
   Badge,
   Button,
@@ -32,11 +33,11 @@ export function ProfileSummary({ profile }) {
     {
       label: "Assessments",
       value: String(profile.assessmentCount),
-      hint: `Last assessed ${utcDate(profile.lastAssessedAt)}`,
+      hint: <>Last assessed <DateTime value={profile.lastAssessedAt} timeZone="UTC" /></>,
     },
   ];
   return (
-    <div className="uc06-summary">
+    <div className="uc06-summary metric-grid metric-grid--four">
       {items.map((item) => (
         <Card key={item.label} title={item.label} headingLevel={3}>
           <p className="uc06-metric">{item.value}</p>
@@ -162,13 +163,13 @@ export function ProfileBody({ profile }) {
           rows={profile.groups}
           emptyMessage="No assessed competency group."
           columns={[
-            { key: "groupName", header: "Competency group", rowHeader: true },
+            { key: "groupName", layout: 'text', header: "Competency group", rowHeader: true },
             {
               key: "score",
-              header: "Score",
+              layout: 'number', header: "Score",
               render: (row) => score(row.score),
             },
-            { key: "assessedSkillCount", header: "Assessed skills" },
+            { key: "assessedSkillCount", layout: 'number', header: "Assessed skills" },
           ]}
         />
       </Card>
@@ -183,21 +184,21 @@ export function ProfileBody({ profile }) {
           rows={profile.skills}
           emptyMessage="No assessed skill."
           columns={[
-            { key: "skillName", header: "Skill", rowHeader: true },
-            { key: "groupName", header: "Group" },
+            { key: "skillName", layout: 'text', header: "Skill", rowHeader: true },
+            { key: "groupName", layout: 'text', header: "Group" },
             {
               key: "score",
-              header: "Score",
+              layout: 'number', header: "Score",
               render: (row) => score(row.score),
             },
             {
               key: "target",
-              header: "Target",
+              layout: 'number', header: "Target",
               render: (row) => score(row.target),
             },
             {
               key: "status",
-              header: "Status",
+              layout: 'nowrap', header: "Status",
               render: (row) => (
                 <Badge tone={row.gap ? "warning" : "success"}>
                   {row.gap ? "Needs practice" : "On track"}
@@ -206,7 +207,7 @@ export function ProfileBody({ profile }) {
             },
             {
               key: "assessedAt",
-              header: "Assessed (UTC)",
+              layout: 'date', header: "Assessed (UTC)",
               render: (row) => utcDate(row.assessedAt),
             },
           ]}
@@ -228,19 +229,19 @@ export function ProfileBody({ profile }) {
             getRowKey={(row) => row.skillId}
             rows={profile.gaps}
             columns={[
-              { key: "skillName", header: "Skill", rowHeader: true },
-              { key: "groupName", header: "Group" },
+              { key: "skillName", layout: 'text', header: "Skill", rowHeader: true },
+              { key: "groupName", layout: 'text', header: "Group" },
               {
                 key: "score",
-                header: "Score",
+                layout: 'number', header: "Score",
                 render: (row) => score(row.score),
               },
               {
                 key: "target",
-                header: "Target",
+                layout: 'number', header: "Target",
                 render: (row) => score(row.target),
               },
-              { key: "gap", header: "Gap", render: (row) => score(row.gap) },
+              { key: "gap", layout: 'number', header: "Gap", render: (row) => score(row.gap) },
             ]}
           />
         )}
@@ -257,13 +258,13 @@ export function ProfileBody({ profile }) {
           rows={profile.history}
           emptyMessage="No assessment history."
           columns={[
-            { key: "period", header: "Month (UTC)", rowHeader: true },
+            { key: "period", layout: 'nowrap', header: "Month (UTC)", rowHeader: true },
             {
               key: "score",
-              header: "Average score",
+              layout: 'number', header: "Average score",
               render: (row) => score(row.score),
             },
-            { key: "assessmentCount", header: "Assessments" },
+            { key: "assessmentCount", layout: 'number', header: "Assessments" },
           ]}
         />
       </Card>

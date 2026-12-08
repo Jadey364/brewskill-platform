@@ -21,7 +21,7 @@ export default function SharedUserMenu() {
  }, [])
  const role = roles[user.activeRoles[0].toLowerCase()].label
  return <details className="user-menu profile-user-menu" ref={menu}>
-  <summary ref={trigger} aria-label="Account menu"><UserAvatar user={user} /><span className="profile-menu-identity"><strong>{user.fullName || user.username}</strong><span>{role}</span></span><span aria-hidden="true">⌄</span></summary>
+  <summary ref={trigger} aria-label="Account menu"><UserAvatar user={user} /><span className="profile-menu-identity"><strong title={user.fullName || user.username}>{user.fullName || user.username}</strong><span>{role}</span></span><span aria-hidden="true">⌄</span></summary>
   <div className="user-menu-panel"><Link to="/profile" onClick={() => { menu.current.open = false }}>My Profile</Link>{message && <Alert tone="error">{message}</Alert>}<Button variant="ghost" loading={busy} onClick={logout}>Sign Out</Button></div>
  </details>
 }

@@ -1,7 +1,8 @@
+import { DateTime, TruncatedText, Alert, Badge, Button, Card, LoadingSpinner, PageHeader } from '../../components/ui/index.js'
 import UserIdentity from '../../components/UserIdentity.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
-import { Alert, Badge, Button, Card, LoadingSpinner, PageHeader } from '../../components/ui/index.js'
+
 import BackButton from '../../app/components/BackButton.jsx'
 import { useAuth } from '../auth/useAuth.js'
 import { createUserService } from './service.js'
@@ -49,7 +50,7 @@ export default function UserDetailsPage() {
     {!current ? <LoadingSpinner label="Loading user details" /> : current.error ? <Alert tone="error"><div className="stack"><p>{current.error}</p><Button variant="secondary" onClick={() => setRevision(value => value + 1)}>Retry loading account</Button></div></Alert> : <>
       <Card><div className="users-identity"><UserIdentity user={account} large /><div className="stack"><div className="row"><Badge>{account.role || 'Not assigned'}</Badge><Badge tone={account.status === 'ACTIVE' ? 'success' : account.status === 'LOCKED' ? 'error' : 'neutral'}>{account.status}</Badge></div></div></div></Card>
       <Card title="Account Information" headingLevel={2}><dl className="users-information">
-        {[['Full name', account.fullName], ['Username', account.username || 'Not provided'], ['Email address', account.email || 'Not provided'], ['Role', account.role || 'Not assigned'], ['Account status', account.status], ['Onboarding status', account.onboardingStatus.replaceAll('_', ' ')], ['Last login', account.lastLoginAt ? new Date(account.lastLoginAt).toLocaleString() : 'Not recorded'], ['Authentication methods', account.signInMethods?.join(', ') || 'Not recorded'], ['Account created', account.createdAt ? new Date(account.createdAt).toLocaleString() : 'Not recorded']].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        {[['Full name', account.fullName], ['Username', <TruncatedText value={account.username || 'Not provided'} />], ['Email address', <TruncatedText value={account.email || 'Not provided'} />], ['Role', account.role || 'Not assigned'], ['Account status', account.status], ['Onboarding status', account.onboardingStatus.replaceAll('_', ' ')], ['Last login', <DateTime value={account.lastLoginAt} withTime empty="Not recorded" />], ['Authentication methods', account.signInMethods?.join(', ') || 'Not recorded'], ['Account created', <DateTime value={account.createdAt} withTime empty="Not recorded" />]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl></Card>
       <Card title="Account Actions" headingLevel={2}>
         <div className="stack">

@@ -1,10 +1,11 @@
 .competency-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
 .competency-panels > *, .competency-panels .card-header > * { min-width: 0; }
 .competency-panels .card-header { flex-wrap: wrap; }
-.competency-panels .card { overflow-wrap: anywhere; }
+.competency-panels .card { overflow-wrap: break-word; }
 .competency-group-list { gap: var(--space-2); }
 .competency-group-list { max-height: 65vh; overflow-y: auto; }
-.competency-summary { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.competency-summary { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); gap: var(--space-6); }
+.competency-summary strong { font-family: var(--font-family-heading); color: var(--color-primary); font-variant-numeric: tabular-nums; }
 .competency-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: end; }
 .competency-toolbar > * { min-width: 0; }
 .competency-actions { padding-top: var(--space-2); }

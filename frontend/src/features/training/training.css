@@ -5,29 +5,31 @@
 .training-summary-list { display: grid; gap: var(--space-4); margin: 0 0 var(--space-6); }
 .training-summary-list div { display: grid; gap: var(--space-1); }
 .training-summary-list dt { color: var(--color-text-secondary); font-size: var(--font-size-small); }
-.training-summary-list dd { margin: 0; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.training-summary-list dd { margin: 0; font-weight: var(--font-weight-semibold); overflow-wrap: break-word; }
 .training-skill-group { border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: var(--space-4); min-width: 0; }
-.training-skill-group legend { padding: 0 var(--space-2); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.training-skill-group legend { padding: 0 var(--space-2); font-weight: var(--font-weight-semibold); overflow-wrap: break-word; }
 .training-option-list { max-height: 40dvh; overflow-y: auto; display: grid; gap: var(--space-2); }
-.training-option-list .checkbox-label, .training-skill-group .checkbox-label { overflow-wrap: anywhere; min-width: 0; }
+.training-option-list .checkbox-label, .training-skill-group .checkbox-label { overflow-wrap: break-word; min-width: 0; }
 .training-assignee { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.training-assignee > span { min-width: 0; display: grid; overflow-wrap: anywhere; }
+.training-assignee > span { min-width: 0; display: grid; overflow-wrap: break-word; }
 .training-pagination { justify-content: space-between; font-size: var(--font-size-small); }
 @media (max-width: 1023px) { .training-form-layout { grid-template-columns: minmax(0, 1fr); } .training-summary { position: static; } }
 
 .training-list-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); gap: var(--space-4); align-items: end; }
 .training-read-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; }
 .training-read-summary dt { color: var(--color-text-secondary); font-size: var(--font-size-small); }
-.training-read-summary dd { margin: var(--space-1) 0 0; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.training-read-summary dd { margin: var(--space-1) 0 0; font-weight: var(--font-weight-semibold); overflow-wrap: break-word; }
 .training-read-skills { display: grid; gap: var(--space-4); padding-inline-start: var(--space-5); margin: 0; }
 .training-read-skills li > span { display: block; }
 .training-program-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-4); }
 @media (max-width: 639px) { .training-list-controls, .training-read-summary { grid-template-columns: minmax(0, 1fr); } }
 
-.training-filter-grid, .training-statistics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-4); }
-.training-statistics strong { display: block; font-size: var(--font-size-section); }
-.training-deadline { display: grid; gap: var(--space-1); margin-top: var(--space-1); }
+.training-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-4); }
+.training-statistics strong { display: block; font-family: var(--font-family-heading); font-size: var(--font-size-section); font-variant-numeric: tabular-nums; color: var(--color-primary); }
+.training-deadline { white-space: nowrap; display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); }
 .training-material-content { white-space: pre-wrap; overflow-wrap: anywhere; }
 .training-progress { width: 100%; accent-color: var(--color-primary); }
 .training-actions { flex-wrap: wrap; }
 .training-material-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.training-pagination > .field { flex: 1 1 12rem; max-width: 20rem; }

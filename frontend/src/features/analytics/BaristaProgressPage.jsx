@@ -1,3 +1,4 @@
+import TruncatedText from '../../components/ui/TruncatedText.jsx'
 import { useState } from "react";
 import {
   Alert,
@@ -58,7 +59,7 @@ export default function BaristaProgressPage() {
       ) : overview.loading ? (
         <LoadingSpinner label="Loading store overview" />
       ) : (
-        <div className="uc06-summary">
+        <div className="uc06-summary metric-grid metric-grid--four">
           <Card title="Baristas in scope" headingLevel={3}>
             <p className="uc06-metric">{overview.data.baristaCount}</p>
           </Card>
@@ -142,40 +143,38 @@ export default function BaristaProgressPage() {
               columns={[
                 {
                   key: "fullName",
-                  header: "Barista",
+                  layout: 'identity', header: "Barista",
                   rowHeader: true,
                   render: (row) => (
                     <span className="uc06-person">
                       <span>{row.fullName}</span>
-                      <span className="text-small text-muted">
-                        {row.email || "No email"}
-                      </span>
+                      <TruncatedText className="text-small text-muted" value={row.email || "No email"} />
                     </span>
                   ),
                 },
                 {
                   key: "overallScore",
-                  header: "Overall",
+                  layout: 'number', header: "Overall",
                   render: (row) => score(row.overallScore),
                 },
-                { key: "assessedSkillCount", header: "Assessed skills" },
-                { key: "skillGapCount", header: "Gaps" },
-                { key: "assessmentCount", header: "Assessments" },
+                { key: "assessedSkillCount", layout: 'number', header: "Assessed skills" },
+                { key: "skillGapCount", layout: 'number', header: "Gaps" },
+                { key: "assessmentCount", layout: 'number', header: "Assessments" },
                 {
                   key: "lastAssessedAt",
-                  header: "Last assessed (UTC)",
+                  layout: 'date', header: "Last assessed (UTC)",
                   render: (row) => utcDate(row.lastAssessedAt),
                 },
                 {
                   key: "status",
-                  header: "Status",
+                  layout: 'nowrap', header: "Status",
                   render: (row) => (
                     <Badge tone={TONES[row.status]}>{LABELS[row.status]}</Badge>
                   ),
                 },
                 {
                   key: "action",
-                  header: "Action",
+                  layout: 'actions', header: "Action",
                   render: (row) => (
                     <Button variant="ghost" to={paths.profile(row.userId)}>
                       View profile

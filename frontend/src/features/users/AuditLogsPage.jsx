@@ -1,6 +1,7 @@
+import { DateTime, Alert, Button, Card, EmptyState, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
 import UserIdentity from '../../components/UserIdentity.jsx'
 import { useEffect, useState } from 'react'
-import { Alert, Button, Card, EmptyState, Input, LoadingSpinner, PageHeader, Select, Table } from '../../components/ui/index.js'
+
 import { useAuth } from '../auth/useAuth.js'
 const actions = ['LOCK', 'UNLOCK', 'DEACTIVATE', 'REACTIVATE', 'CHANGE_ROLE', 'APPROVE_MANAGER', 'REJECT_MANAGER']
 export default function AuditLogsPage({ targetId }) {
@@ -40,12 +41,12 @@ export default function AuditLogsPage({ targetId }) {
         </form>
         {!current ? <LoadingSpinner label="Loading administrative activity" /> : current.error ? <Alert tone="error"><p>{current.error}</p><Button variant="secondary" onClick={() => setRevision(value => value + 1)}>Retry audit log</Button></Alert> : <>
           {current.data.items.length === 0 ? <EmptyState title="No recorded administrative activity" description="Historical actions before audit recording are unavailable." /> : <Table caption="Administrative activity" rows={current.data.items} columns={[
-            { key: 'action', header: 'Action', rowHeader: true },
-            { key: 'actorName', header: 'Actor', render: row => <UserIdentity user={{ fullName: row.actorName, username: row.actorUsername }} compact /> },
-            { key: 'targetName', header: 'Target', render: row => <UserIdentity user={{ fullName: row.targetName, username: row.targetUsername }} compact /> },
-            { key: 'occurredAt', header: 'Time', render: row => new Date(row.occurredAt).toLocaleString() },
-            { key: 'reason', header: 'Reason' },
-            { key: 'change', header: 'Before / After', render: row => `${row.beforeValue ?? 'Not recorded'} / ${row.afterValue ?? 'Not recorded'}` },
+            { key: 'action', layout: 'actions', header: 'Action', rowHeader: true },
+            { key: 'actorName', layout: 'identity', header: 'Actor', render: row => <UserIdentity user={{ fullName: row.actorName, username: row.actorUsername }} compact /> },
+            { key: 'targetName', layout: 'identity', header: 'Target', render: row => <UserIdentity user={{ fullName: row.targetName, username: row.targetUsername }} compact /> },
+            { key: 'occurredAt', layout: 'timestamp', header: 'Time', render: row => <DateTime value={row.occurredAt} withTime /> },
+            { key: 'reason', layout: 'text', header: 'Reason' },
+            { key: 'change', layout: 'text', header: 'Before / After', render: row => `${row.beforeValue ?? 'Not recorded'} / ${row.afterValue ?? 'Not recorded'}` },
           ]} />}
           <div className="row users-pagination"><p>{current.data.totalElements} records</p><Button variant="secondary" disabled={query.page === 0} onClick={() => setQuery(value => ({ ...value, page: value.page - 1 }))}>Previous audit page</Button><Button variant="secondary" disabled={query.page + 1 >= current.data.totalPages} onClick={() => setQuery(value => ({ ...value, page: value.page + 1 }))}>Next audit page</Button></div>
         </>}

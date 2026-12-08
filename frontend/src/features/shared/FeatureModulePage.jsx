@@ -25,7 +25,7 @@ function ModuleList({ page, role }) {
   }, [query, rows])
   const base = `/workspace/${role.toLowerCase()}/`
   const columns = (page.columns ?? []).map(column => ({ key: column.key, header: column.label, render: row => <DataValue value={row[column.key]} format={column.format} /> }))
-  if (page.detailPath) columns.push({ key: 'actions', header: 'Details', render: row => <Button variant="ghost" to={`${base}${fillPath(page.detailPath, row)}`}>View details</Button> })
+  if (page.detailPath) columns.push({ key: 'actions', layout: 'actions', header: 'Details', render: row => <Button variant="ghost" to={`${base}${fillPath(page.detailPath, row)}`}>View details</Button> })
   return <>
     <div className="module-toolbar"><Input label="Search sample records" type="search" value={query} onChange={event => setQuery(event.target.value)} />{page.createPath && <Button to={`${base}${page.createPath}`}>Create {page.entityLabel}</Button>}</div>
     {visibleRows.length ? <Table caption={`${page.title} sample records`} columns={columns} rows={visibleRows} emptyMessage="No matching sample records." /> : <EmptyState title={page.emptyTitle ?? 'No sample records'} description="This list is ready for the module owner to connect to an approved service." />}
@@ -73,7 +73,7 @@ function ModuleDetail({ page, row, role }) {
       <dl className="module-detail-list">{page.fields?.map(field => <div key={field.key}><dt>{field.label}</dt><dd><DataValue value={row[field.key]} format={field.format} /></dd></div>)}</dl>
     </Card>
     {page.sections?.map(section => <Card key={section.title} title={section.title} description={section.description}>
-      {section.rows ? <Table caption={`${section.title} sample records`} columns={[...section.columns.map(column => ({ key: column.key, header: column.label, render: item => <DataValue value={item[column.key]} format={column.format} /> })), ...(section.linkPath ? [{ key: 'details', header: 'Details', render: item => <Button variant="ghost" to={`${base}${fillPath(section.linkPath, item)}`}>View details</Button> }] : [])]} rows={section.rows} /> : <EmptyState title="Details unavailable" description={section.description} />}
+      {section.rows ? <Table caption={`${section.title} sample records`} columns={[...section.columns.map(column => ({ key: column.key, header: column.label, render: item => <DataValue value={item[column.key]} format={column.format} /> })), ...(section.linkPath ? [{ key: 'details', layout: 'actions', header: 'Details', render: item => <Button variant="ghost" to={`${base}${fillPath(section.linkPath, item)}`}>View details</Button> }] : [])]} rows={section.rows} /> : <EmptyState title="Details unavailable" description={section.description} />}
     </Card>)}
     {page.primaryPath && <div className="row"><Button to={`${base}${fillPath(page.primaryPath, row)}`}>{page.primaryLabel}</Button></div>}
   </>
@@ -102,7 +102,7 @@ function AnalyticsView({ page }) {
       <Card title="Skill score comparison" description="Sample values shown for chart layout only."><div className="analytics-bars">{page.rows.map(item => <div className="analytics-bar-row" key={item.id}><div className="analytics-bar-label"><span>{item.skill}</span><span>{item.score}% / sample target {item.target}%</span></div><div className="analytics-track"><span style={{ width: `${item.score}%` }} /></div></div>)}</div></Card>
       <Card title="Progress history" description="Sample periods; no assessment history is connected."><div className="analytics-history">{page.history.map(item => <div key={item.period}><span>{item.period}</span><strong>{item.score}%</strong></div>)}</div></Card>
     </div>
-    <Card title="Skill gaps and target comparison" description="Thresholds and gap rules are not configured."><Table caption="Illustrative skill gap comparison" columns={[{ key: 'skill', header: 'Skill', rowHeader: true }, { key: 'score', header: 'Sample score', render: row => `${row.score}%` }, { key: 'target', header: 'Illustrative target', render: row => `${row.target}%` }, { key: 'status', header: 'Comparison', render: row => <StatusValue value={row.score < row.target ? 'REVIEW_REQUIRED' : 'AVAILABLE'} /> }]} rows={page.rows} /></Card>
+    <Card title="Skill gaps and target comparison" description="Thresholds and gap rules are not configured."><Table caption="Illustrative skill gap comparison" columns={[{ key: 'skill', layout: 'text', header: 'Skill', rowHeader: true }, { key: 'score', layout: 'number', header: 'Sample score', render: row => `${row.score}%` }, { key: 'target', layout: 'number', header: 'Illustrative target', render: row => `${row.target}%` }, { key: 'status', layout: 'nowrap', header: 'Comparison', render: row => <StatusValue value={row.score < row.target ? 'REVIEW_REQUIRED' : 'AVAILABLE'} /> }]} rows={page.rows} /></Card>
   </>
 }
 
