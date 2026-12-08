@@ -22,13 +22,13 @@ export function pageRoles(feature, page) {
 }
 
 const navigationByRole = {
-  BARISTA: [['training', 'training-assigned-programs'], ['practice', 'assigned-tasks'], ['analytics', 'analytics-overview'], ['recommendation', 'recommendations']],
-  TRAINER: [['competency', 'competency-groups'], ['training', 'training-programs'], ['assessment', 'pending-assessments'], ['analytics', 'analytics-people'], ['recommendation', 'recommendations'], ['certification', 'certifications']],
+  BARISTA: [['training', 'training-assigned-programs'], ['practice', 'assigned-tasks'], ['analytics', 'analytics-overview']],
+  TRAINER: [['competency', 'competency-groups'], ['training', 'training-programs'], ['assessment', 'pending-assessments'], ['analytics', 'analytics-people'], ['certification', 'certifications']],
   MANAGER: [['competency', 'competency-groups'], ['training', 'training-programs'], ['analytics', 'analytics-people'], ['certification', 'certifications']],
   ADMIN: [['users', 'users-list']],
 }
 
-const icons = { users: 'users', competency: 'layers', training: 'book', practice: 'upload', assessment: 'clipboard', analytics: 'chart', recommendation: 'target', certification: 'award' }
+const icons = { users: 'users', competency: 'layers', training: 'book', practice: 'upload', assessment: 'clipboard', analytics: 'chart', certification: 'award' }
 const navigationGroup = (role, moduleId) => role === 'ADMIN' ? 'Administration' : ['competency', 'training', 'assessment', 'practice'].includes(moduleId) ? role === 'BARISTA' ? 'Learning' : 'Training management' : role === 'BARISTA' ? 'My development' : 'Performance'
 
 export function workspaceNavigation(role) {
