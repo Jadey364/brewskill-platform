@@ -1,0 +1,594 @@
+{
+  "version": "2026-12-08.3",
+  "sources": {
+    "CSP": "https://sca.coffee/education/courses",
+    "CVA102": "https://sca.coffee/s/AW_SCA-102_Sample-Preparation_281024_Secured.pdf",
+    "CVA103": "https://sca.coffee/s/AW_SCA-103_Descriptive-Assessment_Sept2024_Secured.pdf",
+    "CVA104": "https://sca.coffee/s/AW_SCA-104_Affective-Assessment_Sept2024_Secured.pdf",
+    "WCR": "https://worldcoffeeresearch.org/resources/sensory-lexicon",
+    "HARIO": "https://www.hario.co.uk/pages/brew-guides-v60-basic",
+    "LM": "https://home.lamarzoccousa.com/la-marzocco-home-machine-maintenance-turning-your-machine-on-off-and-keeping-it-clean/"
+  },
+  "groups": [
+    {
+      "key": "fundamentals",
+      "name": "Coffee Fundamentals",
+      "sources": [
+        "CSP",
+        "CVA104"
+      ],
+      "description": "Trace coffee information and separate observations from quality preferences. Internal BrewSkill coaching; no external accreditation.",
+      "skills": [
+        {
+          "key": "provenance",
+          "name": "Coffee Provenance Records",
+          "criteria": [
+            [
+              "Identify origin information",
+              "Record the origin stated on the supplied coffee label without guessing missing details."
+            ],
+            [
+              "Record traceability",
+              "Link the coffee name and available lot information to the training record."
+            ],
+            [
+              "Explain information limits",
+              "Identify one unknown detail and state how it could be verified."
+            ]
+          ]
+        },
+        {
+          "key": "processing",
+          "name": "Processing and Roast Vocabulary",
+          "criteria": [
+            [
+              "Read processing information",
+              "Identify the processing description actually supplied by the producer or roaster."
+            ],
+            [
+              "Record roast information",
+              "Record the labelled roast information without inferring a measured roast degree."
+            ],
+            [
+              "Separate fact and expectation",
+              "Distinguish supplied production information from a personal flavor expectation."
+            ]
+          ]
+        },
+        {
+          "key": "observation",
+          "name": "Observation and Preference",
+          "criteria": [
+            [
+              "Describe an observation",
+              "Write one coffee observation without using a quality ranking."
+            ],
+            [
+              "State a preference",
+              "Label a separate statement explicitly as the taster's preference."
+            ],
+            [
+              "Explain the distinction",
+              "Explain why intensity alone does not establish a universal quality judgement."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "espresso",
+      "name": "Espresso Preparation",
+      "sources": [
+        "CSP",
+        "LM"
+      ],
+      "description": "Recognize espresso equipment, document a chosen recipe and compare results. Recipe choices depend on coffee, basket and equipment.",
+      "skills": [
+        {
+          "key": "espresso-components",
+          "name": "Espresso Preparation Components",
+          "criteria": [
+            [
+              "Identify components",
+              "Identify the beans, ground coffee, filter basket and beverage in the reference photograph."
+            ],
+            [
+              "Explain component roles",
+              "Describe each component's place in the preparation sequence."
+            ],
+            [
+              "Avoid recipe inference",
+              "Explain why quantities shown in one photograph are not a universal espresso recipe."
+            ]
+          ]
+        },
+        {
+          "key": "espresso-log",
+          "name": "Espresso Recipe Logging",
+          "criteria": [
+            [
+              "Record recipe inputs",
+              "Record coffee dose, intended beverage yield and the chosen equipment for a supervised exercise."
+            ],
+            [
+              "Record observed output",
+              "Record the actual beverage yield and elapsed extraction time using the exercise instruments."
+            ],
+            [
+              "Explain recipe changes",
+              "Explain one deliberate change while keeping the other recorded variables explicit."
+            ]
+          ]
+        },
+        {
+          "key": "espresso-comparison",
+          "name": "Espresso Comparison Notes",
+          "criteria": [
+            [
+              "Identify compared preparations",
+              "Label two preparations and their recorded recipe differences."
+            ],
+            [
+              "Describe sensory differences",
+              "Record a specific sensory difference without assigning a universal cause."
+            ],
+            [
+              "Choose a next trial",
+              "Propose one controlled follow-up trial and the observation it will test."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "milk",
+      "name": "Milk Texturing and Latte Art",
+      "sources": [
+        "CSP",
+        "LM"
+      ],
+      "description": "Plan milk work, maintain wand hygiene and review finished visual patterns. A still image cannot verify hidden process steps.",
+      "skills": [
+        {
+          "key": "milk-plan",
+          "name": "Milk Preparation Planning",
+          "criteria": [
+            [
+              "Identify the ingredient",
+              "Record the chosen milk or alternative and its relevant supplied handling information."
+            ],
+            [
+              "Prepare the tools",
+              "Identify the pitcher and machine controls before a supervised exercise."
+            ],
+            [
+              "Define observations",
+              "State which texture observations will be recorded instead of assuming one universal steaming setting."
+            ]
+          ]
+        },
+        {
+          "key": "wand-care",
+          "name": "Steam Wand Care",
+          "criteria": [
+            [
+              "Prepare the wand",
+              "Describe the manufacturer's condensation purge before steaming."
+            ],
+            [
+              "Clean after use",
+              "Describe prompt wiping with a clean damp cloth followed by the manufacturer-specified purge."
+            ],
+            [
+              "Explain the boundary",
+              "Distinguish routine external cleaning from work requiring the machine manual or technician."
+            ]
+          ]
+        },
+        {
+          "key": "latte-pattern",
+          "name": "Latte Pattern Observation",
+          "criteria": [
+            [
+              "Identify the visual pattern",
+              "Describe the light milk pattern and surrounding coffee surface visible in the reference image."
+            ],
+            [
+              "Record visible features",
+              "Record two visible features such as placement, outline or contrast without claiming hidden technique."
+            ],
+            [
+              "Limit the conclusion",
+              "State that a finished photo does not verify milk temperature, hygiene or the pouring sequence."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "manual",
+      "name": "Manual Brewing",
+      "sources": [
+        "HARIO"
+      ],
+      "description": "Prepare a V60 station and document the selected manufacturer's method. The referenced method is an example, not a universal brewing standard.",
+      "skills": [
+        {
+          "key": "pour-station",
+          "name": "Pour-over Station Setup",
+          "criteria": [
+            [
+              "Identify equipment",
+              "Identify the brewer, kettle, grinder, vessel and measuring tools visible in the reference photograph."
+            ],
+            [
+              "Describe the setup",
+              "Explain how a filter and receiving vessel fit the selected brewer."
+            ],
+            [
+              "State evidence limits",
+              "Distinguish equipment readiness from a completed or tasted brew."
+            ]
+          ]
+        },
+        {
+          "key": "filter-preparation",
+          "name": "Filter and Vessel Preparation",
+          "criteria": [
+            [
+              "Fit the filter",
+              "Demonstrate correct filter placement for the selected brewer."
+            ],
+            [
+              "Prepare the vessel",
+              "Explain the guide's prewetting step and removal of rinse water before brewing."
+            ],
+            [
+              "Check readiness",
+              "Check the receiving vessel and stable brewer placement before adding coffee."
+            ]
+          ]
+        },
+        {
+          "key": "pour-record",
+          "name": "Controlled Pouring Record",
+          "criteria": [
+            [
+              "Record the chosen method",
+              "Identify the specific guide and record the recipe selected for the exercise."
+            ],
+            [
+              "Follow the pouring sequence",
+              "Record initial wetting and the subsequent pour sequence used."
+            ],
+            [
+              "Review the result",
+              "Record the observed drawdown and tasting notes without treating the example timing as universal."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sensory",
+      "name": "Sensory Evaluation",
+      "sources": [
+        "CVA102",
+        "CVA103",
+        "CVA104",
+        "WCR"
+      ],
+      "description": "Practice structured descriptive notes, reference vocabulary and explicit quality preferences. Competency scores assess trainee work, not official coffee quality.",
+      "skills": [
+        {
+          "key": "fragrance-aroma",
+          "name": "Fragrance and Aroma Notes",
+          "criteria": [
+            [
+              "Separate tasting stages",
+              "Label observations of dry grounds separately from observations after water is added."
+            ],
+            [
+              "Use clear descriptors",
+              "Use a documented descriptor or explain an additional descriptive term."
+            ],
+            [
+              "Record intensity separately",
+              "Keep an intensity observation distinct from a statement of liking."
+            ]
+          ]
+        },
+        {
+          "key": "sensory-reference",
+          "name": "Sensory Reference Calibration",
+          "criteria": [
+            [
+              "Identify the reference",
+              "Name the chosen lexicon attribute and the reference consulted."
+            ],
+            [
+              "Compare consistently",
+              "Document the reference and coffee observations using the same selected vocabulary."
+            ],
+            [
+              "Record uncertainty",
+              "Identify uncertainty instead of inventing an unverified flavor claim."
+            ]
+          ]
+        },
+        {
+          "key": "tasting-review",
+          "name": "Structured Tasting Review",
+          "criteria": [
+            [
+              "Record tasting rounds",
+              "Label observations from successive tasting rounds as the brew cools."
+            ],
+            [
+              "Separate categories",
+              "Distinguish flavor, aftertaste and mouthfeel in the notes."
+            ],
+            [
+              "Explain preference",
+              "Record a separately labelled quality preference supported by the taster's observations."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "equipment",
+      "name": "Equipment and Maintenance",
+      "sources": [
+        "LM"
+      ],
+      "description": "Use manufacturer-specific cleaning guidance and recognize service boundaries. No generic maintenance interval replaces the actual machine manual.",
+      "skills": [
+        {
+          "key": "group-care",
+          "name": "Group and Basket Cleaning",
+          "criteria": [
+            [
+              "Identify cleaning areas",
+              "Identify the group, basket and portafilter as separate cleaning areas."
+            ],
+            [
+              "Explain routine cleaning",
+              "Describe flushing and removal of residual grounds using the manufacturer's guidance."
+            ],
+            [
+              "Confirm readiness",
+              "Record a visual cleanliness check before returning the equipment to use."
+            ]
+          ]
+        },
+        {
+          "key": "backflush",
+          "name": "Backflush Planning",
+          "criteria": [
+            [
+              "Consult the manual",
+              "Identify whether the actual machine supports the proposed procedure."
+            ],
+            [
+              "Choose approved materials",
+              "Identify the manufacturer-approved cleaning materials and rinse instructions."
+            ],
+            [
+              "Record completion",
+              "Record the performed procedure or explain why the task must be deferred."
+            ]
+          ]
+        },
+        {
+          "key": "service-boundary",
+          "name": "Maintenance Escalation",
+          "criteria": [
+            [
+              "Classify the task",
+              "Distinguish an external routine cleaning task from internal mechanical service."
+            ],
+            [
+              "Identify the authority",
+              "Locate the relevant machine instruction or qualified service contact."
+            ],
+            [
+              "Document the handover",
+              "Record the concern and planned escalation without attempting an unsupported repair."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "service",
+      "name": "Barista Workflow and Service",
+      "sources": [
+        "CSP",
+        "LM"
+      ],
+      "description": "Practice clear orders, orderly work and complete handovers. Checklist counts and coaching bands are original internal BrewSkill policies.",
+      "skills": [
+        {
+          "key": "order-confirmation",
+          "name": "Beverage Order Confirmation",
+          "criteria": [
+            [
+              "Confirm the beverage",
+              "Repeat the requested beverage and ingredient choice to the customer in the role-play."
+            ],
+            [
+              "Clarify uncertainty",
+              "Ask about one unclear requirement before starting preparation."
+            ],
+            [
+              "Communicate the handoff",
+              "Identify the prepared beverage clearly at handoff."
+            ]
+          ]
+        },
+        {
+          "key": "station-workflow",
+          "name": "Organized Station Workflow",
+          "criteria": [
+            [
+              "Prepare the workspace",
+              "Identify the tools needed for the assigned sequence and place them within the work area."
+            ],
+            [
+              "Maintain separation",
+              "Explain how the chosen workflow separates used items from ready-to-use items."
+            ],
+            [
+              "Reset the station",
+              "Return the station to the agreed checklist state at the end of the role-play."
+            ]
+          ]
+        },
+        {
+          "key": "team-handover",
+          "name": "Trainer and Team Handover",
+          "criteria": [
+            [
+              "Report the current state",
+              "Summarize completed preparation and outstanding work to the next team member."
+            ],
+            [
+              "Share the record",
+              "Identify the recipe or cleaning record relevant to the next task."
+            ],
+            [
+              "Confirm the next action",
+              "Agree on the next action and the person responsible during the handover exercise."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    [
+      "phuong123",
+      "Tran Mai Phuong",
+      "MANAGER"
+    ],
+    [
+      "dat123",
+      "Nguyen Thanh Dat",
+      "TRAINER"
+    ],
+    [
+      "ha123",
+      "Le Thu Ha",
+      "TRAINER"
+    ],
+    [
+      "tuan123",
+      "Pham Quoc Tuan",
+      "TRAINER"
+    ],
+    [
+      "an123",
+      "Nguyen Bao An",
+      "BARISTA"
+    ],
+    [
+      "binh123",
+      "Tran Thanh Binh",
+      "BARISTA"
+    ],
+    [
+      "chau123",
+      "Le Minh Chau",
+      "BARISTA"
+    ],
+    [
+      "dung123",
+      "Pham Anh Dung",
+      "BARISTA"
+    ],
+    [
+      "giang123",
+      "Hoang Huong Giang",
+      "BARISTA"
+    ],
+    [
+      "hanh123",
+      "Vu Ngoc Hanh",
+      "BARISTA"
+    ],
+    [
+      "khoa123",
+      "Do Minh Khoa",
+      "BARISTA"
+    ],
+    [
+      "lan123",
+      "Nguyen Thao Lan",
+      "BARISTA"
+    ],
+    [
+      "linh123",
+      "Tran Khanh Linh",
+      "BARISTA"
+    ],
+    [
+      "minh123",
+      "Le Quang Minh",
+      "BARISTA"
+    ],
+    [
+      "ngoc123",
+      "Pham Bao Ngoc",
+      "BARISTA"
+    ],
+    [
+      "quynh123",
+      "Nguyen Nhu Quynh",
+      "PENDING"
+    ],
+    [
+      "thuy123",
+      "Tran Thanh Thuy",
+      "PENDING"
+    ],
+    [
+      "vy123",
+      "Le Tuong Vy",
+      "REJECTED"
+    ]
+  ],
+  "media": [
+    {
+      "key": "espresso-components",
+      "file": "espresso.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Espresso_Preparation_Step.jpg",
+      "sha256": "176cc6ea1441776f4d590b8cecc52a486b3d1f4676a74b4f0e253de4752e7e7f",
+      "credit": "Raminagrobis; unchanged; CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/; https://commons.wikimedia.org/wiki/File:Espresso_Preparation_Step.jpg"
+    },
+    {
+      "key": "latte-pattern",
+      "file": "latte.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Latt_Art_Espresso.jpg",
+      "sha256": "8974ca12d9c6df116c3c61f413c966a97d5865efc809d30445a51df951729338",
+      "credit": "SammyZimmermanns; unchanged; CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/; https://commons.wikimedia.org/wiki/File:Latt_Art_Espresso.jpg"
+    },
+    {
+      "key": "pour-station",
+      "file": "pourover.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Pour_over_coffee_equipment.jpg",
+      "sha256": "7963dee05a9d9529ab80d37acfc5169cab8df8002c68d4dd5cbfe5354abccb84",
+      "credit": "HungryHuy; unchanged; CC BY 2.0 https://creativecommons.org/licenses/by/2.0/; https://www.hungryhuy.com/pour-over-coffee/; https://commons.wikimedia.org/wiki/File:Pour_over_coffee_equipment.jpg"
+    }
+  ],
+  "extraMedia": [
+    {
+      "key": "milk-plan",
+      "file": "steaming.mp4",
+      "type": "video/mp4",
+      "url": "https://www.pexels.com/download/video/29101495/",
+      "sha256": "8703747d664280b21abed8b953baa703e9e164a2e63a7483ab37a3d3084d1654",
+      "credit": "Diana (Pexels); unchanged; Pexels License https://www.pexels.com/license/; https://www.pexels.com/video/freshly-milk-steaming-in-stainless-pitcher-29101495/"
+    }
+  ]
+}
