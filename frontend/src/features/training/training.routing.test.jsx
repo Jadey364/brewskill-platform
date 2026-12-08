@@ -40,14 +40,14 @@ it('never follows a training return path for a different signed-in role', async 
   const router = show('/workspace/trainer/training/programs/10', 'MANAGER')
   await login(); await screen.findByLabelText('Account menu')
   expect(router.state.location.pathname).toBe('/workspace/manager')
-  expect(fetcher).not.toHaveBeenCalled()
+  expect(fetcher.mock.calls.some(([path]) => path === '/api/training-programs/10')).toBe(false)
 })
-it('denies Barista Create and Edit route entry before any training request', async () => {
+it('denies Barista Create and Edit route entry before any management training request', async () => {
   const router = show('/login', 'BARISTA'); await login(); await screen.findByLabelText('Account menu')
   await act(async () => router.navigate('/workspace/barista/training/programs/new'))
-  expect(screen.getByRole('heading', { name: 'Access denied' })).toBeTruthy(); expect(fetcher).not.toHaveBeenCalled()
+  expect(screen.getByRole('heading', { name: 'Access denied' })).toBeTruthy(); expect(fetcher.mock.calls.some(([path]) => path.startsWith('/api/training-programs'))).toBe(false)
   await act(async () => router.navigate('/workspace/barista/training/programs/10/edit'))
-  expect(screen.getByRole('heading', { name: 'Access denied' })).toBeTruthy(); expect(fetcher).not.toHaveBeenCalled()
+  expect(screen.getByRole('heading', { name: 'Access denied' })).toBeTruthy(); expect(fetcher.mock.calls.some(([path]) => path.startsWith('/api/training-programs'))).toBe(false)
 })
 it('bounds the feature-local return path against external and malformed URLs', () => {
   expect(trainingReturnPath('/workspace/barista/training/assigned-programs/10', 'BARISTA')).toBe('/workspace/barista/training/assigned-programs/10')

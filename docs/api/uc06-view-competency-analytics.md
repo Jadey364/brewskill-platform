@@ -112,5 +112,10 @@ analytics page can disagree until a separately authorized reconciliation.
 | `/workspace/barista/analytics/baristas` | Access denied |
 | `/workspace/{trainer|manager}/analytics` | Access denied (use baristas) |
 | `/workspace/{trainer|manager}/analytics/baristas[/{id}]` | Barista Progress / Individual profile |
-| `/workspace/barista/recommendations` | Redirect to own analytics |
-| `/workspace/{trainer|manager}/recommendations` | Access denied |
+| `/workspace/barista/recommendations[/{recordId}]` | Legacy redirect to own analytics |
+| `/workspace/trainer/recommendations[/{recordId}]` | Legacy redirect to scoped Barista Progress |
+| `/workspace/{manager|admin}/recommendations[/{recordId}]` | Access denied |
+
+Recommendation sidebar entries and dashboard shortcuts are absent. Recommended
+training actions stay inside own Analytics and authorized individual Barista profiles;
+legacy redirects preserve the current compatibility policy without changing API access.

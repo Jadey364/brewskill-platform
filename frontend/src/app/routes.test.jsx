@@ -49,11 +49,11 @@ it('redirects anonymous root and deep workspace links to login', async () => {
   expect(authService.currentUser).not.toHaveBeenCalled()
 })
 
-it('connects login and confirms the identity before showing sample metrics', async () => {
+it('connects login and confirms the identity before loading workspace summaries', async () => {
   await authenticatedRoute('BARISTA', '/workspace/barista')
   expect(screen.getByRole('heading', { level: 1, name: 'Barista dashboard' })).toBeTruthy()
-  expect(screen.getByText('Competency overview')).toBeTruthy()
-  expect(screen.getByText('Sample data')).toBeTruthy()
+  expect(screen.getByText('Workspace data')).toBeTruthy()
+  expect(screen.queryByText('Sample data')).toBeNull()
   expect(screen.queryByText('Design System')).toBeNull()
   expect(authService.signIn).toHaveBeenCalledWith('example.user', 'Test password!')
   expect(authService.currentUser).toHaveBeenCalledWith('test-access-token')
