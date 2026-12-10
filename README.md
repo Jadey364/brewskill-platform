@@ -1,119 +1,161 @@
 # BrewSkill
 
+From practice to proficiency.
+
 **Web-Based Barista Training & Competency Assessment Platform**
 
-BrewSkill connects competency models, training programs, practice evidence, trainer
-assessment, analytics, recommendations and certification for BARISTA, TRAINER and
-MANAGER roles, with a separate ADMIN role for system access.
+HCM-UTE Group 06 · Competency-based training, practical evidence submission, performance assessment, competency analytics, training recommendations, and certification management.
 
-## Application foundation
+## Quick start
 
-After sign-in, the application opens to the confirmed role-specific workspace. Each role menu exposes its main
-modules, with list, detail, form and overview shells using the shared design system.
-Local fixtures are labelled sample data and are not saved.
+On Windows, start Docker Desktop in Linux container mode and open PowerShell 7.2 or later. Git, Docker Desktop, and PowerShell are required to start the application.
 
-UC-02 now provides real competency group/skill/criteria CRUD for Trainer and
-Manager, with PostgreSQL persistence and the approved two-column Competency
-Models layout. UC-04 provides full practice evidence submission for Barista — secure JPG/MP4
-upload up to 50 MB with drafts and submission history — and authenticated
-pending-evidence media review for Trainer/Manager, with PostgreSQL persistence
-. UC-05 provides real Trainer assessment with criteria scoring, skill protection, and
-analytics recalculation, with PostgreSQL persistence. UC-07 provides real certification
-eligibility checks and issuance for Trainer and Manager, with PostgreSQL persistence
-and the approved two-tab Certifications layout, now using real analytics data from UC-05.
-Other business modules remain fixture previews.
+```powershell
+git clone https://github.com/Jadey364/brewskill-platform.git
+cd brewskill-platform
 
-UC-01 Slice 1 provides username/email password login, short-lived JWTs, current
-identity/account/version checks, protected navigation and development-only ADMIN
-provisioning. Full UC-01 remains incomplete: rotating refresh, Remember Me/server logout,
-live Google verification and acceptance/review remain pending. UC-03 training programs
-currently have schema (V10) only; UC-06 provides real scoped competency analytics, skill
-gaps and computed training recommendations (read-side; review pending). Practice media
-uses a private local volume with whole-object playback (no progressive streaming);
-weighted scoring and Trainer-scope rules await their use cases.
-The current owner-approved [authentication revision](docs/api/uc01-authentication.md)
-adds role-free Sign Up with optional email, one-time single-role onboarding, ADMIN
-approval for MANAGER and real Spring Google OIDC integration. Custom email verification
-is removed by forward V4. Saved approved roles are reused on later sign-ins.
-[Current evidence](.agent/reports/uc01-single-role-verification.md)
-distinguishes local/provider-simulated tests from unverified live Google.
+.\scripts\Initialize-LocalEnvironment.ps1
+.\scripts\Initialize-Authentication.ps1
 
-## Stack
+docker compose -p brewskill up -d --build
+```
 
-- Java 17, Spring Boot 3.5.14, Maven Wrapper 3.9.16.
-- Spring Web, Data JPA, Security, Validation; PostgreSQL 17 and Flyway.
-- React 19, React Router 7, JavaScript/JSX, Vite 8.
-- ESLint, Vitest, React Testing Library; JUnit 5, Mockito, ArchUnit, Spotless, JaCoCo.
-- Docker Compose, Nginx and GitHub Actions.
+Open [localhost:8080](http://localhost:8080/).
 
-## Run locally
+Check application status and backend readiness:
 
-UC01 account-security enhancement now adds rotating refresh/Remember Me/backend
-logout and optional OTP-verified email/recovery to the existing identity foundation.
-See the [current contract](docs/api/uc01-account-security.md),
-[verification](.agent/reports/uc01-account-enhancement-verification.md) and
-[Mailpit/Gmail SMTP setup](docs/development/UC01_ACCOUNT_SECURITY.md). This supersedes
-the older access-only deferrals above; whole-UC review/CI/merge remains separate.
-The approved local inbox is localhost:8025 under explicit Compose profile dev-mail;
-the application stays localhost:8080 and SMTP has no published host port.
+```powershell
+docker compose -p brewskill ps
+Invoke-RestMethod http://localhost:8080/api/health
+```
 
-For Docker, use Docker Desktop with Linux containers, Docker Compose v2.20+ and
-PowerShell 7.2+ for key provisioning. From the repository root:
+Stop the application:
 
-    .\scripts\Initialize-LocalEnvironment.ps1
-    .\scripts\Initialize-Authentication.ps1
-    docker compose config --quiet
-    docker compose -p brewskill up -d --build
-    docker compose -p brewskill ps
-    Invoke-RestMethod http://localhost:8080/api/health
+```powershell
+docker compose -p brewskill down
+```
 
-Open http://localhost:8080. The app starts at /login. Add the AUTH_* entries from
-.env.example to existing ignored .env files, and follow the provisioning guide for
-an initial development ADMIN (bootstrap defaults disabled). Signing keys are required.
-Each completed account has exactly one approved role. No role-switch controls exist; editing a URL never grants a role. No /ui
-design showcase routes are part of the application. The isolated review stack for
-this task uses port 18080; an older running stack at 8080 was preserved.
+Stopping the application preserves database records and uploaded files. For environment configuration, port conflicts, or existing databases, see the [development setup guide](docs/development/SETUP.md).
 
-Stop the stack with docker compose -p brewskill down; the database volume is retained.
+## Demo accounts
 
-## Frontend development and checks
+Sign in at [/login](http://localhost:8080/login). Use these credentials for local demonstrations only.
 
-    cd frontend
-    npm ci
-    npm run dev
-    npm run check
+| Role | Username | Password |
+|---|---|---|
+| Manager | `phuong123` | `123456789` |
+| Trainer | `dat123` | `123456789` |
+| Trainer | `ha123` | `123456789` |
+| Trainer | `tuan123` | `123456789` |
+| Barista | `an123` | `123456789` |
+| Barista | `khoa123` | `123456789` |
+| Barista | `giang123` | `123456789` |
+| Barista | `ngoc123` | `123456789` |
+| Administrator | `admin123` | `admin123456` |
 
-Vite serves at http://localhost:5173 and proxies /api to localhost:8085.
-Competency Models (UC-02), Practice Evidence (UC-04), Assessment (UC-05) and Certifications
-(UC-07) use real protected APIs and PostgreSQL persistence. UC-04 uploads JPG/MP4 up to
-50 MB with drafts and history, and its media component is shared with the Trainer
-assessment dialog. Other business module pages remain fixture previews. See the
-[UC-02 API](docs/api/uc02-competency-models.md),
-[UC-04 API](docs/api/uc04-submit-practice-evidence.md),
-[UC-05 API](docs/api/uc05-assess-performance.md),
-[UC-07 API](docs/api/uc07-manage-certifications.md) and
-[practice media storage operations](docs/development/PRACTICE_MEDIA_STORAGE.md).
+**Recommended demo accounts:**
 
-## Backend foundation
+- **Manager (`phuong123`):** Training program management, competency models, Barista progress, and certifications.
+- **Trainer (`dat123`):** Practice evidence review, performance assessment, and competency evaluation.
+- **Barista (`an123`):** Completed training, competency results, and issued certificates.
+- **Barista (`khoa123`):** Skill gaps and training recommendations.
+- **Barista (`giang123`):** Active training programs and practice evidence submissions.
+- **Barista (`ngoc123`):** Training progress and pending video evidence.
+- **Administrator (`admin123`):** User management, Manager role requests, and audit logs.
 
-GET /api/health reports database readiness. Other unfinished backend paths remain
-denied by default. Identity uses immutable V1-V3 and forward V4 onboarding migration;
-existing data and legacy grants are preserved. Tests use PostgreSQL Testcontainers
-and require Docker; no H2 migration acceptance is claimed.
+The prepared demo dataset includes 7 competency groups, 21 skills, 63 assessment criteria, 7 training programs, 50 practice evidence records, 37 assessments, and 6 issued certificates.
 
-## Architecture and design
+## User roles
 
-The Java backend is a modular monolith. The React frontend uses app/ for routes,
-layouts and workspace composition; features/ for owner-aligned modules; shared/
-for technical contracts; and components/ui/ for reusable primitives.
+Sign in at [/login](http://localhost:8080/login) or create an account at [/register](http://localhost:8080/register).
 
-The design system (docs/design/UI_DESIGN_SYSTEM.md) remains the UI contract. Read
-requirements, module assignments, design alignment and agent instructions before
-extending the foundation. The attached report's PDF-page-18 Class Diagram is conceptual;
-the full-resolution Sequence Diagram and physical ERD remain unapproved/unavailable.
+| Role | Main functions |
+|---|---|
+| Barista | Access assigned training programs, submit practice evidence, view competency results, and receive training recommendations. |
+| Trainer | Manage competency models and training programs, assess practical performance, monitor Barista progress, and issue certificates. |
+| Manager | Coordinate training programs, assign Trainers and Baristas, monitor competency development, and manage certifications. |
+| Administrator | Manage user accounts, account access, role assignments, Manager approval requests, and audit logs. |
 
-## Team responsibilities
+New users select a role during onboarding. Manager accounts require Administrator approval before accessing the Manager workspace.
 
-Võ Nguyễn Ngọc Bích owns UC-01/02/03/08; Trần Nguyễn Minh Cường owns UC-04/05/06/07,
-including recommendations under UC-06. Each member owns the full vertical slice and
-receives review from the other member. GitHub identities remain unverified.
+For a fresh database, follow the [local Administrator provisioning guide](docs/development/LOCAL_ADMIN_PROFILE.md).
+
+## Explore BrewSkill
+
+**Barista workspace:** Assigned Training Programs · Practice Evidence · Competency Analytics · Training Recommendations.
+
+**Trainer workspace:** Competency Models · Training Programs · Pending Assessments · Barista Progress · Certifications.
+
+**Manager workspace:** Competency Models · Training Management · Barista Progress · Certifications.
+
+**Administrator workspace:** User Management · Manager Role Requests · Audit Logs.
+
+### Recommended demo workflow
+
+1. Create competency groups, skills, and assessment criteria.
+2. Create a training program and assign a Trainer and Baristas.
+3. Sign in as a Barista and submit practice evidence.
+4. Sign in as a Trainer and assess the submitted evidence.
+5. Review competency scores, skill gaps, and training recommendations.
+6. Issue a certificate to an eligible Barista.
+
+## Google sign-in and email services
+
+Google sign-in requires separate OAuth provider configuration. Email verification and password recovery require SMTP configuration.
+
+For local email testing, configure Mailpit:
+
+```powershell
+.\scripts\Initialize-AccountSecurity.ps1 -LocalMailpit
+docker compose --profile dev-mail -p brewskill up -d --build
+```
+
+Open the local email inbox at [localhost:8025](http://localhost:8025/).
+
+See [.env.example](.env.example), [Google authentication](docs/api/uc01-google.md), and [account security setup](docs/development/UC01_ACCOUNT_SECURITY.md) for configuration details.
+
+Keep your local `.env`, authentication keys, and service credentials private.
+
+## Technology stack
+
+- **Frontend:** React 19, React Router 7, JavaScript, Vite 8.
+- **Backend:** Java 17, Spring Boot 3.5, Spring Security, Spring Data JPA.
+- **Database:** PostgreSQL 17, Flyway.
+- **Authentication:** JWT, Google OAuth 2.0, role-based access control.
+- **Deployment:** Docker Compose, Nginx.
+- **Testing and CI:** JUnit 5, Mockito, Testcontainers, Vitest, GitHub Actions.
+
+## Developer checks
+
+Requires Java 17, Node.js 22.12+ (22.x) or Node.js 24+, npm, and Docker.
+
+```powershell
+cd frontend
+npm ci
+npm run check
+
+cd ..\backend
+.\mvnw.cmd verify
+```
+
+Backend integration tests require Docker for PostgreSQL Testcontainers.
+
+[Requirements](docs/requirements/README.md) · [API contracts](docs/api/README.md) · [Architecture](docs/architecture/README.md) · [UI Design System](docs/design/UI_DESIGN_SYSTEM.md) · [Development Setup](docs/development/SETUP.md)
+
+## Team
+
+**HCMC University of Technology and Engineering (HCM-UTE)**
+
+Faculty of Advanced Education · Project on Software Engineering · Group 06
+
+**Lecturer:** Assoc. Prof. Dr. Hoang Van Dung
+
+| Student ID | Full Name | Responsibilities |
+|---|---|---|
+| 23110004 | Võ Nguyễn Ngọc Bích | UC-01, UC-02, UC-03, UC-08 |
+| 21110737 | Trần Nguyễn Minh Cường | UC-04, UC-05, UC-06, UC-07 |
+
+Developed for academic purposes as part of the Project on Software Engineering course.
+These accounts and records are available in the prepared Group 06 local demo database. They are not automatically created when starting the application with a fresh database.
+
+For demo data preparation and account details, see the [local demo guide](docs/demo/LOCAL_DEMO_GUIDE.md).
