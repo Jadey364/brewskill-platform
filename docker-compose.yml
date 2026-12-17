@@ -43,6 +43,14 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       TRAINING_DOCUMENT_DIRECTORY: /var/lib/brewskill/training-documents
+      LEARNING_AI_ENABLED: ${LEARNING_AI_ENABLED:-false}
+      LEARNING_AI_PROVIDER: ${LEARNING_AI_PROVIDER:-gemini}
+      LEARNING_AI_ENDPOINT: ${LEARNING_AI_ENDPOINT:-https://generativelanguage.googleapis.com/v1beta}
+      LEARNING_AI_API_KEY: ${LEARNING_AI_API_KEY:-}
+      LEARNING_AI_MODEL: ${LEARNING_AI_MODEL:-gemini-3.5-flash-lite}
+      LEARNING_MEDIA_DIRECTORY: /var/lib/brewskill/learning-media
+      LEARNING_VOICE: ${LEARNING_VOICE:-en-us}
+      LEARNING_TTS_ENGINE: ${LEARNING_TTS_ENGINE:-kokoro}
       AVATAR_STORAGE_DIRECTORY: /var/lib/brewskill/avatars
       PRACTICE_MEDIA_DIRECTORY: /var/lib/brewskill/practice-media
       REGISTRATION_LIMIT_PER_MINUTE: ${REGISTRATION_LIMIT_PER_MINUTE:-30}
@@ -70,6 +78,7 @@ services:
       - ./private-assets/auth:/run/secrets/brewskill:ro
       - brewskill_avatar_data:/var/lib/brewskill/avatars
       - brewskill_training_document_data:/var/lib/brewskill/training-documents
+      - brewskill_learning_media_data:/var/lib/brewskill/learning-media
       - brewskill_practice_media_data:/var/lib/brewskill/practice-media
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8085}:8080"
@@ -130,6 +139,7 @@ volumes:
   brewskill_postgres_data:
   brewskill_avatar_data:
   brewskill_training_document_data:
+  brewskill_learning_media_data:
   brewskill_practice_media_data:
 networks:
   default:

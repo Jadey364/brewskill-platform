@@ -11,6 +11,7 @@ import { GroupedProgramSkills, ReadState } from './TrainingReadComponents.jsx'
 import ProgramActions from './ProgramActions.jsx'
 import TrainingMaterialsPanel from './TrainingMaterialsPanel.jsx'
 import TrainingProgressPanel from './TrainingProgressPanel.jsx'
+import { ProgramLearningPanel } from './ProgramLearningPanel.jsx'
 import { DeadlineBadge } from './TrainingReadComponents.jsx'
 import './training.css'
 
@@ -20,7 +21,10 @@ function Details({ recordId }) {
   const [success] = useState(() => String(location.state?.createdProgramId) === recordId ? 'created' : String(location.state?.updatedProgramId) === recordId ? 'updated' : null)
   useEffect(() => { if (location.state?.createdProgramId || location.state?.updatedProgramId) navigate(location.pathname, { replace: true, state: null }) }, [navigate, location.pathname, location.state])
   const service = useTrainingService(), read = useTrainingRead(service, 'details', [recordId])
-  const [tab, setTab] = useState(() => new URLSearchParams(location.search).get('tab') === 'materials' ? 'materials' : 'overview')
+  const [tab, setTab] = useState(() => {
+    const selected = new URLSearchParams(location.search).get('tab')
+    return ['materials', 'learning'].includes(selected) ? selected : 'overview'
+  })
   const [materialVersion, setMaterialVersion] = useState(null)
   const program = read.data && { ...read.data, version: materialVersion ?? read.data.version }
   function updated() { setMaterialVersion(null); read.retry() }
@@ -37,6 +41,7 @@ function Details({ recordId }) {
         { value: 'competencies', label: 'Competencies', content: <GroupedProgramSkills skills={program.skills} /> },
         { value: 'baristas', label: 'Baristas', content: <Card title="Assigned Baristas"><Table caption="Assigned Baristas" rows={program.baristas} getRowKey={row => row.enrollmentId} columns={[{ key: 'fullName', layout: 'identity', header: 'Barista', rowHeader: true, render: row => <UserIdentity user={row} compact /> }, { key: 'assignedAt', layout: 'timestamp', header: 'Assigned at', render: row => formatAssignmentTime(row.assignedAt) }, { key: 'available', layout: 'nowrap', header: 'Availability', render: row => row.available ? 'Available' : 'Unavailable account' }]} /></Card> },
         { value: 'materials', label: 'Training Materials', content: tab === 'materials' && <TrainingMaterialsPanel service={service} program={program} editable={program.canEdit} onVersion={setMaterialVersion} /> },
+        { value: 'learning', label: 'Learning Resources', content: tab === 'learning' && <ProgramLearningPanel program={program} /> },
         { value: 'progress', label: 'Progress', content: tab === 'progress' && <TrainingProgressPanel service={service} programId={program.id} /> },
       ]} />
     </>}</ReadState>
