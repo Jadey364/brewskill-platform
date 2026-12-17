@@ -155,6 +155,19 @@ No pre-existing UC status is promoted to DONE. Original historical rows follow.
 
 ## UC-03 — Manage Training Programs
 
+### AI Learning Resources
+
+IN_REVIEW. The approved extension covers PDF-grounded generation, version and usage approvals,
+Barista online learning and dynamic practice quizzes. See the
+[feature plan](plans/ai-learning-resources-plan.md), [design](../docs/design/ai-learning-resources.md),
+and [traceability](../docs/traceability/ai-learning-resources.md). The
+[verification report](reports/ai-learning-resources-verification.md) records the regression
+suite and 13 live Gemini gateway checks, including rendered audio, captions and approval
+boundaries. Cường review, hosted CI and an authorized merge remain open.
+
+The [practical video follow-up](plans/practical-learning-video-plan.md) remains IN_REVIEW.
+The [Espresso storyboard](../docs/demo/materials/espresso-practical-storyboard.md) covers six locally rendered simulations and optional approved footage. The Training registry now supports eleven cited technique templates, including milk preparation, microfoam inspection, beverage assembly and equipment hygiene. Trainer verification of the simulated techniques remains pending.
+
 ### EN01–EN09 enhancement — 2026-12-07
 
 | Task | Owner | Status | Evidence / next gate |

@@ -36,6 +36,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 @ActiveProfiles("test")
 @ContextConfiguration(initializers = IdentityTestInitializer.class)
 class TrainingProgramIntegrationTest {
+    private final String fixtureName = "Training test " + UUID.randomUUID();
+
     @Autowired JdbcTemplate jdbc;
     @Autowired UserRepository users;
     @Autowired AuthenticationCompletion completion;
@@ -64,7 +66,7 @@ class TrainingProgramIntegrationTest {
                         User.passwordUser(
                                 "uc03." + UUID.randomUUID(),
                                 null,
-                                "Training test",
+                                fixtureName,
                                 "unused-test-hash",
                                 Set.of(role)))
                 .getId();
@@ -172,7 +174,7 @@ class TrainingProgramIntegrationTest {
 
     @Test
     void selectorsAreMinimalScopedAndLiteralSearchDoesNotExposeAdminDirectory() {
-        assertThat(accounts.eligibleUsers(Role.BARISTA, "Training test", 0, 100))
+        assertThat(accounts.eligibleUsers(Role.BARISTA, fixtureName, 0, 100))
                 .anySatisfy(
                         ref -> {
                             assertThat(ref.id()).isEqualTo(barista);
@@ -182,8 +184,9 @@ class TrainingProgramIntegrationTest {
         assertThatThrownBy(() -> accounts.eligibleUsers(Role.TRAINER, "", 0, 50))
                 .isInstanceOf(AuthenticationFailure.class);
         as(user(Role.MANAGER));
-        assertThat(accounts.eligibleUsers(Role.TRAINER, "", 0, 50))
-                .anyMatch(ref -> ref.id().equals(trainer));
+        assertThat(accounts.eligibleUsers(Role.TRAINER, fixtureName, 0, 50))
+                .extracting(ref -> ref.id())
+                .containsExactly(trainer);
         assertThatThrownBy(() -> accounts.eligibleUsers(Role.ADMIN, "", 0, 50))
                 .isInstanceOf(AuthenticationFailure.class);
         assertThatThrownBy(() -> accounts.eligibleUsers(Role.BARISTA, "", -1, 50))
@@ -252,8 +255,9 @@ class TrainingProgramIntegrationTest {
                     "UPDATE users SET status=?,authorization_version=authorization_version+1 WHERE id=?",
                     status,
                     barista);
-            assertThat(accounts.eligibleUsers(Role.BARISTA, "", 0, 100))
-                    .noneMatch(ref -> ref.id().equals(barista));
+            assertThat(accounts.eligibleUsers(Role.BARISTA, fixtureName, 0, 100))
+                    .extracting(ref -> ref.id())
+                    .containsExactly(secondBarista);
             assertThatThrownBy(
                             () ->
                                     tx(

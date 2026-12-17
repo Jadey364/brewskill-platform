@@ -35,7 +35,7 @@ class TrainingMigrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {0, 8, 9, 10, 12, 13, 14, 15})
+    @ValueSource(ints = {0, 8, 9, 10, 12, 13, 14, 15, 17, 18})
     void freshAndExistingRuntimeUpgradesPreserveDataAndEveryAppliedChecksum(int previous) {
         String schema = "training_upgrade_" + previous;
         if (previous > 0) version(schema, previous).migrate();
@@ -67,7 +67,7 @@ class TrainingMigrationTest {
                                         + schema
                                         + ".flyway_schema_history WHERE version IS NOT NULL",
                                 Integer.class))
-                .isEqualTo(17);
+                .isEqualTo(19);
         if (previous > 0)
             assertThat(
                             jdbc.queryForObject(
@@ -79,7 +79,10 @@ class TrainingMigrationTest {
                         "training_programs",
                         "training_program_skills",
                         "training_program_enrollments",
-                        "training_assignment_notices"))
+                        "training_assignment_notices",
+                        "learning_resources",
+                        "learning_quiz_attempts",
+                        "learning_practical_media"))
             assertThat(
                             jdbc.queryForObject(
                                     "SELECT count(*) FROM " + schema + "." + table, Integer.class))
