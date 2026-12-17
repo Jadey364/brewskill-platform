@@ -129,7 +129,7 @@ it('renders one self-only assignment card with its current enrollment time and o
   expect(screen.queryByRole('link', { name: 'New Program' })).toBeNull(); expect(screen.queryByText('Unavailable Barista')).toBeNull()
   const details = screen.getAllByRole('link', { name: 'View Details for My Espresso' }); expect(details).toHaveLength(1)
   fireEvent.click(details[0]); await screen.findByRole('heading', { name: 'Program Information' })
-  expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual(['Overview', 'Required Skills', 'Training Materials']); expect(screen.queryByText('Unavailable Barista')).toBeNull(); expect(screen.queryByText('Manager A')).toBeNull()
+  expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual(['Overview', 'Required Skills', 'Training Materials', 'Online Learning']); expect(screen.queryByText('Unavailable Barista')).toBeNull(); expect(screen.queryByText('Manager A')).toBeNull()
 })
 it('handles empty own programs without exposing historical notice navigation or management actions', async () => {
   request.mockImplementation(async () => paged([], { page: 0, size: 50 }))
