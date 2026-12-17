@@ -95,48 +95,6 @@ public class SecurityConfig {
                                 auth.requestMatchers(HttpMethod.GET, "/health")
                                         .permitAll()
                                         .requestMatchers(
-                                                HttpMethod.GET,
-                                                "/learning/practical-media",
-                                                "/learning/practical-media/{id}/file",
-                                                "/learning/library",
-                                                "/learning/library/{id:[0-9]+}",
-                                                "/learning/library/{id:[0-9]+}/versions/{v:[0-9]+}/media/{kind}",
-                                                "/learning/programs/{program:[0-9]+}/usages")
-                                        .hasAnyRole("TRAINER", "MANAGER")
-                                        .requestMatchers(
-                                                HttpMethod.POST,
-                                                "/learning/practical-media",
-                                                "/learning/library/{id:[0-9]+}/practical-generation",
-                                                "/learning/library",
-                                                "/learning/library/{id:[0-9]+}/generation",
-                                                "/learning/library/{id:[0-9]+}/generation/retry",
-                                                "/learning/library/{id:[0-9]+}/review",
-                                                "/learning/programs/{program:[0-9]+}/usages",
-                                                "/learning/programs/{program:[0-9]+}/usages/{id:[0-9]+}/decision")
-                                        .hasAnyRole("TRAINER", "MANAGER")
-                                        .requestMatchers(
-                                                HttpMethod.POST,
-                                                "/learning/practical-media/{id}/review")
-                                        .hasRole("MANAGER")
-                                        .requestMatchers(
-                                                HttpMethod.PUT, "/learning/library/{id:[0-9]+}")
-                                        .hasAnyRole("TRAINER", "MANAGER")
-                                        .requestMatchers(
-                                                HttpMethod.GET,
-                                                "/learning/learner/{program:[0-9]+}",
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}",
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}/media/{kind}",
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}/attempts",
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}/attempts/{id:[0-9]+}",
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}/attempts/{id:[0-9]+}/result")
-                                        .hasRole("BARISTA")
-                                        .requestMatchers(
-                                                HttpMethod.POST,
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}/progress",
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}/attempts",
-                                                "/learning/learner/{program:[0-9]+}/{usage:[0-9]+}/attempts/{id:[0-9]+}/submit")
-                                        .hasRole("BARISTA")
-                                        .requestMatchers(
                                                 HttpMethod.PUT, "/training-programs/{id:[0-9]+}")
                                         .hasAnyRole("TRAINER", "MANAGER")
                                         .requestMatchers(
