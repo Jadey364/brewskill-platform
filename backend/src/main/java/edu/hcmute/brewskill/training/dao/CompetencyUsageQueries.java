@@ -16,14 +16,26 @@ public class CompetencyUsageQueries {
     public Map<Long, edu.hcmute.brewskill.training.dto.CompetencyUsage> read(Collection<Long> ids) {
         Map<Long, edu.hcmute.brewskill.training.dto.CompetencyUsage> result = new HashMap<>();
         jdbc.query(
-                "select l.skill_id,count(distinct l.program_id),count(distinct l.program_id) filter (where l.removed_at is null and p.status='ACTIVE') from training_program_skills l join training_programs p on p.id=l.program_id where l.skill_id in (:ids) group by l.skill_id",
+                """
+                WITH programs AS (
+                    SELECT l.skill_id, count(DISTINCT l.program_id) AS total,
+                        count(DISTINCT l.program_id) FILTER (WHERE l.removed_at IS NULL AND p.status='ACTIVE') AS active
+                    FROM training_program_skills l JOIN training_programs p ON p.id=l.program_id
+                    WHERE l.skill_id IN (:ids) GROUP BY l.skill_id
+                ), resources AS (
+                    SELECT skill_id, count(DISTINCT resource_id) AS total
+                    FROM learning_resource_skills WHERE skill_id IN (:ids) GROUP BY skill_id
+                )
+                SELECT skill_id, coalesce(programs.total,0), coalesce(programs.active,0), coalesce(resources.total,0)
+                FROM programs FULL JOIN resources USING (skill_id)
+                """,
                 Map.of("ids", ids),
                 (org.springframework.jdbc.core.RowCallbackHandler)
                         rs ->
                                 result.put(
                                         rs.getLong(1),
                                         new edu.hcmute.brewskill.training.dto.CompetencyUsage(
-                                                rs.getLong(2), rs.getLong(3))));
+                                                rs.getLong(2), rs.getLong(3), rs.getLong(4))));
         return Map.copyOf(result);
     }
 }

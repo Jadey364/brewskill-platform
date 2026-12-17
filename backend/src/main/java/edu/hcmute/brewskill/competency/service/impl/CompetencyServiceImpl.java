@@ -255,6 +255,9 @@ public class CompetencyServiceImpl implements CompetencyService, CompetencyAsses
                 if (p.programs() > 0)
                     deletion.add(
                             "Training Program history references this skill. Consider archiving it instead.");
+                if (p.learningResources() > 0)
+                    deletion.add(
+                            "Learning resource versions reference this skill. Consider archiving it instead.");
                 if (e.total() > 0)
                     deletion.add(
                             "Practice Evidence references this skill. Consider archiving it instead.");

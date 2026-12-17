@@ -67,6 +67,16 @@ logging:
 brewskill:
   training:
     documents-directory: ${TRAINING_DOCUMENT_DIRECTORY:../work/training-documents}
+  learning:
+    enabled: ${LEARNING_AI_ENABLED:false}
+    provider: ${LEARNING_AI_PROVIDER:openai}
+    endpoint: ${LEARNING_AI_ENDPOINT:https://api.openai.com/v1/responses}
+    api-key: ${LEARNING_AI_API_KEY:}
+    model: ${LEARNING_AI_MODEL:gpt-5.4-mini}
+    media-directory: ${LEARNING_MEDIA_DIRECTORY:../work/learning-media}
+    ffmpeg: ${LEARNING_FFMPEG:ffmpeg}
+    speech: ${LEARNING_SPEECH:espeak-ng}
+    voice: ${LEARNING_VOICE:en-us}
   account-security:
     session-ttl: ${AUTH_SESSION_TTL:24h}
     remembered-ttl: ${AUTH_REMEMBERED_TTL:30d}
