@@ -1,13 +1,5 @@
 # BrewSkill — Official Team Assignments
 
-## AI Learning Resources V18 allocation — 2026-12-17
-
-The owner explicitly reserves `V18__ai_learning_resources.sql` for the UC-03
-learning resource extension and confirms the scoped shared edits. Freshly fetched
-main `9bc2307` and available local and remote refs contain V1–V17. Bích owns the
-vertical slice. Cường reviews shared configuration, integration and migrations.
-See the [feature plan](../.agent/plans/ai-learning-resources-plan.md).
-
 ## User identification exception and V17 allocation — 2026-12-08
 
 The owner explicitly permits one cross-UC identification refinement on existing

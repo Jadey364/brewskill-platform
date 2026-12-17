@@ -19,8 +19,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
             MyTrainingProgramController.class,
             AssignmentNoticeController.class,
             TrainingMaterialController.class,
-            TrainingProgressController.class,
-            LearningResourceController.class
+            TrainingProgressController.class
         })
 public class TrainingExceptionHandler {
     private ResponseEntity<ErrorResponse> error(
@@ -50,14 +49,9 @@ public class TrainingExceptionHandler {
     @ExceptionHandler({
         JsonProcessingException.class,
         HttpMessageNotReadableException.class,
-        MethodArgumentTypeMismatchException.class,
-        org.springframework.web.bind.ServletRequestBindingException.class
+        MethodArgumentTypeMismatchException.class
     })
     public ResponseEntity<ErrorResponse> invalid(HttpServletRequest request) {
-        String message =
-                request.getRequestURI().contains("/learning/")
-                        ? "The learning request is invalid."
-                        : "The program request is invalid.";
-        return error(400, "VALIDATION_ERROR", message, request);
+        return error(400, "VALIDATION_ERROR", "The program request is invalid.", request);
     }
 }

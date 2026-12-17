@@ -67,18 +67,6 @@ logging:
 brewskill:
   training:
     documents-directory: ${TRAINING_DOCUMENT_DIRECTORY:../work/training-documents}
-  learning:
-    enabled: ${LEARNING_AI_ENABLED:false}
-    provider: ${LEARNING_AI_PROVIDER:gemini}
-    endpoint: ${LEARNING_AI_ENDPOINT:https://generativelanguage.googleapis.com/v1beta}
-    api-key: ${LEARNING_AI_API_KEY:}
-    model: ${LEARNING_AI_MODEL:gemini-3.5-flash-lite}
-    media-directory: ${LEARNING_MEDIA_DIRECTORY:../work/learning-media}
-    ffmpeg: ${LEARNING_FFMPEG:ffmpeg}
-    speech: ${LEARNING_SPEECH:espeak-ng}
-    voice: ${LEARNING_VOICE:en-us}
-    tts-engine: ${LEARNING_TTS_ENGINE:kokoro}
-    kokoro-script: ${LEARNING_KOKORO_SCRIPT:/opt/brewskill/tts/render-kokoro.py}
   account-security:
     session-ttl: ${AUTH_SESSION_TTL:24h}
     remembered-ttl: ${AUTH_REMEMBERED_TTL:30d}
