@@ -9,9 +9,11 @@ import LearningResourceEditor from './LearningResourceEditor.jsx'
 import { LearningAudit, LearningError, LearningMedia, LearningStatus, SourceReferences } from './LearningShared.jsx'
 import { libraryPath, readable } from './learningFormat.js'
 import { useLearningAction, useLearningService } from './learningService.js'
+import { PracticalGuide } from './PracticalStoryboard.jsx'
 
 function Preview({ content }) {
   return <>
+    {content.tutorial && <PracticalGuide tutorial={content.tutorial} staff />}
     <Card title="Theory lessons"><div className="stack">
       {content.lessons.map(({ title, text, sources }, i) => <details key={i}><summary>{title}</summary>
         <p className="learning-prose">{text}</p><SourceReferences sources={sources} />
@@ -31,6 +33,15 @@ function Preview({ content }) {
 }
 
 const pending = view => ['QUEUED', 'RUNNING'].includes(view?.generation?.status)
+const generationTitles = {
+  WAITING: 'Queued for generation', READING_PDF: 'Reading source PDF',
+  GENERATING_CONTENT: 'Generating source-grounded content',
+  VALIDATING_CONTENT: 'Checking content and citations', VALIDATING_QUIZ: 'Checking the question bank',
+  RENDERING_VIDEO: 'Rendering video and narration', COMPLETE: 'Generation complete',
+  MISSING_MEDIA: 'Practical scenes need attention', PROVIDER_FAILED: 'AI provider unavailable',
+  SOURCE_FAILED: 'Source PDF could not be read', VALIDATION_FAILED: 'Generated content could not be validated',
+  RENDER_FAILED: 'Video generation failed', CANCELLED: 'Generation cancelled',
+}
 
 function ResourceDetails({ id, linkedVersion }) {
   const { user } = useAuth()
@@ -107,17 +118,33 @@ function ResourceDetails({ id, linkedVersion }) {
           <div><dt>Generated</dt><dd><DateTime value={view.version.generatedAt} empty="Awaiting generation" /></dd></div>
           <div><dt>Last review</dt><dd><DateTime value={view.version.reviewedAt} empty="Awaiting review" /></dd></div>
         </dl>
-        {view.generation && <Alert tone={view.generation.status === 'FAILED' ? 'error' : 'info'} title={readable(view.generation.stage)}>
-          {view.generation.error || readable(view.generation.status)}
+        {view.generation && <Alert tone={view.generation.stage === 'MISSING_MEDIA' || view.generation.stage === 'CANCELLED'
+          ? 'warning' : view.generation.status === 'FAILED' ? 'error' : 'info'}
+          title={generationTitles[view.generation.stage] ?? readable(view.generation.stage)}>
+          {view.generation.stage === 'MISSING_MEDIA'
+            ? 'Edit the draft to select a source-supported simulation or assign an approved demonstration for each incomplete scene.'
+            : view.generation.error || readable(view.generation.status)}
         </Alert>}
         <LearningError error={pollError || (!editing && action.error)} />
         {latest && !editing && <div className="row">
           <Button variant="secondary" disabled={running || action.busy} onClick={() => setEditing(true)}>Edit as new version</Button>
-          <Button variant="secondary" disabled={running || action.busy}
-            onClick={() => action.run(() => service.generate(id, current, false), setUpdate)}>{view.content ? 'Regenerate content' : 'Generate content'}</Button>
+          {!running && <Button variant="secondary" disabled={action.busy}
+            onClick={() => action.run(() => service.generatePractical(id, current), setUpdate)}>
+            {view.content ? 'Regenerate learning package' : 'Generate learning package'}
+          </Button>}
+          {!running && <Button variant="secondary" disabled={action.busy}
+            onClick={() => action.run(() => service.generate(id, current, false), setUpdate)}>Generate theory only</Button>}
+          {!running && view.version.videoAvailable && <Button variant="secondary" disabled={action.busy}
+            onClick={() => action.run(() => service.edit(id, {
+              version: current, metadata: view.version.metadata, rerenderVideo: true,
+            }), setUpdate)}>Rerender saved video</Button>}
+          {running && <Button variant="secondary" disabled={action.busy}
+            onClick={() => action.run(() => service.cancelGeneration(id, current), setUpdate)}>Cancel generation</Button>}
           {view.generation?.status === 'FAILED' && <Button variant="secondary" disabled={action.busy}
-            onClick={() => action.run(() => service.generate(id, current, true), setUpdate)}>Retry generation</Button>}
-          {contentStage === 'DRAFT' && view.version.videoAvailable &&
+            onClick={() => action.run(() => service.generate(id, current, true), setUpdate)}>
+            {view.content ? 'Retry video rendering' : 'Retry generation'}
+          </Button>}
+          {contentStage === 'DRAFT' && view.version.videoAvailable && !running &&
             <Button disabled={action.busy} onClick={() => command('SUBMIT')}>Submit for Trainer review</Button>}
         </div>}
         {canReview && !editing && <>
@@ -135,8 +162,9 @@ function ResourceDetails({ id, linkedVersion }) {
         onCancel={() => setEditing(false)} onSave={(details, source) =>
           action.run(() => service.edit(id, details, source), saved => { setUpdate(saved); setEditing(false) })} /> :
         <>
-          <Card title="Source and video"><LearningMedia key={current} load={kind => service.staffMedia(id, current, kind)}
-            filename={view.version.sourceName} video={view.version.videoAvailable} /></Card>
+          <Card title={view.content?.tutorial ? 'Source and practical video' : 'Source and theory video'}>
+            <LearningMedia key={current} load={kind => service.staffMedia(id, current, kind)}
+              filename={view.version.sourceName} video={view.version.videoAvailable} practical={Boolean(view.content?.tutorial)} /></Card>
           {view.content && <Preview content={view.content} />}
           {view.usages.length > 0 && <Card title="Program usage history"><ul className="stack">
             {view.usages.map(usage => <li key={usage.id}>

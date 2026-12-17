@@ -5,10 +5,12 @@ import static edu.hcmute.brewskill.training.dto.LearningResources.*;
 import edu.hcmute.brewskill.common.response.ApiResponse;
 import edu.hcmute.brewskill.training.service.LearningResourceService;
 import edu.hcmute.brewskill.training.service.LearningResourceService.*;
+import edu.hcmute.brewskill.training.service.PracticalMediaService;
 import edu.hcmute.brewskill.training.service.TrainingFailure;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.core.io.Resource;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
@@ -18,9 +20,41 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/learning")
 public class LearningResourceController {
     private final LearningResourceService service;
+    private final PracticalMediaService practical;
 
-    public LearningResourceController(LearningResourceService service) {
+    public LearningResourceController(
+            LearningResourceService service, PracticalMediaService practical) {
         this.service = service;
+        this.practical = practical;
+    }
+
+    @GetMapping("/practical-media")
+    public ApiResponse<List<PracticalMedia>> practicalMedia(
+            @RequestParam(required = false) Long skill,
+            @RequestParam(required = false) String search) {
+        return ApiResponse.success(practical.list(skill, search));
+    }
+
+    @PostMapping(value = "/practical-media", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<PracticalMedia> uploadPractical(
+            @RequestPart PracticalMediaInput details, @RequestPart MultipartFile file)
+            throws IOException {
+        try (var input = file.getInputStream()) {
+            return ApiResponse.success(
+                    practical.upload(details, file.getContentType(), file.getSize(), input));
+        }
+    }
+
+    @GetMapping("/practical-media/{id}/file")
+    public ResponseEntity<Resource> practicalFile(@PathVariable UUID id) {
+        return serve(practical.read(id));
+    }
+
+    @PostMapping("/practical-media/{id}/review")
+    public ApiResponse<PracticalMedia> reviewPractical(
+            @PathVariable UUID id, @RequestBody Command decision) {
+        return ApiResponse.success(practical.review(id, decision));
     }
 
     @GetMapping("/library")
@@ -61,7 +95,16 @@ public class LearningResourceController {
     @PostMapping("/library/{id}/generation")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public ApiResponse<ResourceView> generate(@PathVariable long id, @RequestBody Command request) {
+        if ("CANCEL".equals(request.action()))
+            return ApiResponse.success(service.cancelGeneration(id, request.version()));
         return ApiResponse.success(service.generate(id, request.version(), false));
+    }
+
+    @PostMapping("/library/{id}/practical-generation")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public ApiResponse<ResourceView> practicalGeneration(
+            @PathVariable long id, @RequestBody Command request) {
+        return ApiResponse.success(service.generatePractical(id, request.version()));
     }
 
     @PostMapping("/library/{id}/generation/retry")

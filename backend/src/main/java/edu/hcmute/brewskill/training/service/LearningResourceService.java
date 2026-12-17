@@ -23,6 +23,10 @@ public interface LearningResourceService {
 
     ResourceView generate(long id, Integer version, boolean retry);
 
+    ResourceView generatePractical(long id, Integer version);
+
+    ResourceView cancelGeneration(long id, Integer version);
+
     ResourceView review(long id, Command command);
 
     Media staffMedia(long id, int version, String kind);

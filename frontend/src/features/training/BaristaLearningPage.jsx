@@ -7,6 +7,7 @@ import { ReadState } from './TrainingReadComponents.jsx'
 import { LearningError, LearningMedia, SourceReferences } from './LearningShared.jsx'
 import { readable } from './learningFormat.js'
 import { useLearningAction, useLearningService } from './learningService.js'
+import { PracticalGuide } from './PracticalStoryboard.jsx'
 
 function Results({ result }) {
   return <Card title={`Practice result · ${result.score}%`}><ol className="stack">
@@ -89,10 +90,13 @@ function LearningPage({ program, usage }) {
     <PageHeader title={data?.usage.name ?? 'Online Learning'} description={data?.usage.description} />
     <ReadState read={read} label="Loading learning resource">
       {data && <>
-        <Card title="Instructional video" description={progress.videoCompleted ? 'Video completed' : 'Watch and replay at your own pace.'}>
+        <Card title={data.tutorial ? 'Practical demonstration' : 'Theory video'}
+          description={progress.videoCompleted ? 'Video completed' : 'Watch and replay at your own pace.'}>
           <LearningMedia load={kind => service.learnerMedia(program, usage, kind)} video={data.videoAvailable}
-            initialPosition={progress.videoPosition} onActivity={(videoPosition, videoCompleted) => save({ videoPosition, videoCompleted })} />
+            practical={Boolean(data.tutorial)} initialPosition={progress.videoPosition}
+            onActivity={(videoPosition, videoCompleted) => save({ videoPosition, videoCompleted })} />
         </Card>
+        {data.tutorial && <PracticalGuide tutorial={data.tutorial} />}
         <Card title="Theory lessons" description={`${progress.lessonsRead.length} of ${data.lessons.length} read`}>
           <div className="stack">{data.lessons.map((lesson, index) => <details key={index}>
             <summary>{lesson.title}{progress.lessonsRead.includes(index) ? ' · Read' : ''}</summary>

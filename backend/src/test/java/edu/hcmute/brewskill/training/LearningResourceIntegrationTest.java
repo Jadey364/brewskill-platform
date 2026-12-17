@@ -16,9 +16,13 @@ import edu.hcmute.brewskill.identity.service.AuthenticationCompletion;
 import edu.hcmute.brewskill.training.dao.LearningResourceStore;
 import edu.hcmute.brewskill.training.dto.ProgramInput;
 import edu.hcmute.brewskill.training.service.*;
+import edu.hcmute.brewskill.training.storage.LearningMediaStorage;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDate;
 import java.util.*;
+import javax.imageio.ImageIO;
 import org.apache.pdfbox.pdmodel.*;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
@@ -50,10 +54,13 @@ class LearningResourceIntegrationTest {
     @Autowired TransactionTemplate transactions;
     @Autowired JdbcTemplate jdbc;
     @Autowired MockMvc mvc;
+    @Autowired PracticalMediaService practical;
+    @Autowired LearningMediaStorage media;
 
     private final Map<Long, String> tokens = new HashMap<>();
     private final List<Long> resources = new ArrayList<>();
     private final List<Long> programs = new ArrayList<>();
+    private final List<UUID> practicalAssets = new ArrayList<>();
 
     @AfterEach
     void cleanup() {
@@ -89,7 +96,172 @@ class LearningResourceIntegrationTest {
             jdbc.update("DELETE FROM training_program_skills WHERE program_id=?", id);
             jdbc.update("DELETE FROM training_programs WHERE id=?", id);
         }
+        for (UUID id : practicalAssets) {
+            jdbc.update("DELETE FROM learning_practical_media WHERE id=?", id);
+            media.discardPractical(id);
+        }
         users.deleteAllById(tokens.keySet());
+    }
+
+    @Test
+    void practicalAssetApprovalAndMissingFootageCannotBypassReview() throws Exception {
+        long trainer = user(Role.TRAINER), other = user(Role.TRAINER);
+        long manager = user(Role.MANAGER), learner = user(Role.BARISTA);
+        as(trainer);
+        var group =
+                competency.createGroup(new GroupInput("Practical " + UUID.randomUUID(), "", null));
+        long skill =
+                competency
+                        .createSkill(
+                                group.id(),
+                                new SkillInput(
+                                        "Dosing",
+                                        "ONE_TO_FIVE",
+                                        List.of(new CriterionInput(null, "Measure", "")),
+                                        null))
+                        .id();
+        var details =
+                new PracticalMediaInput(
+                        skill,
+                        "Scale reference",
+                        "Test image of a scale",
+                        "REFERENCE",
+                        "dosing, scale",
+                        "Test author",
+                        "Owned test fixture",
+                        "Test credit",
+                        null);
+        assertThatThrownBy(
+                        () ->
+                                practical.upload(
+                                        details,
+                                        "image/png",
+                                        3,
+                                        new ByteArrayInputStream(new byte[3])))
+                .isInstanceOf(TrainingFailure.class);
+        var png = new ByteArrayOutputStream();
+        ImageIO.write(new BufferedImage(4, 4, BufferedImage.TYPE_INT_RGB), "png", png);
+        var uploaded =
+                practical.upload(
+                        details,
+                        "image/png",
+                        png.size(),
+                        new ByteArrayInputStream(png.toByteArray()));
+        practicalAssets.add(uploaded.id());
+        assertThat(uploaded.status()).isEqualTo("DRAFT");
+        assertThat(practical.read(uploaded.id()).resource().getContentAsByteArray())
+                .isEqualTo(png.toByteArray());
+        as(other);
+        assertThat(practical.list(skill, "scale")).isEmpty();
+        assertThatThrownBy(() -> practical.read(uploaded.id())).isInstanceOf(TrainingFailure.class);
+        assertThatThrownBy(() -> practical.review(uploaded.id(), command(1, "APPROVE")))
+                .isInstanceOf(TrainingFailure.class);
+        as(manager);
+        assertThat(practical.review(uploaded.id(), command(1, "APPROVE")).status())
+                .isEqualTo("APPROVED");
+        assertThatThrownBy(() -> practical.review(uploaded.id(), command(1, "APPROVE")))
+                .isInstanceOf(TrainingFailure.class);
+        as(other);
+        assertThat(practical.list(skill, "scale"))
+                .extracting(PracticalMedia::id)
+                .containsExactly(uploaded.id());
+        mvc.perform(
+                        get("/api/learning/practical-media/{id}/file", uploaded.id())
+                                .contextPath("/api")
+                                .header("Authorization", "Bearer " + tokens.get(learner)))
+                .andExpect(status().isForbidden());
+
+        as(trainer);
+        var metadata =
+                new Metadata(
+                        "Dosing tutorial",
+                        "Source-based practical training",
+                        "Extraction",
+                        List.of(skill));
+        var created =
+                learning.create(
+                        new Edit(null, null, metadata, null),
+                        new LearningResourceService.Upload("source.pdf", pdf()));
+        long id = created.resource().id();
+        resources.add(id);
+        var citation = List.of(new Citation(1, QUOTE));
+        var wrong =
+                new Scene(
+                        "Dosing",
+                        "Weigh the grounds",
+                        QUOTE,
+                        "Check the scale",
+                        "",
+                        "",
+                        "",
+                        "Close-up of the scale",
+                        uploaded.id(),
+                        null,
+                        null,
+                        citation);
+        var scene =
+                new Scene(
+                        wrong.title(),
+                        wrong.action(),
+                        wrong.narration(),
+                        wrong.quality(),
+                        "",
+                        "",
+                        "",
+                        wrong.mediaRequirement(),
+                        null,
+                        null,
+                        uploaded.id(),
+                        citation);
+        var bank = bank();
+        var unsuitable =
+                new Tutorial(
+                        List.of("Measure dose"),
+                        List.of("Scale"),
+                        List.of("Weigh twice"),
+                        List.of(wrong, wrong));
+        assertThatThrownBy(
+                        () ->
+                                learning.edit(
+                                        id,
+                                        new Edit(
+                                                1,
+                                                null,
+                                                metadata,
+                                                new Content(
+                                                        bank.lessons(),
+                                                        bank.slides(),
+                                                        bank.questions(),
+                                                        bank.quizRules(),
+                                                        unsuitable)),
+                                        null))
+                .isInstanceOf(TrainingFailure.class);
+        var missing =
+                new Tutorial(
+                        unsuitable.objectives(),
+                        unsuitable.equipment(),
+                        unsuitable.practice(),
+                        List.of(scene, scene));
+        var edited =
+                learning.edit(
+                        id,
+                        new Edit(
+                                1,
+                                null,
+                                metadata,
+                                new Content(
+                                        bank.lessons(),
+                                        bank.slides(),
+                                        bank.questions(),
+                                        bank.quizRules(),
+                                        missing)),
+                        null);
+        assertThat(edited.version().status()).isEqualTo(ContentStatus.DRAFT);
+        assertThat(edited.version().videoAvailable()).isFalse();
+        assertThat(edited.content().tutorial().scenes()).containsExactly(scene, scene);
+        assertThatThrownBy(() -> learning.review(id, command(2, "SUBMIT")))
+                .isInstanceOf(TrainingFailure.class)
+                .hasMessageContaining("every practical scene");
     }
 
     @Test

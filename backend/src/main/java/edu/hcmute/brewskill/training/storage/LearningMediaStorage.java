@@ -31,6 +31,8 @@ public class LearningMediaStorage {
         Path output = Files.createDirectory(workspace.resolve("assets"));
         Files.move(workspace.resolve("lesson.mp4"), output.resolve("lesson.mp4"));
         Files.move(workspace.resolve("captions.vtt"), output.resolve("captions.vtt"));
+        if (Files.isRegularFile(workspace.resolve("chapters.json")))
+            Files.move(workspace.resolve("chapters.json"), output.resolve("chapters.json"));
         Files.move(output, root.resolve(id.toString()), StandardCopyOption.ATOMIC_MOVE);
     }
 
@@ -40,6 +42,7 @@ public class LearningMediaStorage {
                 switch (extension) {
                     case "mp4" -> "lesson.mp4";
                     case "vtt" -> "captions.vtt";
+                    case "chapters" -> "chapters.json";
                     default -> throw new IllegalArgumentException("Unknown learning asset.");
                 };
         Path file = folder.resolve(name);
@@ -54,6 +57,24 @@ public class LearningMediaStorage {
 
     public void discard(UUID id) {
         clean(root.resolve(id.toString()));
+    }
+
+    public Path practicalFile(UUID id) {
+        return root.resolve("practical").resolve(id.toString());
+    }
+
+    public void savePractical(Path source, UUID id) throws IOException {
+        Path destination = practicalFile(id);
+        Files.createDirectories(destination.getParent());
+        Files.move(source, destination, StandardCopyOption.ATOMIC_MOVE);
+    }
+
+    public void discardPractical(UUID id) {
+        try {
+            Files.deleteIfExists(practicalFile(id));
+        } catch (IOException failure) {
+            LOG.warn("An uncommitted practical media upload could not be removed.");
+        }
     }
 
     public void clean(Path folder) {

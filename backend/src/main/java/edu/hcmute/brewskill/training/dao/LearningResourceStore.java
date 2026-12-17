@@ -357,6 +357,19 @@ public class LearningResourceStore {
                 == 1;
     }
 
+    public boolean cancelGeneration(long id, int version) {
+        return jdbc.sql(
+                                """
+                UPDATE learning_generation_jobs SET status='FAILED',stage='CANCELLED',
+                    claim=NULL,lease_until=NULL,error='Generation was cancelled.',updated_at=CURRENT_TIMESTAMP
+                WHERE resource_id=:id AND version=:version AND status IN ('QUEUED','RUNNING')
+                """)
+                        .param("id", id)
+                        .param("version", version)
+                        .update()
+                == 1;
+    }
+
     public void expireJobs() {
         jdbc.sql(
                         """
@@ -406,27 +419,53 @@ public class LearningResourceStore {
     }
 
     public void fail(Job job, String message) {
+        fail(job, "FAILED", message);
+    }
+
+    public void fail(Job job, String stage, String message) {
         jobUpdate(
                         job,
                         """
-                UPDATE learning_generation_jobs SET status='FAILED',stage='FAILED',claim=NULL,lease_until=NULL,
+                UPDATE learning_generation_jobs SET status='FAILED',stage=:stage,claim=NULL,lease_until=NULL,
                     error=:error,updated_at=CURRENT_TIMESTAMP
                 WHERE resource_id=:id AND version=:version AND claim=:claim
                 """)
+                .param("stage", stage)
                 .param("error", message)
                 .update();
     }
 
-    public boolean complete(Job job, Content content, UUID media) {
+    public boolean prepareRender(Job job, Content content) {
         if (jobUpdate(
                                 job,
                                 """
-                UPDATE learning_generation_jobs SET status='SUCCEEDED',stage='COMPLETE',claim=NULL,lease_until=NULL,
-                    updated_at=CURRENT_TIMESTAMP
+                UPDATE learning_generation_jobs SET mode='RENDER',stage='RENDERING_VIDEO',
+                    lease_until=CURRENT_TIMESTAMP + INTERVAL '3 minutes',updated_at=CURRENT_TIMESTAMP
                 WHERE resource_id=:id AND version=:version AND claim=:claim AND lease_until>CURRENT_TIMESTAMP
                 """)
                         .update()
                 != 1) return false;
+        saveDraft(job, content, null);
+        return true;
+    }
+
+    public boolean complete(Job job, Content content, UUID media) {
+        String stage = media == null ? "MISSING_MEDIA" : "COMPLETE";
+        if (jobUpdate(
+                                job,
+                                """
+                UPDATE learning_generation_jobs SET status='SUCCEEDED',stage=:stage,claim=NULL,lease_until=NULL,
+                    updated_at=CURRENT_TIMESTAMP
+                WHERE resource_id=:id AND version=:version AND claim=:claim AND lease_until>CURRENT_TIMESTAMP
+                """)
+                        .param("stage", stage)
+                        .update()
+                != 1) return false;
+        saveDraft(job, content, media);
+        return true;
+    }
+
+    private void saveDraft(Job job, Content content, UUID media) {
         int changed =
                 jdbc.sql(
                                 """
@@ -441,7 +480,6 @@ public class LearningResourceStore {
                         .update();
         if (changed != 1)
             throw new IllegalStateException("The claimed learning resource cannot be updated.");
-        return true;
     }
 
     private JdbcClient.StatementSpec jobUpdate(Job job, String query) {

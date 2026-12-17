@@ -12,8 +12,9 @@ const usages = program => `/learning/programs/${programId(program)}/usages`
 const assigned = program => `/learning/learner/${programId(program)}`
 const lesson = (program, usage) => `${assigned(program)}/${programId(usage)}`
 const attempts = (program, usage) => `${lesson(program, usage)}/attempts`
+const practicalMedia = '/learning/practical-media'
 const kindPath = kind => {
-  if (!['source', 'video', 'captions'].includes(kind)) throw new TypeError('Select a learning asset.')
+  if (!['source', 'video', 'captions', 'chapters'].includes(kind)) throw new TypeError('Select a learning asset.')
   return kind
 }
 const parts = (details, source, method) => {
@@ -32,6 +33,16 @@ export function createLearningService(request) {
     create: (details, source) => request(library, parts(details, source, 'POST')),
     edit: (id, details, source) => request(resource(id), parts(details, source, 'PUT')),
     generate: (id, version, retry) => request(`${resource(id)}/generation${retry ? '/retry' : ''}`, json({ version })),
+    cancelGeneration: (id, version) => request(`${resource(id)}/generation`, json({ version, action: 'CANCEL' })),
+    generatePractical: (id, version) => request(`${resource(id)}/practical-generation`, json({ version })),
+    practicalMedia: (search, skill) => request(`${practicalMedia}?${query({ search, skill })}`, noStore),
+    uploadPractical: (details, file) => {
+      const options = parts(details, null, 'POST')
+      options.body.append('file', file)
+      return request(practicalMedia, options)
+    },
+    previewPractical: id => request(`${practicalMedia}/${encodeURIComponent(id)}/file`, blob),
+    reviewPractical: (id, body) => request(`${practicalMedia}/${encodeURIComponent(id)}/review`, json(body)),
     review: (id, body) => request(`${resource(id)}/review`, json(body)),
     staffMedia: (id, version, kind) => request(`${resource(id)}/versions/${programId(version)}/media/${kindPath(kind)}`, blob),
     usages: program => request(usages(program), noStore),

@@ -96,6 +96,8 @@ public class SecurityConfig {
                                         .permitAll()
                                         .requestMatchers(
                                                 HttpMethod.GET,
+                                                "/learning/practical-media",
+                                                "/learning/practical-media/{id}/file",
                                                 "/learning/library",
                                                 "/learning/library/{id:[0-9]+}",
                                                 "/learning/library/{id:[0-9]+}/versions/{v:[0-9]+}/media/{kind}",
@@ -103,6 +105,8 @@ public class SecurityConfig {
                                         .hasAnyRole("TRAINER", "MANAGER")
                                         .requestMatchers(
                                                 HttpMethod.POST,
+                                                "/learning/practical-media",
+                                                "/learning/library/{id:[0-9]+}/practical-generation",
                                                 "/learning/library",
                                                 "/learning/library/{id:[0-9]+}/generation",
                                                 "/learning/library/{id:[0-9]+}/generation/retry",
@@ -110,6 +114,10 @@ public class SecurityConfig {
                                                 "/learning/programs/{program:[0-9]+}/usages",
                                                 "/learning/programs/{program:[0-9]+}/usages/{id:[0-9]+}/decision")
                                         .hasAnyRole("TRAINER", "MANAGER")
+                                        .requestMatchers(
+                                                HttpMethod.POST,
+                                                "/learning/practical-media/{id}/review")
+                                        .hasRole("MANAGER")
                                         .requestMatchers(
                                                 HttpMethod.PUT, "/learning/library/{id:[0-9]+}")
                                         .hasAnyRole("TRAINER", "MANAGER")

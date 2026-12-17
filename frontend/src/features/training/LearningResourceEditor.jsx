@@ -4,6 +4,7 @@ import CompetencySelector from './CompetencySelector.jsx'
 import TrainerSelector from './TrainerSelector.jsx'
 import { useTrainingRead, useTrainingService } from './useTrainingRead.js'
 import { LearningError } from './LearningShared.jsx'
+import { PracticalStoryboardEditor } from './PracticalStoryboard.jsx'
 
 const citation = () => ({ page: 1, quote: '' })
 const templates = {
@@ -161,8 +162,11 @@ export default function LearningResourceEditor({ manager, view, onSave, onCancel
     if (!metadata.skillIds.length) return setError('Select at least one competency skill.')
     if (source?.size > 2 * 1024 * 1024) return setError('The source PDF must not exceed 2 MB.')
     const topics = new Set(content?.questions.map(question => question.topic.trim().toLowerCase()) ?? [])
+    const tutorial = content?.tutorial
     const cleaned = content && { ...content, quizRules: { ...content.quizRules, topicMinimums:
-      Object.fromEntries(Object.entries(content.quizRules.topicMinimums).filter(([topic]) => topics.has(topic.toLowerCase()))) } }
+      Object.fromEntries(Object.entries(content.quizRules.topicMinimums).filter(([topic]) => topics.has(topic.toLowerCase()))) },
+    tutorial: tutorial && { ...tutorial, ...Object.fromEntries(['equipment', 'objectives', 'practice'].map(key =>
+      [key, tutorial[key].map(item => item.trim()).filter(Boolean)])) } }
     onSave({ metadata, version: view?.version.version, responsibleTrainerId: trainer?.id,
       content: source || content === view?.content ? null : cleaned }, source)
   }
@@ -181,7 +185,11 @@ export default function LearningResourceEditor({ manager, view, onSave, onCancel
         {view && source && <p>The new version will use this PDF and require fresh generation.</p>}
       </div>
     </Card>
-    {content && !source && <EditContent value={content} onChange={setContent} />}
+    {content && !source && <>
+      <PracticalStoryboardEditor value={content.tutorial} skills={metadata.skillIds}
+        onChange={tutorial => setContent(current => ({ ...current, tutorial }))} />
+      <EditContent value={content} onChange={setContent} />
+    </>}
     <LearningError error={error || action.error} />
     <div className="row"><Button type="submit" loading={action.busy}>{view ? 'Save new draft version' : 'Create draft'}</Button>
       <Button variant="secondary" onClick={onCancel} disabled={action.busy}>Cancel</Button></div>

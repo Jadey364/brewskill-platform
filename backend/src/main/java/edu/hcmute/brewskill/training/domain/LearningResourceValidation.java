@@ -56,6 +56,39 @@ public final class LearningResourceValidation {
                 throw invalid("Use distinct answer options and select the correct one.");
             sources(question.sources(), verify);
         }
+        if (content.tutorial() != null) tutorial(content.tutorial(), verify);
+    }
+
+    public static void tutorial(Tutorial tutorial, Consumer<Citation> verify) {
+        bounded(tutorial.objectives(), 1, 6, "objectives")
+                .forEach(value -> text(value, 200, "Objective"));
+        bounded(tutorial.equipment(), 1, 12, "equipment items")
+                .forEach(value -> text(value, 100, "Equipment"));
+        bounded(tutorial.practice(), 1, 10, "practice steps")
+                .forEach(value -> text(value, 220, "Practice step"));
+        for (Scene scene : bounded(tutorial.scenes(), 2, 10, "instructional scenes")) {
+            text(scene.title(), 85, "Scene title");
+            text(scene.action(), 200, "Action");
+            text(scene.narration(), 620, "Scene narration");
+            text(scene.quality(), 150, "Measurement or quality check");
+            text(scene.mediaRequirement(), 240, "Demonstration required");
+            optional(scene.safety(), 180, "Safety note");
+            optional(scene.mistake(), 180, "Common mistake");
+            optional(scene.correction(), 240, "Correction");
+            if (hasText(scene.mistake()) != hasText(scene.correction())
+                    || scene.comparison() != null && !hasText(scene.correction()))
+                throw invalid("Include a mistake and its correction together.");
+            sources(scene.sources(), verify);
+            EspressoAnimationPlan.validate(scene);
+        }
+    }
+
+    private static void optional(String input, int limit, String label) {
+        if (hasText(input)) text(input, limit, label);
+    }
+
+    private static boolean hasText(String value) {
+        return value != null && !value.isBlank();
     }
 
     private static void sources(List<Citation> sources, Consumer<Citation> verify) {

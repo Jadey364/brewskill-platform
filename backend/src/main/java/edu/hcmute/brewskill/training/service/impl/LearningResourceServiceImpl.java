@@ -42,6 +42,7 @@ public class LearningResourceServiceImpl implements LearningResourceService {
     private final PrivateTrainingDocuments documents;
     private final LearningMediaStorage media;
     private final LearningGeneration generation;
+    private final PracticalStoryboards storyboards;
 
     public LearningResourceServiceImpl(
             LearningResourceStore store,
@@ -52,7 +53,8 @@ public class LearningResourceServiceImpl implements LearningResourceService {
             ProgramEnrollmentRepository enrollments,
             PrivateTrainingDocuments documents,
             LearningMediaStorage media,
-            LearningGeneration generation) {
+            LearningGeneration generation,
+            PracticalStoryboards storyboards) {
         this.store = store;
         this.identity = identity;
         this.accounts = accounts;
@@ -62,6 +64,7 @@ public class LearningResourceServiceImpl implements LearningResourceService {
         this.documents = documents;
         this.media = media;
         this.generation = generation;
+        this.storyboards = storyboards;
     }
 
     private record Actor(long id, Role role) {
@@ -158,7 +161,11 @@ public class LearningResourceServiceImpl implements LearningResourceService {
     @Override
     public ResourceView create(Edit edit, Upload source) {
         Actor actor = staff();
-        if (edit == null || edit.version() != null || edit.content() != null || source == null)
+        if (edit == null
+                || edit.version() != null
+                || edit.content() != null
+                || source == null
+                || Boolean.TRUE.equals(edit.rerenderVideo()))
             throw invalid("Provide resource details and a source PDF.");
         Long trainer = actor.manager() ? edit.responsibleTrainerId() : Long.valueOf(actor.id());
         positive(trainer);
@@ -196,6 +203,13 @@ public class LearningResourceServiceImpl implements LearningResourceService {
         idle(id, resource.latest());
         Metadata revised = metadata(edit.metadata());
         skills.resolveAndLock(revised.skillIds());
+        boolean rerender = Boolean.TRUE.equals(edit.rerenderVideo());
+        if (rerender
+                && (replacement != null
+                        || edit.content() != null
+                        || !revised.equals(current.info().metadata())
+                        || current.media() == null))
+            throw invalid("Rerendering requires the saved source, metadata, content and video.");
         if (replacement != null && edit.content() != null)
             throw invalid("Replace the source before adding content grounded in the new source.");
         String sourceName =
@@ -212,10 +226,19 @@ public class LearningResourceServiceImpl implements LearningResourceService {
             content(content, LearningSourceText.extract(documents.read(sourceKey))::verify);
             LearningQuiz.validate(content);
         }
+        boolean practical = content != null && content.tutorial() != null;
+        boolean ready =
+                !practical
+                        || PracticalStoryboards.complete(
+                                storyboards.resolve(content.tutorial(), revised.skillIds()));
         boolean render =
-                content != null
-                        && (current.media() == null
-                                || !content.slides().equals(current.content().slides()));
+                ready
+                        && content != null
+                        && (rerender
+                                || current.media() == null
+                                || !Objects.equals(content.tutorial(), current.content().tutorial())
+                                || !practical
+                                        && !content.slides().equals(current.content().slides()));
         if (render) generation.requireRendering();
         int next = Math.incrementExact(resource.latest());
         store.append(
@@ -226,7 +249,7 @@ public class LearningResourceServiceImpl implements LearningResourceService {
                 sourceKey,
                 sourceName,
                 content,
-                render || replacement != null ? null : current.media(),
+                render || !ready || replacement != null ? null : current.media(),
                 replacement == null ? current.info().generatedAt() : null);
         if (render) store.enqueue(id, next, "RENDER");
         return view(actor, resource(id, false), next);
@@ -234,6 +257,25 @@ public class LearningResourceServiceImpl implements LearningResourceService {
 
     @Override
     public ResourceView generate(long id, Integer version, boolean retry) {
+        return generate(id, version, retry, "GENERATE");
+    }
+
+    @Override
+    public ResourceView generatePractical(long id, Integer version) {
+        return generate(id, version, false, "PRACTICAL");
+    }
+
+    @Override
+    public ResourceView cancelGeneration(long id, Integer version) {
+        Actor actor = staff();
+        Resource resource = lockEditor(id, actor);
+        expect(version, resource.latest());
+        if (!store.cancelGeneration(id, version))
+            throw conflict("Only queued or running generation can be cancelled.");
+        return view(actor, resource, version);
+    }
+
+    private ResourceView generate(long id, Integer version, boolean retry, String mode) {
         Actor actor = staff();
         Resource resource = lockEditor(id, actor);
         expect(version, resource.latest());
@@ -256,7 +298,7 @@ public class LearningResourceServiceImpl implements LearningResourceService {
                     null,
                     null,
                     null);
-            store.enqueue(id, next, "GENERATE");
+            store.enqueue(id, next, mode);
         }
         return view(actor, resource(id, false), null);
     }
@@ -276,6 +318,14 @@ public class LearningResourceServiceImpl implements LearningResourceService {
         Snapshot version = version(id, command.version());
         ContentStatus current = version.info().status();
         if (command.action().equals("SUBMIT")) {
+            if (version.content() != null
+                    && version.content().tutorial() != null
+                    && !PracticalStoryboards.complete(
+                            storyboards.resolve(
+                                    version.content().tutorial(),
+                                    version.info().metadata().skillIds())))
+                throw conflict(
+                        "Provide a supported simulation or approved demonstration for every practical scene.");
             if (current != ContentStatus.DRAFT
                     || version.content() == null
                     || version.media() == null)
@@ -447,7 +497,8 @@ public class LearningResourceServiceImpl implements LearningResourceService {
                         usageId, metadata.name(), metadata.description(), metadata.category()),
                 scope.snapshot().content().lessons(),
                 scope.snapshot().media() != null,
-                progress(scope));
+                progress(scope),
+                storyboards.guide(scope.snapshot().content().tutorial(), metadata.skillIds()));
     }
 
     @Override
@@ -732,11 +783,17 @@ public class LearningResourceServiceImpl implements LearningResourceService {
                     snapshot.info().sourceName(),
                     "application/pdf");
         if (snapshot.media() == null) throw missing();
+        if (kind.equals("chapters") && snapshot.content().tutorial() == null) throw missing();
         return switch (kind) {
             case "video" ->
                     new Media(media.read(snapshot.media(), "mp4"), "lesson.mp4", "video/mp4");
             case "captions" ->
                     new Media(media.read(snapshot.media(), "vtt"), "captions.vtt", "text/vtt");
+            case "chapters" ->
+                    new Media(
+                            media.read(snapshot.media(), "chapters"),
+                            "chapters.json",
+                            "application/json");
             default -> throw missing();
         };
     }

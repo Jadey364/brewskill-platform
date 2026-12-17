@@ -8,6 +8,7 @@ import LearningResourceEditor from './LearningResourceEditor.jsx'
 import { LearningStatus } from './LearningShared.jsx'
 import { libraryPath, readable } from './learningFormat.js'
 import { useLearningAction, useLearningService } from './learningService.js'
+import PracticalMediaLibrary from './PracticalMediaLibrary.jsx'
 
 const statuses = ['DRAFT', 'TRAINER_REVIEW', 'MANAGER_APPROVAL', 'REVISION_REQUESTED', 'REJECTED', 'APPROVED', 'PUBLISHED']
 
@@ -55,6 +56,7 @@ export default function LearningLibraryPage() {
           <Button variant="secondary" disabled={(read.data?.length ?? 0) < 30} onClick={() => setFilters(current => ({ ...current, page: current.page + 1 }))}>Next page</Button>
         </div>
       </ReadState>
+      <PracticalMediaLibrary service={service} groups={dictionary.data ?? []} manager={role === 'MANAGER'} userId={user.userId} />
     </>}
   </div>
 }

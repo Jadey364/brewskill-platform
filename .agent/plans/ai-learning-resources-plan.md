@@ -29,4 +29,14 @@ Staff get published or approved library content for reuse. Only the responsible 
 
 ## Verification, traceability and completion
 
-The [verification report](../reports/ai-learning-resources-verification.md) lists executed Maven, npm, Compose, migration, gateway and browser checks. Live provider confirmation, Cường review, hosted CI and an authorized merged PR remain required for DONE.
+The [verification report](../reports/ai-learning-resources-verification.md) lists executed Maven, npm, Compose, migration, gateway, browser and live Gemini checks. Cường review, hosted CI and an authorized merged PR remain required for DONE.
+
+## Gemini provider update
+
+The owner approved native Gemini Free Tier generation on this branch. Bích owns the provider adapter, worker error handling and focused tests in Training. The previously authorized shared scope covers provider defaults in application configuration, Compose and the environment example. Cường reviews the update. Existing browser, endpoint, persistence and review contracts are used without a new migration or dependency. Verification uses local fixtures for failure cases and a short original barista PDF for the live provider and media flow. Work stays in the working tree for the owner's review.
+
+The Gemini follow-up adds allowlisted attempt and worker diagnostics in Training before reproducing the reported failure on the existing localhost stack. Bích owns the adapter, worker and regression tests. Cường reviews the integration. The diagnosis determines any subsequent request, retry or grounding change. Verification uses the original stored demo source, authenticated Trainer endpoints and the current schema.
+
+## Local narration follow-up
+
+Use an offline A/B comparison of the stored Espresso V6 narration to select the delivery runtime. Bích owns narration and media tests. The existing authorization covers backend image and configuration changes, with Cường review. Reuse the render-only queue, short-lived job workspace and versioned media storage. Verify CPU inference, measured audio and cue timing, browser playback, and draft approval controls without making a Gemini request.
